@@ -6,7 +6,7 @@
 <title>R Solution</title>
 <meta name="claude:search" content="Sitio web de una empresa de mantenimiento preventivo para naves industriales, bodegas, comercios y casas. Muestra servicios de clima, andenes, montacargas eléctricos, instalaciones eléctricas, cámaras de seguridad, la app Factory para control de mantenimiento con código QR, páginas web, el proceso de trabajo y un botón fijo de WhatsApp, servicios que abren el chat con mensaje listo y un formulario de contacto. Diseño blanco con negro y rojo con una gran letra R.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#111111,#f2f2f2);--soft:light-dark(#f2f2f2,#171717);--mute:light-dark(#555,#a8a8a8);--line:light-dark(#dcdcdc,#2a2a2a);--red:#E10600}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -264,6 +264,20 @@ html{scroll-padding-top:64px}
 @media(max-width:1060px){.gn-l{display:none}.gn-logo{margin-right:auto}.gn-bg{display:block}.gn-fly{display:none}.ln-l{display:none}.ln-t{font-size:17px}}
 @media(min-width:1061px){.gn-m{display:none!important}}
 @media(prefers-reduced-motion:reduce){.gn-fly,.gn-bg span,.gn-scrim{transition:none}.gn-p.on,.gn-m.on li{animation:none}}
+
+/* ideas de contentarchitecture.dev: etiquetas numeradas en mono */
+.eye{font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 16px;display:block}
+.st .eye,.c .eye{text-align:center}
+.row h3 .n{display:block;font:500 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;color:#999;margin-bottom:6px}
+summary .qn{font:500 12px "IBM Plex Mono",ui-monospace,monospace;color:#999;margin-right:14px;letter-spacing:.06em;flex:none}
+summary{align-items:baseline}
+.tl{max-width:760px;margin:40px auto 0;text-align:left;border-top:2px solid #111;font-size:16px}
+.tl div{display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tl b{font:500 13px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em}
+.tl i{font:500 13px "IBM Plex Mono",ui-monospace,monospace;font-style:normal;color:var(--mute)}
+.tl .tot{border-bottom:0;padding-top:20px}.tl .tot span{font-weight:700}.tl .tot i{color:var(--red);font-weight:500}
+.tl .ok i{color:#1FAF55}
+@media(max-width:600px){.tl div{grid-template-columns:78px 1fr;}.tl i{grid-column:2}}
 </style>
 </head>
 <body>
@@ -341,6 +355,20 @@ html{scroll-padding-top:64px}
 <p class="lbl rv"><mark>Una póliza fija en lugar de sorpresas</mark></p>
 <div class="cost rv"><div class="tw" aria-label="Costos de no dar mantenimiento"><span style="--r:-2deg">Reparación urgente</span><span style="--r:1.5deg">Paro de operación</span><span style="--r:-1deg">Refacción de emergencia</span><span style="--r:2deg">Horas extra</span><span style="--r:-1.5deg">Técnico sin garantía</span></div><div class="vs">vs</div><div class="one"><span>Póliza preventiva</span><small>precio fijo al mes</small></div></div>
 <div class="ctr"><a class="btn pillb" href="#hogar">Ver precios <b aria-hidden="true">&rarr;</b></a></div>
+</div></section>
+
+<section class="band st" id="paro"><div class="in">
+<h2 class="sth rv">Lo que cuesta<br><mark>un solo paro.</mark></h2>
+<p class="stp rv">Un ejemplo real de lo que pasa cuando un equipo falla sin mantenimiento.</p>
+<div class="tl rv">
+<div><b>2:30 PM</b><span>Se apaga el clima de la oficina o se traba el andén.</span><i>0 h</i></div>
+<div><b>2:45 PM</b><span>Empiezas a buscar técnico por teléfono.</span><i>+0.25 h</i></div>
+<div><b>5:00 PM</b><span>Llega, revisa y no trae la refacción.</span><i>+2.5 h</i></div>
+<div><b>DÍA 2</b><span>Consigue la pieza y la cambia.</span><i>+1 día</i></div>
+<div><b>DÍA 3</b><span>Vuelve a fallar porque nadie revisó la causa.</span><i>+?</i></div>
+<div class="tot"><b>TOTAL</b><span>Más de un día de operación detenida, más la reparación urgente.</span><i>&gt;24 h</i></div>
+<div class="tot ok"><b>CON PÓLIZA</b><span>La falla se detecta en la visita programada, antes del paro.</span><i>0 h</i></div>
+</div>
 </div></section>
 
 <section class="band st" id="servicios"><div class="in">
@@ -457,7 +485,7 @@ const home=[
 ['drop','Lavado de tinacos','Limpieza y desinfección de tinacos y cisternas. Desde $900.',[]],
 ['cam','Cámaras','Kits de cámaras instalados con vista desde tu celular. Kit de 4 desde $13,000.',[]],
 ['home','Reparaciones','Mantenimiento general de casa habitación.',[]]];
-const card=([i,t,d,l])=>`<a class="row wa" data-m="Hola R Solution, me interesa: ${t}." href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}${l.length?' '+l.join('. ')+'.':''}</p><span class="ar" aria-hidden="true">&rarr;</span></a>`;
+const card=([i,t,d,l],k)=>`<a class="row wa" data-m="Hola R Solution, me interesa: ${t}." href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg><h3><span class="n">${String(k+1).padStart(3,'0')}</span>${t}</h3><p>${d}${l.length?' '+l.join('. ')+'.':''}</p><span class="ar" aria-hidden="true">&rarr;</span></a>`;
 document.getElementById('mq').innerHTML=Array(2).fill([...biz,...home].map(x=>`<svg viewBox="0 0 40 40">${ic[x[0]]}</svg><span>${x[1]}</span>`).join('')).join('');
 document.getElementById('biz').innerHTML=biz.map(card).join('');
 document.getElementById('home').innerHTML=home.map(card).join('');
@@ -471,6 +499,9 @@ const z=['Tlajomulco de Zúñiga','El Salto','Guadalajara','Zapopan','Tlaquepaqu
 document.getElementById('zones').innerHTML=z.map((x,i)=>`<span class="${i==0?'on':''}">${x}</span>`).join('');
 const WA='523351249759';
 const wl=m=>'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
+
+{const L={porque:'El problema',todo:'Un solo proveedor',ahorro:'Costos',paro:'Un paro',servicios:'Servicios',empresas:'Empresas',hogar:'Hogar',qr:'App Factory',proceso:'Proceso',zona:'Zona',preguntas:'Preguntas',contacto:'Contacto'};
+Object.keys(L).forEach((id,k)=>{const h=document.querySelector('#'+id+' .car')||document.querySelector('#'+id+' h2');if(!h)return;const e=document.createElement('span');e.className='eye';e.textContent=String(k+1).padStart(3,'0')+' · '+L[id];h.before(e);});}
 document.querySelectorAll('.wa').forEach(a=>a.href=wl(a.dataset.m));
 {const gn=document.getElementById('gn'),fly=document.getElementById('gnfly'),sc=document.getElementById('gns'),tr=[...gn.querySelectorAll('[data-p]')].filter(a=>a.tagName=='A'),ps=[...fly.querySelectorAll('.gn-p')];
 const it=(arr,id)=>{document.getElementById(id).innerHTML=arr.map(x=>`<li><a class="wa" target="_blank" rel="noopener" href="${wl('Hola R Solution, me interesa: '+x[1]+'.')}">${x[1]}</a></li>`).join('')};
@@ -516,7 +547,7 @@ const faq=[['¿Qué zona cubren?','Tlajomulco, El Salto, Guadalajara, Zapopan, T
 ['¿Qué es Factory?','Es nuestra aplicación de software a la medida que funciona con códigos QR. Sirve para controlar el mantenimiento, el almacén de refacciones y el inventario de tu empresa, y la adaptamos a tu operación.'],
 ['¿Hacen contratos de mantenimiento para empresas?','Sí. Con una póliza mensual o trimestral programamos las visitas a todos tus equipos con un precio fijo.'],
 ['¿También hacen páginas web?','Sí, hacemos páginas web para negocios como esta, con botón de WhatsApp, y apps a la medida para control de mantenimiento e inventario.']];
-document.getElementById('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+document.getElementById('faq').innerHTML=faq.map(([q,a],k)=>`<details><summary><span class="qn">P.${String(k+1).padStart(3,'0')}</span><span style="flex:1">${q}</span></summary><p>${a}</p></details>`).join('');
 
 }
 </script>
