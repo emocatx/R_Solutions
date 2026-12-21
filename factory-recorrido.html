@@ -125,15 +125,26 @@ footer{background:#111;color:#bbb;padding:32px max(5vw,16px);font-size:14px;disp
 .nts-e{font:500 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#2563eb;margin-bottom:16px}
 .nts-t h2{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.03em;font-size:clamp(34px,4.8vw,58px);line-height:1.05}
 .nts-t p:last-child{color:#555;margin-top:18px;max-width:420px;font-size:17px}
-.nts-st{display:flex;flex-direction:column;gap:12px}
-.nt{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.8);border-radius:20px;padding:14px 16px;box-shadow:0 20px 40px -18px rgba(30,60,110,.35);text-align:left;opacity:0;transform:translateY(40px) scale(.96);transition:opacity .6s calc(var(--i)*.18s),transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.18s)}
+.nts-st{display:flex;flex-direction:column;gap:8px;width:100%;max-width:390px;margin-inline:auto;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.nt{position:relative;display:flex;gap:10px;align-items:center;padding:11px 14px 11px 11px;border-radius:24px;background:rgba(246,246,248,.62);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 1px rgba(0,0,0,.03),0 14px 34px -14px rgba(30,55,100,.32);color:#000;text-align:left;letter-spacing:-.012em;opacity:0;transform:translateY(-18px) scale(.97);transition:opacity .45s calc(var(--i)*.22s),transform .8s cubic-bezier(.18,1.25,.4,1) calc(var(--i)*.22s)}
 .nts.on .nt{opacity:1;transform:none}
-.nt:nth-child(2){margin-left:7%}.nt:nth-child(3){margin-left:2%}.nt:nth-child(4){margin-left:10%}
-.nt-ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none}.nt-ic svg{width:22px;height:22px;fill:#fff}
-.nt-b{flex:1;min-width:0}.nt-h{display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.04em;color:#6b7280;margin-bottom:2px}
-.nt b{display:block;font-size:15px}.nt p{margin:0;font-size:14.5px;color:#222}
-@media(max-width:800px){.nts-in{grid-template-columns:1fr}.nt:nth-child(n){margin-left:0}}
-@media(prefers-reduced-motion:reduce){.nt{opacity:1;transform:none}.nts-o circle{display:none}}
+.nt-ic,.nt-av{position:relative;flex:none;width:38px;height:38px}
+.nt-ic>svg,.nt-ic>span{width:38px;height:38px;border-radius:9.5px;display:block;overflow:hidden;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
+.nt-av>.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:15px;letter-spacing:0;overflow:hidden}
+.nt-av>.bd{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1.5px rgba(246,246,248,1)}
+.nt-b{flex:1;min-width:0;line-height:1.27}
+.nt-h{display:flex;align-items:baseline;gap:8px}
+.nt-h b{flex:1;min-width:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt-h time{flex:none;font-size:13px;color:rgba(60,60,67,.6)}
+.nt-s{font-size:15px;font-weight:600}
+.nt p{margin:0;font-size:15px;color:#000;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nt-th{flex:none;width:38px;height:38px;border-radius:8px;overflow:hidden;align-self:center}
+.nt.grp{margin-bottom:16px}
+.nt.grp::before,.nt.grp::after{content:"";position:absolute;left:50%;border-radius:0 0 20px 20px;background:rgba(240,241,245,.55);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 .5px rgba(0,0,0,.04),0 8px 18px -10px rgba(30,55,100,.25);z-index:-1}
+.nt.grp::before{width:calc(100% - 20px);height:12px;bottom:-9px;transform:translateX(-50%)}
+.nt.grp::after{width:calc(100% - 40px);height:12px;bottom:-17px;transform:translateX(-50%);opacity:.7}
+@media(max-width:800px){.nts-in{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.nt{opacity:1;transform:none;transition:none}.nts-o circle{display:none}}
 
 .fl{background:rgba(255,255,255,.75)!important;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-radius:18px!important;border:1px solid rgba(255,255,255,.9);box-shadow:0 20px 40px -18px rgba(30,60,110,.4)!important}
 </style>
@@ -186,7 +197,7 @@ footer{background:#111;color:#bbb;padding:32px max(5vw,16px);font-size:14px;disp
 <circle r="6" fill="#2563eb"><animateMotion dur="9s" repeatCount="indefinite" path="M220,560a380,120 0 1,1 760,0a380,120 0 1,1 -760,0"/></circle>
 <circle r="5" fill="#111"><animateMotion dur="6s" repeatCount="indefinite" path="M350,560a250,80 0 1,0 500,0a250,80 0 1,0 -500,0"/></circle>
 <circle r="6" fill="#E10600"><animateMotion dur="20s" repeatCount="indefinite" path="M-60,560a660,230 0 1,1 1320,0a660,230 0 1,1 -1320,0"/></circle></svg></div>
-<div class="nts-in"><div class="nts-t"><p class="nts-e">Notificaciones</p><h2>Te enteras de todo,<br><mark>al momento.</mark></h2><p>Cada orden, alerta y cierre aparece en vivo en Factory para quien le toca. Nadie tiene que preguntar.</p></div><div class="nts-st" id="ntst"><div class="nt" style="--i:0"><span class="nt-ic" style="background:#25D366"><svg viewBox="0 0 32 32"><use href="#W"/></svg></span><div class="nt-b"><div class="nt-h"><span>WHATSAPP</span><span>08:52</span></div><b>Supervisor de turno</b><p>¿Ya quedó el montacargas 12?</p></div></div><div class="nt" style="--i:1"><span class="nt-ic" style="background:#111"><svg viewBox="0 0 512 512"><use href="#F"/></svg></span><div class="nt-b"><div class="nt-h"><span>FACTORY</span><span>08:53</span></div><b>Orden #0142 cerrada</b><p>Ruedas · mala operación · 1.4 h de paro</p></div></div><div class="nt" style="--i:2"><span class="nt-ic" style="background:#111"><svg viewBox="0 0 512 512"><use href="#F"/></svg></span><div class="nt-b"><div class="nt-h"><span>FACTORY</span><span>09:10</span></div><b>Alerta de mínimo</b><p>Filtro FA-220: quedan 2 piezas</p></div></div><div class="nt" style="--i:3"><span class="nt-ic" style="background:#111"><svg viewBox="0 0 512 512"><use href="#F"/></svg></span><div class="nt-b"><div class="nt-h"><span>FACTORY</span><span>09:30</span></div><b>Preventivos de hoy</b><p>8 servicios · 3 en Almacén Norte</p></div></div></div></div></section>
+<div class="nts-in"><div class="nts-t"><p class="nts-e">Notificaciones</p><h2>Te enteras de todo,<br><mark>al momento.</mark></h2><p>Cada orden, alerta y cierre aparece en vivo en Factory para quien le toca. Nadie tiene que preguntar.</p></div><div class="nts-st" id="ntst"><div class="nt" style="--i:0"><span class="nt-av"><span class="av" style="background:linear-gradient(180deg,#A6ABB7,#858A96)">ST</span><span class="bd"><svg viewBox="0 0 38 38"><defs><linearGradient id="gwa2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FFC7B"/><stop offset="1" stop-color="#28B53F"/></linearGradient></defs><rect width="38" height="38" fill="url(#gwa2)"/><svg x="7" y="7" width="24" height="24" viewBox="0 0 32 32" fill="#fff"><use href="#W"/></svg></svg></span></span><div class="nt-b"><div class="nt-h"><b>Supervisor de turno</b><time>8:52</time></div><p>¿Ya quedó el montacargas 12?</p></div></div><div class="nt" style="--i:1"><span class="nt-ic"><svg viewBox="0 0 512 512"><use href="#F"/></svg></span><div class="nt-b"><div class="nt-h"><b>Orden #0142 cerrada</b><time>8:53</time></div><p>Ruedas · mala operación · 1.4 h de paro</p></div></div><div class="nt" style="--i:2"><span class="nt-ic"><svg viewBox="0 0 512 512"><use href="#F"/></svg></span><div class="nt-b"><div class="nt-h"><b>Alerta de mínimo</b><time>hace 2 min</time></div><p>Filtro FA-220: quedan 2 piezas en Almacén Norte</p></div></div><div class="nt grp" style="--i:3"><span class="nt-ic"><svg viewBox="0 0 512 512"><use href="#F"/></svg></span><div class="nt-b"><div class="nt-h"><b>Preventivos de hoy</b><time>ahora</time></div><p>8 servicios · 3 en Almacén Norte</p></div></div></div></div></section>
 <section class="tour" id="tour"><div class="tg">
 <div class="steps" id="steps">
 <div class="stp" data-s="0"><p class="mono">002 · Recorrido</p><h3>Escanea el QR del equipo.</h3><p>Cada máquina lleva su etiqueta. El técnico apunta el celular y Factory abre ese equipo.</p></div>
