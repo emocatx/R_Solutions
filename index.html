@@ -227,10 +227,10 @@ footer{background:#111!important}
 /* menú estilo Apple */
 html{scroll-padding-top:64px}
 .gn{position:relative;z-index:30;background:rgba(250,250,252,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#1d1d1f;font-size:12.5px}
-.gn-in{max-width:1024px;margin:0 auto;height:48px;display:flex;align-items:center;gap:8px;padding:0 22px}
+.gn-in{max-width:none;margin:0;height:48px;display:flex;align-items:center;gap:8px;padding:0 22px}
 .gn-logo{display:flex;align-items:center;gap:6px;text-decoration:none;font-family:"Archivo Black",sans-serif;font-size:12px;letter-spacing:.02em;margin-right:auto;flex:none}
 .gn-logo svg{width:26px;height:17px;fill:currentColor}
-.gn-l{display:flex;flex:1;justify-content:space-between;list-style:none;margin:0 24px;padding:0}
+.gn-l{display:flex;flex:1;justify-content:flex-end;gap:clamp(4px,1.4vw,22px);list-style:none;margin:0 12px 0 24px;padding:0}
 .gn-l a{display:block;padding:0 8px;line-height:48px;text-decoration:none;opacity:.8;transition:opacity .2s}
 .gn-l a:hover,.gn-l a[aria-expanded=true]{opacity:1}
 .gn-ic{display:grid;place-items:center;width:40px;height:40px;color:#1FAF55;flex:none}.gn-ic svg{width:19px;height:19px}
@@ -257,12 +257,12 @@ html{scroll-padding-top:64px}
 .gn-m.on li:nth-child(2){animation-delay:.03s}.gn-m.on li:nth-child(3){animation-delay:.06s}.gn-m.on li:nth-child(4){animation-delay:.09s}.gn-m.on li:nth-child(5){animation-delay:.12s}.gn-m.on li:nth-child(6){animation-delay:.15s}.gn-m.on li:nth-child(7){animation-delay:.18s}
 .gn-mw svg{width:20px;height:20px}
 .ln{position:sticky;top:0;z-index:15;background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.12)}
-.ln-in{max-width:1024px;margin:0 auto;height:52px;display:flex;align-items:center;gap:20px;padding:0 22px}
+.ln-in{max-width:none;margin:0;height:52px;display:flex;align-items:center;gap:20px;padding:0 22px}
 .ln-t{font-family:"Archivo Black",sans-serif;font-size:19px;text-decoration:none;margin-right:auto}
 .ln-l{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:12.5px}.ln-l a{text-decoration:none;opacity:.8}.ln-l a:hover{opacity:1}
 .ln-b{background:#1FAF55;color:#fff;border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:600;text-decoration:none;min-height:28px;display:inline-flex;align-items:center}.ln-b:hover{background:#178f45}
-@media(max-width:860px){.gn-l{display:none}.gn-logo{margin-right:auto}.gn-bg{display:block}.gn-fly{display:none}.ln-l{display:none}.ln-t{font-size:17px}}
-@media(min-width:861px){.gn-m{display:none!important}}
+@media(max-width:1060px){.gn-l{display:none}.gn-logo{margin-right:auto}.gn-bg{display:block}.gn-fly{display:none}.ln-l{display:none}.ln-t{font-size:17px}}
+@media(min-width:1061px){.gn-m{display:none!important}}
 @media(prefers-reduced-motion:reduce){.gn-fly,.gn-bg span,.gn-scrim{transition:none}.gn-p.on,.gn-m.on li{animation:none}}
 </style>
 </head>
@@ -275,9 +275,12 @@ html{scroll-padding-top:64px}
 <div class="gn-in">
 <a class="gn-logo" href="#inicio" aria-label="R Solution, inicio"><svg aria-hidden="true"><use href="#R"/></svg><span>SOLUTION</span></a>
 <ul class="gn-l">
+<li><a href="#porque">Por qué</a></li>
 <li><a href="#empresas" data-p="emp" aria-haspopup="true" aria-expanded="false">Empresas</a></li>
 <li><a href="#hogar" data-p="hog" aria-haspopup="true" aria-expanded="false">Hogar</a></li>
 <li><a href="#qr" data-p="fac" aria-haspopup="true" aria-expanded="false">Factory</a></li>
+<li><a href="#servicios">Servicios</a></li>
+<li><a href="#ahorro">Precios</a></li>
 <li><a href="#proceso">Cómo trabajamos</a></li>
 <li><a href="#zona">Zona</a></li>
 <li><a href="#preguntas">Preguntas</a></li>
@@ -293,10 +296,10 @@ html{scroll-padding-top:64px}
 </div></div>
 </nav>
 <div class="gn-m" id="gnm" hidden><ul>
-<li><a href="#empresas">Empresas</a></li><li><a href="#hogar">Hogar</a></li><li><a href="#qr">Factory</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#zona">Zona</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li>
+<li><a href="#porque">Por qué</a></li><li><a href="#empresas">Empresas</a></li><li><a href="#hogar">Hogar</a></li><li><a href="#qr">Factory</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#ahorro">Precios</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#zona">Zona</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li>
 </ul><a class="btn wa gn-mw" data-m="Hola R Solution, quiero una cotización." href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>Cotizar por WhatsApp</a></div>
 <div class="gn-scrim" id="gns" aria-hidden="true"></div>
-<div class="ln" id="ln"><div class="ln-in"><a class="ln-t" href="#inicio">R Solution</a><ul class="ln-l"><li><a href="#porque">Por qué</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#ahorro">Precios</a></li></ul><a class="ln-b wa" data-m="Hola R Solution, quiero una cotización." href="#contacto" target="_blank" rel="noopener">Cotizar</a></div></div>
+<div class="ln" id="ln"><div class="ln-in"><a class="ln-t" href="#inicio">R Solution</a><a class="ln-b wa" data-m="Hola R Solution, quiero una cotización." href="#contacto" target="_blank" rel="noopener">Cotizar</a></div></div>
 
 <header class="hero" id="inicio"><div class="in hc">
 <h1 class="up">Tu operación,<br><mark>siempre en marcha.</mark></h1>
