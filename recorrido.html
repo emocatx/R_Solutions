@@ -366,6 +366,25 @@ summary{align-items:baseline}
 .cl-s{color:#555;margin:22px auto 0;max-width:420px;font-size:15px}
 @media(max-width:700px){.cl-i b{display:none}.cl-i{font-size:calc(11px + var(--z)*5px)}.cl-i svg{width:calc(18px + var(--z)*8px);height:calc(18px + var(--z)*8px)}.cl-i svg{width:calc(24px + var(--z)*14px)!important;height:calc(24px + var(--z)*14px)!important}}
 @media(prefers-reduced-motion:reduce){.cl-i{will-change:auto}}
+
+/* notificaciones tipo iPhone */
+.nts{position:relative;overflow:hidden;background:linear-gradient(180deg,#eaf1fb 0%,#f6f9fd 55%,#fff 100%);padding:clamp(90px,12vw,160px) max(5vw,16px)}
+.nts-o{position:absolute;inset:0;pointer-events:none}.nts-o svg{width:100%;height:100%}
+.nts-in{position:relative;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.nts-e{font:500 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#2563eb;margin-bottom:16px}
+.nts-t h2{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.03em;font-size:clamp(34px,4.8vw,58px);line-height:1.05}
+.nts-t p:last-child{color:#555;margin-top:18px;max-width:420px;font-size:17px}
+.nts-st{display:flex;flex-direction:column;gap:12px}
+.nt{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.8);border-radius:20px;padding:14px 16px;box-shadow:0 20px 40px -18px rgba(30,60,110,.35);text-align:left;opacity:0;transform:translateY(40px) scale(.96);transition:opacity .6s calc(var(--i)*.18s),transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.18s)}
+.nts.on .nt{opacity:1;transform:none}
+.nt:nth-child(2){margin-left:7%}.nt:nth-child(3){margin-left:2%}.nt:nth-child(4){margin-left:10%}
+.nt-ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none}.nt-ic svg{width:22px;height:22px;fill:#fff}
+.nt-b{flex:1;min-width:0}.nt-h{display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.04em;color:#6b7280;margin-bottom:2px}
+.nt b{display:block;font-size:15px}.nt p{margin:0;font-size:14.5px;color:#222}
+@media(max-width:800px){.nts-in{grid-template-columns:1fr}.nt:nth-child(n){margin-left:0}}
+@media(prefers-reduced-motion:reduce){.nt{opacity:1;transform:none}.nts-o circle{display:none}}
+
+.xfl{background:rgba(255,255,255,.75)!important;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-radius:18px!important;border:1px solid rgba(255,255,255,.9);box-shadow:0 20px 40px -18px rgba(30,60,110,.4)!important}
 </style>
 </head>
 <body>
@@ -489,6 +508,12 @@ summary{align-items:baseline}
 </div>
 </div></section>
 
+<section class="nts" id="avisos"><div class="nts-o" aria-hidden="true"><svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#9fb4d1" stroke-width="1.2"><ellipse cx="600" cy="560" rx="520" ry="170"/><ellipse cx="600" cy="560" rx="380" ry="120" stroke-dasharray="5 7"/><ellipse cx="600" cy="560" rx="250" ry="80"/><ellipse cx="600" cy="560" rx="660" ry="230" stroke-dasharray="2 9"/></g>
+<circle r="7" fill="#2563eb"><animateMotion dur="14s" repeatCount="indefinite" path="M80,560a520,170 0 1,0 1040,0a520,170 0 1,0 -1040,0"/></circle>
+<circle r="6" fill="#2563eb"><animateMotion dur="9s" repeatCount="indefinite" path="M220,560a380,120 0 1,1 760,0a380,120 0 1,1 -760,0"/></circle>
+<circle r="5" fill="#111"><animateMotion dur="6s" repeatCount="indefinite" path="M350,560a250,80 0 1,0 500,0a250,80 0 1,0 -500,0"/></circle>
+<circle r="6" fill="#E10600"><animateMotion dur="20s" repeatCount="indefinite" path="M-60,560a660,230 0 1,1 1320,0a660,230 0 1,1 -1320,0"/></circle></svg></div>
+<div class="nts-in"><div class="nts-t"><p class="nts-e">Comunicación</p><h2>Siempre sabes<br><mark>qué está pasando.</mark></h2><p>Te avisamos cuando vamos, cuando terminamos y cuándo toca la siguiente visita. Todo por WhatsApp.</p></div><div class="nts-st" id="ntst"><div class="nt" style="--i:0"><span class="nt-ic" style="background:#25D366"><svg viewBox="0 0 32 32"><use href="#W"/></svg></span><div class="nt-b"><div class="nt-h"><span>WHATSAPP</span><span>08:52</span></div><b>R Solution</b><p>Llegamos en 20 minutos a tu nave 🚐</p></div></div><div class="nt" style="--i:1"><span class="nt-ic" style="background:#25D366"><svg viewBox="0 0 32 32"><use href="#W"/></svg></span><div class="nt-b"><div class="nt-h"><span>WHATSAPP</span><span>11:40</span></div><b>R Solution</b><p>Listo. Te mandamos el reporte con fotos 📸</p></div></div><div class="nt" style="--i:2"><span class="nt-ic" style="background:#1a73e8"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div class="nt-b"><div class="nt-h"><span>CORREO</span><span>11:42</span></div><b>Reporte de servicio.pdf</b><p>4 equipos revisados · 2 hallazgos</p></div></div><div class="nt" style="--i:3"><span class="nt-ic" style="background:#fff;border:1px solid #ddd"><svg viewBox="0 0 24 24"><text x="12" y="9" text-anchor="middle" font-size="6" fill="#E10600" font-family="Inter" font-weight="700">ENE</text><text x="12" y="20" text-anchor="middle" font-size="11" fill="#111" font-family="Inter" font-weight="700">15</text></svg></span><div class="nt-b"><div class="nt-h"><span>CALENDARIO</span><span>11:43</span></div><b>Próxima visita preventiva</b><p>Jueves 15 de enero · 9:00 am</p></div></div></div></div></section>
 <section class="xtour" id="servicios"><div class="xtg">
 <div class="xsteps" id="xsteps"></div>
 <div class="xdev"><div class="xcardw" id="xscr"></div></div>
@@ -695,5 +720,7 @@ document.getElementById('faq').innerHTML=faq.map(([q,a],k)=>`<details><summary><
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+<script>{const n=document.getElementById('avisos');new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){n.classList.add('on');o.disconnect()}}),{threshold:.3}).observe(n)}</script>
 </body>
 </html>
