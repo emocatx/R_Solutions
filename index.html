@@ -297,6 +297,19 @@ summary{align-items:baseline}
 .rcpt .t{font-weight:700;font-size:16px}.rcpt .g{color:#178f45}
 .rcpt p{font-size:11px;color:#777;margin-top:14px;text-align:center}
 @media(max-width:800px){.pers{grid-template-columns:1fr}}
+
+/* nube de servicios estilo bracket */
+.cloud{position:relative;min-height:clamp(620px,92vh,860px);overflow:hidden;display:grid;place-items:center;padding:80px 16px}
+.cl-f{position:absolute;inset:0;pointer-events:none}
+.cl-i{position:absolute;display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:700;font-size:calc(14px + var(--z)*8px);color:#111;opacity:calc(.25 + var(--z)*.75);filter:blur(calc((1 - var(--z))*5px));transform:translate(-50%,-50%);will-change:transform}
+.cl-i svg{width:calc(22px + var(--z)*14px);height:calc(22px + var(--z)*14px);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cl-i b{font-weight:700}.cl-i:nth-child(3n){color:#E10600}.cl-i:nth-child(4n){color:#1FAF55}
+.cl-c{position:relative;z-index:2;text-align:center;max-width:720px}
+.cl-e{font:500 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#E10600;margin-bottom:18px}
+.cl-c h2{font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.03em;font-size:clamp(36px,6vw,72px);line-height:1.04}
+.cl-s{color:#555;margin:22px auto 0;max-width:420px;font-size:15px}
+@media(max-width:700px){.cl-i b{display:none}.cl-i{font-size:calc(11px + var(--z)*5px)}.cl-i svg{width:calc(18px + var(--z)*8px);height:calc(18px + var(--z)*8px)}.cl-i svg{width:calc(24px + var(--z)*14px)!important;height:calc(24px + var(--z)*14px)!important}}
+@media(prefers-reduced-motion:reduce){.cl-i{will-change:auto}}
 </style>
 </head>
 <body>
@@ -422,9 +435,9 @@ summary{align-items:baseline}
 <div class="ctr"><a class="btn pillb" id="cw" target="_blank" rel="noopener" href="#contacto">Pedir este servicio <b aria-hidden="true">&rarr;</b></a></div>
 </div></section>
 
-<section class="band orbitw" aria-label="Servicios de R Solution"><div class="in">
-<div class="orbit" id="orbit"><p class="oc">Todo el mantenimiento,<br><mark>un solo proveedor.</mark></p></div>
-</div></section>
+<section class="cloud" aria-label="Servicios de R Solution"><div class="cl-f" id="cloud"></div>
+<div class="cl-c"><p class="cl-e">10 servicios · un solo número</p><h2>Todo el mantenimiento,<br>un solo proveedor.</h2><p class="cl-s">Clima, andenes, montacargas, electricidad, cámaras, tu casa y hasta tu software. Una sola llamada y un solo reporte.</p></div>
+</section>
 
 <section class="band" id="empresas"><div class="in">
 <div class="head"><h2>Para empresas</h2><p>Toca cualquier servicio para escribirnos por WhatsApp. Un solo proveedor para todo el mantenimiento de tu nave, bodega o sucursal, con visitas programadas y precio fijo por póliza.</p></div>
@@ -529,10 +542,14 @@ const card=([i,t,d,l],k)=>`<a class="row wa" data-m="Hola R Solution, me interes
 document.getElementById('mq').innerHTML=Array(2).fill([...biz,...home].map(x=>`<svg viewBox="0 0 40 40">${ic[x[0]]}</svg><span>${x[1]}</span>`).join('')).join('');
 document.getElementById('biz').innerHTML=biz.map(card).join('');
 document.getElementById('home').innerHTML=home.map(card).join('');
-{const o=document.getElementById('orbit');const items=[...biz,...home.filter(h=>!biz.some(b=>b[0]==h[0]))];
-const r=document.createElement('div');r.className='ring';
-r.innerHTML=items.map((x,i)=>{const a=i/items.length*2*Math.PI-Math.PI/2;return `<span class="oi" style="left:${50+44*Math.cos(a)}%;top:${50+44*Math.sin(a)}%" title="${x[1]}"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[x[0]]}</svg><em>${x[1]}</em></span>`}).join('');
-o.prepend(r);}
+{const f=document.getElementById('cloud'),items=[...biz,...home.filter(h=>!biz.some(b=>b[0]==h[0]))];
+const P=[[8,18,.3],[32,12,.55],[60,7,.2],[80,16,.6],[94,46,.25],[30,86,.95],[68,88,.9],[5,50,.2],[8,78,.5],[92,74,.5],[48,30,.05],[50,70,.05]];
+f.innerHTML=items.map((x,i)=>{const [l,t,z]=P[i%P.length];return `<span class="cl-i" data-z="${z}" data-ax="${l<20?0:l>80?-100:-50}" style="left:${l}%;top:${t}%;--z:${z}"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[x[0]]}</svg><b>${x[1]}</b></span>`}).join('');
+const its=[...f.children],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let mx=0,my=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const sec=f.parentNode;const tk=()=>{const r=sec.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const c=(r.top+r.height/2-innerHeight/2);
+its.forEach(e=>{const z=+e.dataset.z;e.style.transform=`translate(${e.dataset.ax}%,-50%) translate3d(${mx*z*-50}px,${c*(z-.5)*-.35+my*z*-30}px,0)`})}requestAnimationFrame(tk)};
+if(!RM)requestAnimationFrame(tk);}
 const steps=[['Solicitud','Te respondemos en menos de 2 horas.'],['Visita','Revisamos y etiquetamos tus equipos.'],['Cotización','Por escrito, en menos de 24 horas.'],['Aprobación','Confirmas y agendamos.'],['Trabajo','Con checklist y fotos antes y después.'],['Reporte','Con fotos de antes y después.'],['Seguimiento','Te recordamos el siguiente servicio.']];
 document.getElementById('steps').innerHTML=steps.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('');
 const z=['Tlajomulco de Zúñiga','El Salto','Guadalajara','Zapopan','Tlaquepaque','Tonalá','Parque industrial El Salto','Corredor López Mateos Sur'];
