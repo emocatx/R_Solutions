@@ -278,6 +278,25 @@ summary{align-items:baseline}
 .tl .tot{border-bottom:0;padding-top:20px}.tl .tot span{font-weight:700}.tl .tot i{color:var(--red);font-weight:500}
 .tl .ok i{color:#1FAF55}
 @media(max-width:600px){.tl div{grid-template-columns:78px 1fr;}.tl i{grid-column:2}}
+
+/* ideas de bracket.io */
+.ann{display:block;background:#111;color:#fff;text-align:center;font-size:13px;padding:9px 16px;text-decoration:none;position:relative;z-index:31}
+.ann b{font-weight:700}.ann span{color:#bdbdbd;margin-left:6px}.ann:hover span{color:#fff}
+.pers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(36px,5vw,56px);text-align:left}
+.per{background:var(--soft);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;transition:transform .25s,background .25s}
+.per:hover{transform:translateY(-4px);background:#e9e9e9}
+.per svg{width:40px;height:40px;fill:none;stroke:#111;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.per small{font:500 11px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;color:#777;text-transform:uppercase}
+.per p{color:var(--mute)}.per em{font-style:normal;font-weight:700;margin-top:auto}
+.rcpt{max-width:420px;margin:44px auto 0;background:#fff;border:1px solid #ddd;border-radius:6px;padding:28px 26px 30px;text-align:left;font:500 14px/1.6 "IBM Plex Mono",ui-monospace,monospace;box-shadow:0 24px 50px -24px rgba(0,0,0,.25);position:relative;transform:rotate(-1deg)}
+.rcpt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 6px -2px,transparent 7px,#fff 7.5px) 0 0/12px 10px repeat-x}
+.rcpt .tag{position:absolute;top:-12px;right:16px;background:var(--red);color:#fff;font-size:11px;letter-spacing:.08em;padding:3px 10px;border-radius:999px;transform:rotate(3deg)}
+.rcpt h3{font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em;text-align:center;margin-bottom:14px}
+.rcpt div{display:flex;justify-content:space-between;gap:12px}
+.rcpt hr{border:0;border-top:1px dashed #999;margin:12px 0}
+.rcpt .t{font-weight:700;font-size:16px}.rcpt .g{color:#178f45}
+.rcpt p{font-size:11px;color:#777;margin-top:14px;text-align:center}
+@media(max-width:800px){.pers{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -285,6 +304,7 @@ summary{align-items:baseline}
 <symbol id="R" viewBox="130 265 780 490"><path d="M145 272 L750 272 Q890 280 872 420 L826 590 L670 590 L724 422 L392 422 Z"/><path d="M135 750 L212 520 Q245 430 330 432 Q375 434 410 455 L903 750 L612 750 L346 590 L292 750 Z"/></symbol>
 </defs></svg>
 
+<a class="ann" href="#qr"><b>Nuevo:</b> Factory, nuestra app de mantenimiento con código QR<span>Conócela &rarr;</span></a>
 <nav class="gn" id="gn" aria-label="Principal">
 <div class="gn-in">
 <a class="gn-logo" href="#inicio" aria-label="R Solution, inicio"><svg aria-hidden="true"><use href="#R"/></svg><span>SOLUTION</span></a>
@@ -323,6 +343,15 @@ summary{align-items:baseline}
 </div></header>
 <div class="mq" aria-hidden="true"><div class="tr" id="mq"></div></div>
 
+<section class="band st" id="para"><div class="in">
+<h2 class="sth rv">¿Quién eres?</h2>
+<p class="stp rv">Elige tu caso y ve directo a lo que te sirve.</p>
+<div class="pers">
+<a class="per rv" href="#empresas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 42V20l12-8v8l12-8v8l12-8v30z"/><path d="M12 34h6M22 34h6M32 34h6"/></svg><small>Gerente de planta</small><h3>Que la operación no se detenga</h3><p>Pólizas con visitas programadas y precio fijo para clima, andenes, montacargas y electricidad.</p><em>Ver servicios para empresas &rarr;</em></a>
+<a class="per rv" href="#qr"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="13" height="13"/><rect x="27" y="8" width="13" height="13"/><rect x="8" y="27" width="13" height="13"/><path d="M27 27h5v5h-5zM35 35h5v5h-5z"/></svg><small>Jefe de mantenimiento</small><h3>Control de equipos y refacciones</h3><p>Factory: órdenes de trabajo, planes, almacén e indicadores con código QR.</p><em>Conocer Factory &rarr;</em></a>
+<a class="per rv" href="#hogar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 23L24 8l18 15"/><path d="M11 20v20h26V20"/><path d="M20 40V29h8v11"/></svg><small>Dueño de casa</small><h3>Tu casa en orden, con garantía</h3><p>Minisplits, electricidad, cámaras y tinacos, con reporte de fotos y precio desde el principio.</p><em>Ver servicios para tu casa &rarr;</em></a>
+</div></div></section>
+
 <section class="band st" id="porque"><div class="in">
 <h2 class="sth rv">Enfócate en tu negocio,<br>no en lo que se descompone.</h2>
 <div class="pair">
@@ -359,7 +388,7 @@ summary{align-items:baseline}
 
 <section class="band st" id="paro"><div class="in">
 <h2 class="sth rv">Lo que cuesta<br><mark>un solo paro.</mark></h2>
-<p class="stp rv">Un ejemplo real de lo que pasa cuando un equipo falla sin mantenimiento.</p>
+<p class="stp rv">Un ejemplo de lo que pasa cuando un equipo falla sin mantenimiento.</p>
 <div class="tl rv">
 <div><b>2:30 PM</b><span>Se apaga el clima de la oficina o se traba el andén.</span><i>0 h</i></div>
 <div><b>2:45 PM</b><span>Empiezas a buscar técnico por teléfono.</span><i>+0.25 h</i></div>
@@ -368,6 +397,17 @@ summary{align-items:baseline}
 <div><b>DÍA 3</b><span>Vuelve a fallar porque nadie revisó la causa.</span><i>+?</i></div>
 <div class="tot"><b>TOTAL</b><span>Más de un día de operación detenida, más la reparación urgente.</span><i>&gt;24 h</i></div>
 <div class="tot ok"><b>CON PÓLIZA</b><span>La falla se detecta en la visita programada, antes del paro.</span><i>0 h</i></div>
+</div>
+<div class="rcpt rv" role="img" aria-label="Recibo ilustrativo: una falla sin mantenimiento puede costar alrededor de 20 mil pesos contra 900 de una visita preventiva">
+<span class="tag">ILUSTRATIVO</span>
+<h3>RECIBO DE UNA FALLA</h3>
+<div><span>Reparación urgente</span><span>$4,500</span></div>
+<div><span>Refacción con sobreprecio</span><span>$2,800</span></div>
+<div><span>Horas extra del personal</span><span>$1,600</span></div>
+<div><span>Operación detenida (8 h)</span><span>$12,000</span></div>
+<hr><div class="t"><span>TOTAL</span><span>$20,900</span></div>
+<hr><div class="g"><span>Visita preventiva</span><span>desde $900</span></div>
+<p>Ejemplo con cifras ilustrativas. El costo real depende de tu operación.</p>
 </div>
 </div></section>
 
@@ -500,7 +540,7 @@ document.getElementById('zones').innerHTML=z.map((x,i)=>`<span class="${i==0?'on
 const WA='523351249759';
 const wl=m=>'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
 
-{const L={porque:'El problema',todo:'Un solo proveedor',ahorro:'Costos',paro:'Un paro',servicios:'Servicios',empresas:'Empresas',hogar:'Hogar',qr:'App Factory',proceso:'Proceso',zona:'Zona',preguntas:'Preguntas',contacto:'Contacto'};
+{const L={para:'Para quién',porque:'El problema',todo:'Un solo proveedor',ahorro:'Costos',paro:'Un paro',servicios:'Servicios',empresas:'Empresas',hogar:'Hogar',qr:'App Factory',proceso:'Proceso',zona:'Zona',preguntas:'Preguntas',contacto:'Contacto'};
 Object.keys(L).forEach((id,k)=>{const h=document.querySelector('#'+id+' .car')||document.querySelector('#'+id+' h2');if(!h)return;const e=document.createElement('span');e.className='eye';e.textContent=String(k+1).padStart(3,'0')+' · '+L[id];h.before(e);});}
 document.querySelectorAll('.wa').forEach(a=>a.href=wl(a.dataset.m));
 {const gn=document.getElementById('gn'),fly=document.getElementById('gnfly'),sc=document.getElementById('gns'),tr=[...gn.querySelectorAll('[data-p]')].filter(a=>a.tagName=='A'),ps=[...fly.querySelectorAll('.gn-p')];
