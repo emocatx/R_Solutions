@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory · recorrido</title>
+<meta name="claude:search" content="Página de presentación de Factory, una aplicación de software a la medida que funciona con códigos QR para controlar mantenimiento de máquinas, almacén de refacciones, inventario y órdenes de trabajo. Incluye una demo interactiva de escaneo y botón de WhatsApp para pedir una demostración.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#111;--mute:#5f5f66;--soft:#f5f5f7;--line:#e3e3e8;--red:#E10600;--blue:#0071E3;--ok:#1FAF55;--amb:#E8A100}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;line-height:1.04;margin:0}
+p{margin:0}a{color:inherit}
+mark{background:#111;color:#fff;padding:0 .16em;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mono{font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid #111;color:#111;background:#fff;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn.wa{background:#1FAF55;border-color:#1FAF55;color:#fff}.btn svg{width:20px;height:20px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ann{display:block;background:#111;color:#fff;text-align:center;font-size:13px;padding:9px 16px;text-decoration:none}.ann span{color:#bbb;margin-left:6px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+nav .in{display:flex;align-items:center;gap:22px;height:56px;padding:0 22px}
+.brand{display:flex;align-items:center;gap:9px;font-family:"Archivo Black",sans-serif;font-size:19px;text-decoration:none;margin-right:auto}.brand svg{width:28px;height:28px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:13px}nav ul a{text-decoration:none;opacity:.8}nav ul a:hover{opacity:1}
+nav .btn{min-height:36px;padding:0 16px;font-size:13px}
+@media(max-width:760px){nav ul{display:none}}
+/* hero */
+.hero{position:relative;min-height:170vh}
+.hs{position:sticky;top:56px;height:calc(100vh - 56px);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:clamp(32px,6vh,72px);text-align:center}
+.bg{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#d9d9de 1px,transparent 1px);background-size:26px 26px;opacity:.6}
+.ht{position:relative;z-index:1;padding:0 16px;will-change:transform,opacity}
+.ht h1{font-size:clamp(40px,7vw,88px)}
+.ht p{max-width:600px;margin:20px auto 0;color:var(--mute);font-size:clamp(16px,1.6vw,19px)}
+.ht .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.stage{perspective:1400px;position:relative;flex:none;margin-top:clamp(36px,6vh,64px);width:min(980px,94vw);height:560px;z-index:2}
+.ly{position:absolute;will-change:transform}
+.win{left:6%;right:6%;top:0;height:520px;background:#fff;border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;display:grid;grid-template-columns:170px 1fr}
+.win .side{background:#fafafa;border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:4px;font-size:12.5px}
+.win .side b{display:flex;align-items:center;gap:8px;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:14px;margin-bottom:12px}.win .side b svg{width:22px;height:22px}
+.win .side span{padding:7px 10px;border-radius:10px;color:#444}.win .side span.on{background:#111;color:#fff}
+.win .main{padding:20px 22px;background:var(--soft);display:flex;flex-direction:column;gap:14px;text-align:left}
+.win .main h4{margin:0;font:700 22px Inter,sans-serif;letter-spacing:-.02em}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.k{background:#fff;border-radius:16px;padding:14px}.k small{font-size:11.5px;color:var(--mute)}.k div{font:700 26px Inter,sans-serif;letter-spacing:-.02em}.k i{font-style:normal;font-size:11.5px;color:var(--ok)}
+.ords{background:#fff;border-radius:16px;padding:6px 14px;font-size:12.5px}
+.ords div{display:grid;grid-template-columns:62px 1fr auto;gap:10px;padding:9px 0;border-bottom:1px solid #f0f0f0;align-items:center}.ords div:last-child{border:0}
+.chip{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#eee}.chip.r{background:#fde7e6;color:#b10500}.chip.a{background:#fff3d6;color:#8a5d00}.chip.g{background:#e3f6ea;color:#127a3a}
+.bars{display:flex;align-items:flex-end;gap:6px;height:70px;background:#fff;border-radius:16px;padding:12px 14px}.bars span{flex:1;background:#111;border-radius:4px 4px 0 0}.bars span:nth-child(3){background:var(--red)}
+.ph{right:-1%;top:150px;width:200px;height:400px;background:#111;border-radius:34px;padding:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.ph .s{background:#fff;border-radius:26px;height:100%;padding:16px 12px;display:flex;flex-direction:column;gap:9px;text-align:left;font-size:11.5px}
+.ph .s .h{font-weight:700;font-size:14px;line-height:1.2}
+.ph .st{display:flex;gap:7px;align-items:center;background:var(--soft);border-radius:10px;padding:8px}.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.ph .bt{margin-top:auto;background:var(--blue);color:#fff;border-radius:999px;text-align:center;padding:10px;font-weight:700}
+.fl{background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 18px 40px -16px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.05);font-size:13px;display:flex;align-items:center;gap:10px;white-space:nowrap;text-align:left}
+.fl b{display:block;font-size:15px}.fl small{color:var(--mute)}
+.fl svg{width:30px;height:30px;flex:none}
+.f1{left:-2%;top:120px}.f2{left:2%;top:380px}.f3{right:16%;top:-34px}
+@media(max-width:760px){.win{left:0;right:0;grid-template-columns:1fr;height:460px}.win .side{display:none}.kp{grid-template-columns:1fr 1fr}.kp .k:nth-child(3){display:none}.ph{width:150px;height:300px;right:-2%;top:150px;border-radius:26px}.f1{left:-3%;top:260px}.f2,.f3{display:none}}
+/* caos -> orden */
+.chaos{position:relative;height:260vh;background:#111;color:#fff}
+.cs{position:sticky;top:56px;height:calc(100vh - 56px);overflow:hidden;display:grid;place-items:center}
+.cap{position:absolute;top:9vh;left:0;right:0;text-align:center;z-index:5;padding:0 16px}
+.cap .mono{color:#9a9a9a}
+.cap h2{font-size:clamp(30px,5vw,60px);margin-top:14px;min-height:2.2em}
+.cap h2 span{display:block;transition:opacity .4s}
+.it{position:absolute;left:50%;top:56%;will-change:transform,opacity;font-size:14px}
+.paper{background:#f4efe4;color:#333;width:190px;padding:14px;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.4);font-family:"IBM Plex Mono",monospace;font-size:11.5px;line-height:1.5}
+.paper b{display:block;border-bottom:1px solid #c9bfa9;margin-bottom:6px;font-size:12px}
+.xls{background:#fff;color:#111;border-radius:6px;overflow:hidden;font-size:11px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.xls div{display:grid;grid-template-columns:70px 80px 60px}.xls div span{border:1px solid #d6d6d6;padding:4px 6px}.xls div:first-child span{background:#e8f3ec;font-weight:700}
+.xls .err{background:#fde7e6;color:#b10500}
+.bub{background:#1FAF55;color:#fff;border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:230px;box-shadow:0 10px 30px rgba(0,0,0,.4)}.bub small{display:block;opacity:.8;font-size:11px}
+.note{background:#ffe066;color:#333;width:150px;padding:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);font-family:"Comic Sans MS","Segoe Print",cursive}
+.ok{background:#fff;color:#111;border-radius:22px;padding:24px 26px;width:min(380px,86vw);box-shadow:0 40px 80px -20px rgba(0,0,0,.6);text-align:left}
+.ok .row{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-family:"Archivo Black",sans-serif}.ok .row svg{width:28px;height:28px}
+.ok .big{font:700 52px Inter,sans-serif;letter-spacing:-.03em}.ok small{color:var(--mute)}
+.ok .ln{display:flex;justify-content:space-between;border-top:1px solid #eee;padding-top:10px;margin-top:10px;font-size:13.5px}
+/* tour */
+.tour{position:relative;background:var(--soft)}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:5vw;max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.steps{padding:30vh 0}
+.stp{min-height:80vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.25;transition:opacity .4s}
+.stp.on{opacity:1}
+.stp h3{font-size:clamp(28px,3.6vw,44px)}
+.stp p{color:var(--mute);font-size:18px;max-width:460px}
+.dev{position:sticky;top:calc(56px + 8vh);height:84vh;display:grid;place-items:center}
+.phone{width:300px;height:600px;background:#111;border-radius:48px;padding:13px;box-shadow:0 40px 80px -30px rgba(0,0,0,.45);position:relative}
+.scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff}
+.sv{position:absolute;inset:0;padding:22px 16px;display:flex;flex-direction:column;gap:10px;font-size:12.5px;opacity:0;transform:translateY(30px) scale(.97);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.sv.on{opacity:1;transform:none}
+.sv .tp{display:flex;align-items:center;gap:7px;font-family:"Archivo Black",sans-serif;font-size:14px}.sv .tp svg{width:20px;height:20px}
+.sv .h{font-weight:700;font-size:18px;line-height:1.2}.sv .sub{color:var(--mute);font-size:12px}
+.card{background:var(--soft);border-radius:14px;padding:11px 12px}
+.card .l{display:flex;justify-content:space-between;gap:8px;padding:5px 0}
+.cam{flex:1;background:#1b1b1b;border-radius:18px;display:grid;place-items:center;position:relative;overflow:hidden}
+.cam svg{width:110px;height:110px}.cam .scan{position:absolute;left:10%;right:10%;height:3px;background:var(--red);box-shadow:0 0 12px var(--red);animation:sc 1.8s ease-in-out infinite alternate}
+@keyframes sc{from{top:18%}to{top:80%}}
+.pb{margin-top:auto;background:var(--blue);color:#fff;border-radius:999px;text-align:center;padding:12px;font-weight:700}
+.mini{display:flex;align-items:flex-end;gap:5px;height:90px}.mini span{flex:1;background:#111;border-radius:3px 3px 0 0}
+.mobdev{display:none}
+@media(max-width:860px){.tg{grid-template-columns:1fr}.dev{order:-1;position:sticky;top:56px;height:auto;padding:16px 0;z-index:2;background:var(--soft)}.phone{width:190px;height:380px;border-radius:32px;padding:9px}.scr{border-radius:24px}.sv{padding:14px 10px;font-size:10.5px;gap:7px}.sv .h{font-size:14px}.cam svg{width:70px;height:70px}.steps{padding:6vh 0 20vh}.stp{min-height:60vh}}
+/* counters + onboarding */
+.band{padding:clamp(80px,11vw,150px) max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}.c{text-align:center}
+.band h2{font-size:clamp(32px,5vw,58px)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.num{border-top:3px solid #111;padding-top:16px;text-align:left}.num b{display:block;font:700 clamp(40px,5vw,64px) Inter,sans-serif;letter-spacing:-.04em}.num span{color:var(--mute)}
+.on4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px;text-align:left;counter-reset:o;list-style:none;padding:0}
+.on4 li{background:var(--soft);border-radius:22px;padding:26px}.on4 li::before{counter-increment:o;content:"0" counter(o);display:block;font:500 13px "IBM Plex Mono",monospace;color:var(--mute);margin-bottom:28px}
+.on4 h3{font-size:20px;margin-bottom:8px}.on4 p{color:var(--mute)}
+@media(max-width:860px){.nums,.on4{grid-template-columns:1fr 1fr}}
+.grid{display:flex;justify-content:center;padding:clamp(60px,9vw,104px) 16px;text-decoration:none;background-color:#111;background-image:linear-gradient(#2a2a2a 1px,transparent 1px),linear-gradient(90deg,#2a2a2a 1px,transparent 1px);background-size:56px 56px}
+.grid .box{background:#fff;color:#111;font-family:"Archivo Black",sans-serif;font-size:clamp(22px,4vw,42px);padding:.45em .8em;line-height:1.1;text-align:center;transition:transform .25s}.grid:hover .box{transform:scale(1.03)}.grid b{color:#1FAF55;font-weight:400}
+footer{background:#111;color:#bbb;padding:32px max(5vw,16px);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}.fab svg{width:32px;height:32px;fill:#fff}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in2{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero{min-height:auto}.hs{position:relative;height:auto;padding-bottom:640px}.chaos{height:auto}.cs{position:relative;height:auto;min-height:100vh}.stp{opacity:1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="R" viewBox="130 265 780 490"><path d="M145 272 L750 272 Q890 280 872 420 L826 590 L670 590 L724 422 L392 422 Z"/><path d="M135 750 L212 520 Q245 430 330 432 Q375 434 410 455 L903 750 L612 750 L346 590 L292 750 Z"/></symbol>
+<symbol id="Q" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="6" fill="#fff"/><path fill="#111" d="M5 5h12v12H5zM23 5h12v12H23zM5 23h12v12H5z"/><path fill="#fff" d="M8 8h6v6H8zM26 8h6v6h-6zM8 26h6v6H8z"/><path fill="#111" d="M23 23h5v5h-5zM30 30h5v5h-5zM30 23h5v4h-5zM23 31h4v4h-4z"/><path fill="#E10600" d="M27 27h4v4h-4z"/></symbol>
+<symbol id="W" viewBox="0 0 32 32"><path d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-2.6-1.6 9.6 9.6 0 01-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 000-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.7 3.7 0 00-1.1 2.7 6.5 6.5 0 001.3 3.4 14.6 14.6 0 005.6 5c2 .9 2.8.9 3.8.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.4z"/></symbol>
+<symbol id="F" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1d1d1f"/><g transform="translate(106 108) scale(0.6)"><path fill="#ffffff" d="M86.6 478.1C99.2 475.4 114.9 469.6 122.5 464.8C135.8 456.2 150.2 442.5 157.4 431.5C166.6 417.5 170.7 407.6 174.5 391.0C175.3 387.4 176.7 382.0 177.5 379.0C178.3 376.0 179.0 372.6 179.0 371.5C179.0 365.7 188.4 354.0 194.7 351.8C197.6 350.9 211.5 350.5 251.0 350.4C288.7 350.4 305.5 350.0 310.5 349.0C318.1 347.7 331.0 343.5 335.0 341.1C344.4 335.6 351.4 330.1 356.8 324.1C362.8 317.3 371.0 305.2 371.0 303.0C371.0 302.4 371.9 300.2 372.9 298.2C377.9 288.4 379.6 266.5 376.5 252.5C373.7 240.1 366.5 225.9 358.3 217.1C350.6 208.7 351.2 209.2 344.7 204.4C339.6 200.6 323.1 192.0 320.8 192.0C320.1 192.0 316.6 191.1 313.2 190.0C307.4 188.2 304.0 188.0 277.4 188.0C250.8 188.0 247.4 187.8 242.4 186.1C235.6 183.7 230.5 179.4 226.1 172.2C222.9 167.1 222.7 166.1 222.6 158.0C222.6 149.7 222.7 149.2 226.3 143.8C230.1 137.9 235.7 133.0 240.6 130.8C242.8 129.8 260.3 129.4 312.5 128.9L381.5 128.3L392.5 125.3C419.8 117.7 434.2 109.5 452.9 91.0C462.2 81.8 463.7 80.0 470.5 69.8C482.4 51.8 490.2 28.3 490.4 10.0L490.5 0.5L329.0 0.5C175.2 0.5 167.1 0.6 160.0 2.4C148.0 5.3 131.8 11.9 123.7 17.1C106.4 28.1 88.3 48.6 81.7 64.5C74.3 82.7 72.0 93.9 72.0 112.1C72.0 125.8 74.0 137.4 78.3 149.0C83.2 162.1 86.2 167.4 95.6 179.6C106.2 193.3 118.5 203.3 134.2 210.8C153.8 220.2 166.5 222.7 199.2 223.3C221.6 223.7 223.1 223.9 226.7 226.0C232.6 229.5 237.9 235.0 240.6 240.2C244.0 246.9 244.0 258.0 240.6 264.3C236.6 272.0 233.2 275.6 227.3 278.6L221.5 281.5L156.5 282.1C114.4 282.5 89.9 283.1 87.0 283.8C69.7 288.1 53.4 299.4 43.8 313.7C36.5 324.5 34.9 328.5 31.5 343.5C30.8 346.8 29.5 352.6 28.6 356.5C27.7 360.4 26.0 367.3 25.0 372.0C23.1 380.2 19.4 396.0 16.5 408.5C15.7 411.8 14.6 416.5 14.1 419.0C12.7 425.2 9.7 438.3 6.5 451.5C5.1 457.5 3.7 464.1 3.4 466.0C3.1 467.9 2.1 471.2 1.3 473.2C-1.6 480.2 -2.6 480.0 39.9 480.0C73.1 480.0 78.6 479.7 86.6 478.1Z"/></g></symbol>
+</defs></svg>
+<a class="ann" href="#tour"><b>Factory ya está en operación</b> en una empresa de logística<span>Ver el recorrido &rarr;</span></a>
+<nav><div class="in"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#F"/></svg>Factory</a><ul><li><a href="#caos">Por qué</a></li><li><a href="#tour">Recorrido</a></li><li><a href="#numeros">En operación</a></li><li><a href="#arranque">Arranque</a></li></ul><a class="btn wa" data-m="Hola R Solution, quiero una demo de Factory." href="#cta" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor"><use href="#W"/></svg>Pedir demo</a></div></nav>
+
+<header class="hero" id="top"><div class="hs">
+<div class="bg" data-p="0.15"></div>
+<div class="ht" id="ht">
+<p class="mono">Sistema de mantenimiento · por R SOLUTION</p>
+<h1 style="margin-top:16px">Tu planta,<br><mark>en una sola pantalla.</mark></h1>
+<p>Órdenes de trabajo, planes de mantenimiento, almacén e indicadores. Cada equipo con su código QR y todo actualizado en vivo.</p>
+<div class="acts"><a class="btn wa" data-m="Hola R Solution, quiero una demo de Factory." href="#cta" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor"><use href="#W"/></svg>Quiero una demo</a><a class="btn" href="#tour">Ver cómo funciona</a></div>
+</div>
+<div class="stage" id="stage">
+<div class="ly win" data-p="-0.18">
+<div class="side"><b><svg aria-hidden="true"><use href="#F"/></svg>Factory</b><span class="on">Resumen</span><span>Órdenes</span><span>Equipos</span><span>Planes</span><span>Almacén</span><span>Indicadores</span><span>Análisis</span></div>
+<div class="main"><h4>Móviles · Resumen</h4>
+<div class="kp"><div class="k"><small>Disponibilidad</small><div>97.4%</div><i>▲ 1.2 vs meta</i></div><div class="k"><small>MTTR</small><div>3.1 h</div><i>▼ 0.6 h</i></div><div class="k"><small>Órdenes abiertas</small><div>12</div><i style="color:#8a5d00">4 urgentes</i></div></div>
+<div class="ords"><div><b>#0142</b><span>Montacargas 12 · ruedas</span><span class="chip r">Urgente</span></div><div><b>#0141</b><span>Rampa andén 4 · hidráulico</span><span class="chip a">Asignada</span></div><div><b>#0139</b><span>Cargador B-3 · revisión</span><span class="chip g">En proceso</span></div><div><b>#0137</b><span>Cortina andén 2 · sensor</span><span class="chip">Pendiente</span></div></div>
+<div class="bars" aria-hidden="true"><span style="height:60%"></span><span style="height:45%"></span><span style="height:92%"></span><span style="height:38%"></span><span style="height:30%"></span><span style="height:24%"></span><span style="height:18%"></span><span style="height:14%"></span></div>
+</div></div>
+<div class="ly ph" data-p="-0.42"><div class="s"><div style="display:flex;gap:6px;align-items:center;font-family:'Archivo Black';font-size:12px"><svg style="width:16px;height:16px"><use href="#F"/></svg>Factory</div><p class="h">Montacargas 12</p><small style="color:#777">Almacén Norte</small><div class="st"><span class="dot" style="background:#1FAF55"></span>Opera</div><div class="st"><span class="dot" style="background:#E8A100"></span>Preventivo hoy</div><div class="bt">Levantar solicitud</div></div></div>
+<div class="ly fl f1" data-p="-0.6"><svg aria-hidden="true"><use href="#Q"/></svg><span><b>Escaneado</b><small>MAQ-0031 · hace 2 s</small></span></div>
+<div class="ly fl f2" data-p="-0.3"><span class="dot" style="background:#E10600;width:12px;height:12px"></span><span><b>Alerta de mínimo</b><small>Filtro FA-220 · quedan 2</small></span></div>
+<div class="ly fl f3" data-p="-0.75"><span class="dot" style="background:#1FAF55;width:12px;height:12px"></span><span><b>Orden cerrada</b><small>#0138 · 1.4 h</small></span></div>
+</div>
+</div></header>
+
+<section class="chaos" id="caos"><div class="cs" id="cs">
+<div class="cap"><p class="mono">001 · Antes de Factory</p><h2><span id="capt">Bitácoras en papel.</span></h2></div>
+<div class="it paper" data-x="-330" data-y="-120" data-r="-8"><b>BITÁCORA MANTTO</b>12/11 compresor 3 ruido<br>13/11 ¿? revisar<br>15/11 cambio banda (Juan)<br>— hoja mojada —</div>
+<div class="it xls" data-x="230" data-y="-150" data-r="5"><div><span>Equipo</span><span>Último</span><span>Próx.</span></div><div><span>MC-12</span><span>03/10</span><span class="err">#¡REF!</span></div><div><span>Rampa 4</span><span>¿?</span><span>¿?</span></div><div><span>Comp. 3</span><span>15/11</span><span class="err">vencido</span></div></div>
+<div class="it bub" data-x="-260" data-y="120" data-r="-3"><small>Supervisor · 2:31 pm</small>¿Alguien sabe si ya revisaron el montacargas 12? 🙏</div>
+<div class="it note" data-x="250" data-y="110" data-r="7">¡¡Pedir filtros!! ya no hay</div>
+<div class="it bub" data-x="20" data-y="-210" data-r="2" style="background:#fff;color:#111"><small>Almacén · 2:40 pm</small>No tenemos esa pieza, hay que pedirla</div>
+<div class="it ok" id="okc" style="opacity:0"><div class="row"><svg aria-hidden="true"><use href="#F"/></svg>Factory · En vivo</div><small>Disponibilidad de Móviles</small><div class="big">97.4%</div><div class="ln"><span>Órdenes abiertas</span><b>12</b></div><div class="ln"><span>Preventivos de hoy</span><b>8</b></div><div class="ln"><span>Refacciones bajo mínimo</span><b style="color:#E10600">3</b></div></div>
+</div></section>
+
+<section class="tour" id="tour"><div class="tg">
+<div class="steps" id="steps">
+<div class="stp" data-s="0"><p class="mono">002 · Recorrido</p><h3>Escanea el QR del equipo.</h3><p>Cada máquina lleva su etiqueta. El técnico apunta el celular y Factory abre ese equipo.</p></div>
+<div class="stp" data-s="1"><h3>Ve todo de ese equipo.</h3><p>Estatus, lo que toca hacer hoy, sus últimas fallas y su disponibilidad del mes.</p></div>
+<div class="stp" data-s="2"><h3>Levanta y cierra órdenes.</h3><p>Operaciones pide, mantenimiento asigna, atiende y cierra con qué falló y por qué.</p></div>
+<div class="stp" data-s="3"><h3>Controla el almacén.</h3><p>Existencias reales, entradas y salidas con QR y alerta cuando algo baja del mínimo.</p></div>
+<div class="stp" data-s="4"><h3>Mide y mejora.</h3><p>MTTR, MTBF, disponibilidad contra metas y Pareto de fallas, en vivo.</p></div>
+</div>
+<div class="dev"><div class="phone"><div class="scr">
+<div class="sv on"><div class="tp"><svg aria-hidden="true"><use href="#F"/></svg>Factory</div><div class="cam"><svg aria-hidden="true"><use href="#Q"/></svg><div class="scan"></div></div><p class="sub" style="text-align:center">Apunta al código QR</p></div>
+<div class="sv"><div class="tp"><svg aria-hidden="true"><use href="#F"/></svg>Factory</div><div><p class="h">Montacargas eléctrico 12</p><p class="sub">Almacén Norte · Móviles</p></div><div class="card" style="display:flex;gap:8px;align-items:center"><span class="dot" style="background:#1FAF55"></span><b>Opera</b> · sin órdenes abiertas</div><div class="card" style="display:flex;gap:8px;align-items:center"><span class="dot" style="background:#E8A100"></span><b>Hoy:</b> preventivo 250 h</div><div class="card"><div class="l"><span>Última falla</span><b>Ruedas</b></div><div class="l"><span>Disponibilidad</span><b>97.4%</b></div><div class="l"><span>MTBF</span><b>212 h</b></div></div><div class="pb">Levantar solicitud</div></div>
+<div class="sv"><div class="tp"><svg aria-hidden="true"><use href="#F"/></svg>Factory</div><p class="h">Órdenes abiertas</p><div class="card"><div class="l"><b>#0142 Montacargas 12</b><span class="chip r">Urgente</span></div><span class="sub">Ruedas · asignar técnico</span></div><div class="card"><div class="l"><b>#0141 Rampa andén 4</b><span class="chip a">Asignada</span></div><span class="sub">Hidráulico · Julio C.</span></div><div class="card"><div class="l"><b>#0139 Cargador B-3</b><span class="chip g">En proceso</span></div><span class="sub">Revisión · Luis E.</span></div><div class="pb">Concluir solicitud</div></div>
+<div class="sv"><div class="tp"><svg aria-hidden="true"><use href="#F"/></svg>Factory</div><p class="h">Almacén · Existencias</p><div class="card"><div class="l"><b>Filtro FA-220</b><span class="chip r">2 / mín 4</span></div></div><div class="card"><div class="l"><b>Aceite hidráulico</b><span class="chip g">36 L</span></div></div><div class="card"><div class="l"><b>Banda B-52</b><span class="chip a">3 / mín 3</span></div></div><div class="card"><div class="l"><b>Rueda poliuretano</b><span class="chip g">8 pzas</span></div></div><div class="pb">Registrar salida</div></div>
+<div class="sv"><div class="tp"><svg aria-hidden="true"><use href="#F"/></svg>Factory</div><p class="h">Indicadores · Mes</p><div class="card"><div class="l"><span>Disponibilidad</span><b>97.4%</b></div><div class="l"><span>MTTR</span><b>3.1 h</b></div><div class="l"><span>MTBF</span><b>212 h</b></div></div><p class="sub">Pareto de fallas</p><div class="mini"><span style="height:95%"></span><span style="height:70%"></span><span style="height:48%"></span><span style="height:30%"></span><span style="height:22%"></span><span style="height:12%"></span></div><p class="sub">Ruedas · Hidráulico · Banda · Sensores…</p></div>
+</div></div></div>
+</div></section>
+
+<section class="band c" id="numeros"><div class="in">
+<p class="mono rv">003 · En operación</p>
+<h2 class="rv" style="margin-top:14px">Ya funciona<br><mark>en planta.</mark></h2>
+<div class="nums">
+<div class="num rv"><b data-n="3">0</b><span>áreas: Móviles, Críticos e Infraestructura</span></div>
+<div class="num rv"><b data-n="7">0</b><span>roles, de operaciones a gerencia</span></div>
+<div class="num rv"><b data-n="24">0</b><span>horas al día, se actualiza en vivo</span></div>
+<div class="num rv"><b data-n="1">0</b><span>app para celular y computadora</span></div>
+</div></div></section>
+
+<section class="band c" id="arranque" style="background:var(--soft)"><div class="in">
+<p class="mono rv">004 · Arranque</p>
+<h2 class="rv" style="margin-top:14px">En marcha<br>en semanas.</h2>
+<ol class="on4">
+<li class="rv"><h3>Diagnóstico</h3><p>Vemos cómo trabaja hoy tu mantenimiento y tu almacén.</p></li>
+<li class="rv"><h3>Carga</h3><p>Subimos tus equipos y tu programa anual desde Excel.</p></li>
+<li class="rv"><h3>Etiquetas</h3><p>Imprimimos y pegamos los códigos QR en equipos y anaqueles.</p></li>
+<li class="rv"><h3>Capacitación</h3><p>Tu equipo aprende a usarla en su propio celular.</p></li>
+</ol></div></section>
+
+<a class="grid wa" id="cta" data-m="Hola R Solution, quiero una demo de Factory." href="#cta" target="_blank" rel="noopener"><span class="box">Pide tu demo por WhatsApp <b aria-hidden="true">&rarr;</b></span></a>
+<footer><span>Factory es un producto de R SOLUTION</span><span>Tlajomulco y zona metropolitana de Guadalajara</span></footer>
+<a class="fab wa" data-m="Hola R Solution, quiero una demo de Factory." href="#cta" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg aria-hidden="true"><use href="#W"/></svg></a>
+<script>
+{
+const WA='523351249759',wl=m=>'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
+document.querySelectorAll('.wa').forEach(a=>a.href=wl(a.dataset.m));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>1-Math.pow(1-t,3);
+const hero=document.querySelector('.hero'),ht=document.getElementById('ht'),lys=[...document.querySelectorAll('.hero [data-p]')];
+const chaos=document.getElementById('caos'),its=[...chaos.querySelectorAll('.it:not(#okc)')],okc=document.getElementById('okc'),capt=document.getElementById('capt');
+const caps=['Bitácoras en papel.','Un Excel que nadie actualiza.','Mensajes que se pierden.','Todo en Factory.'];
+let mx=0,my=0,ci=-1;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const tick=()=>{
+ const y=scrollY,vh=innerHeight;
+ // hero parallax
+ const hp=cl(y/(hero.offsetHeight-vh));
+ ht.style.transform=`translateY(${-hp*120}px) scale(${1-hp*.08})`;ht.style.opacity=1-hp*1.1;
+ lys.forEach(l=>{const k=+l.dataset.p;l.style.transform=`translate3d(${mx*k*-40}px,${y*k+my*k*-30}px,0)`+(l.classList.contains('win')?` rotateX(${(1-hp)*10}deg)`:'')});
+ // caos
+ const r=chaos.getBoundingClientRect(),cp=cl(-r.top/(chaos.offsetHeight-vh));
+ const m=ease(cl((cp-.35)/.45));
+ its.forEach((it,i)=>{const x=+it.dataset.x,yy=+it.dataset.y,rt=+it.dataset.r,w=Math.sin(cp*6+i)*8;
+  const mob=innerWidth<760,sx=mob?.42:1,bs=mob?.68:1;
+  it.style.transform=`translate(-50%,-50%) translate(${x*sx*(1-m)+w*(1-m)}px,${yy*(mob?.8:1)*(1-m)+(1-cl(cp*3))*80}px) rotate(${rt*(1-m)}deg) scale(${bs*(1-m*.6)})`;it.style.opacity=1-m;});
+ okc.style.transform=`translate(-50%,-50%) scale(${.85+.15*ease(cl((cp-.65)/.25))})`;okc.style.opacity=cl((cp-.65)/.2);
+ const k=cp<.13?0:cp<.26?1:cp<.6?2:3;if(k!=ci){ci=k;capt.style.opacity=0;setTimeout(()=>{capt.textContent=caps[k];capt.style.opacity=1},180)}
+ requestAnimationFrame(tick)};
+if(!RM)requestAnimationFrame(tick);else{okc.style.opacity=1;okc.style.transform='translate(-50%,-50%)';its.forEach(i=>i.style.display='none');capt.textContent=caps[3]}
+// tour
+const stps=[...document.querySelectorAll('.stp')],svs=[...document.querySelectorAll('.sv')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const s=+e.target.dataset.s;stps.forEach(x=>x.classList.toggle('on',x==e.target));svs.forEach((v,i)=>v.classList.toggle('on',i==s))}}),{rootMargin:'-62% 0px -28% 0px'});
+stps.forEach(s=>io.observe(s));
+// reveal + counters
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in2');const b=e.target.querySelector('[data-n]');
+ if(b){const n=+b.dataset.n,t0=performance.now();const f=t=>{const p=cl((t-t0)/1200);b.textContent=Math.round(n*ease(p));if(p<1&&!RM)requestAnimationFrame(f);else b.textContent=n};requestAnimationFrame(f)}
+ io2.unobserve(e.target)}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(e=>io2.observe(e));
+}
+</script>
+</body>
+</html>
