@@ -6,7 +6,7 @@
 <title>Factory · recorrido</title>
 <meta name="claude:search" content="Página de presentación de Factory, una aplicación de software a la medida que funciona con códigos QR para controlar mantenimiento de máquinas, almacén de refacciones, inventario y órdenes de trabajo. Incluye una demo interactiva de escaneo y botón de WhatsApp para pedir una demostración.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#111;--mute:#5f5f66;--soft:#f5f5f7;--line:#e3e3e8;--red:#E10600;--blue:#0071E3;--ok:#1FAF55;--amb:#E8A100}
 *{box-sizing:border-box;min-width:0}
@@ -147,6 +147,56 @@ footer{background:#111;color:#bbb;padding:32px max(5vw,16px);font-size:14px;disp
 @media(prefers-reduced-motion:reduce){.nt{opacity:1;transform:none;transition:none}.nts-o circle{display:none}}
 
 .fl{background:rgba(255,255,255,.75)!important;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-radius:18px!important;border:1px solid rgba(255,255,255,.9);box-shadow:0 20px 40px -18px rgba(30,60,110,.4)!important}
+
+/* escena del caos con detalle real (pedido de R) */
+.rl{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color:#1d1d1f;text-align:left;letter-spacing:-.005em}
+.rl-nap{width:236px;height:236px;padding:30px 26px;background:#f1eadb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -12px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.25);font:500 25px/1.18 Caveat,"Segoe Print",cursive;color:#1f3a8f;clip-path:polygon(0 1%,3% 0,30% .6%,62% 0,97% .8%,100% 3%,99.4% 40%,100% 78%,99% 99%,70% 100%,35% 99.3%,2% 100%,0 96%,.7% 60%)}
+.rl-nap::before{content:"";position:absolute;inset:9px;border:1.5px dotted rgba(120,100,70,.22);pointer-events:none}
+.rl-nap::after{content:"";position:absolute;width:118px;height:118px;right:-22px;top:-26px;border-radius:50%;background:radial-gradient(circle,rgba(120,72,30,.06) 0 52%,rgba(120,72,30,.42) 55%,rgba(120,72,30,.18) 58%,rgba(120,72,30,.05) 62%,transparent 64%);transform:rotate(18deg) scaleX(.96);pointer-events:none}
+.rl-nap u{text-decoration:none;background:linear-gradient(transparent 88%,#1f3a8f 88% 94%,transparent 94%)}
+.rl-nap .ci{position:relative;display:inline-block;color:#1f3a8f}.rl-nap .ci::after{content:"";position:absolute;inset:-4px -9px -3px -8px;border:2px solid #d0251b;border-radius:50% 46% 52% 44%;transform:rotate(-4deg)}
+.rl-nap i{font-style:normal;color:#d0251b}
+.rl-win{background:#fff;border-radius:11px;overflow:hidden;box-shadow:0 0 0 .5px rgba(0,0,0,.25),0 30px 60px -18px rgba(0,0,0,.6),0 8px 18px rgba(0,0,0,.25)}
+.rl-tl{display:flex;gap:7px}.rl-tl i{width:11px;height:11px;border-radius:50%;background:#ff5f57;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.15)}.rl-tl i:nth-child(2){background:#febc2e}.rl-tl i:nth-child(3){background:#28c840}
+.rl-xls{width:470px;font-size:12px}
+.rl-xls .tb{display:flex;align-items:center;gap:14px;padding:8px 12px;background:#1f7a45;color:#fff;font-size:12px}.rl-xls .tb b{flex:1;text-align:center;font-weight:600;margin-right:60px}.rl-xls .tb em{font-style:normal;opacity:.85}
+.rl-xls .tabs{display:flex;gap:15px;padding:7px 12px 0;background:#f3f3f3;font-size:11.5px;color:#333}.rl-xls .tabs span{padding-bottom:5px}.rl-xls .tabs span:first-child{color:#1f7a45;font-weight:600;border-bottom:2px solid #1f7a45}
+.rl-xls .rib{display:flex;gap:10px;align-items:center;padding:8px 12px;background:#f3f3f3;border-bottom:1px solid #d9d9d9}
+.rl-xls .grp{display:flex;gap:4px;align-items:center;padding-right:10px;border-right:1px solid #ddd}.rl-xls .grp:last-child{border:0}
+.rl-xls .ib{width:18px;height:18px;border-radius:4px;background:#e0e0e0;display:grid;place-items:center;font-size:10px;font-weight:700;color:#444}
+.rl-xls .fd{border:1px solid #c8c8c8;background:#fff;border-radius:3px;padding:1px 6px;font-size:10.5px;color:#333}
+.rl-xls .fx{display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:1px solid #d9d9d9;font:12px Menlo,Consolas,monospace;color:#333}.rl-xls .fx span:first-child{width:40px;border-right:1px solid #ddd;font-family:inherit}.rl-xls .fx em{font-style:italic;color:#888;font-family:Georgia,serif}
+.rl-xls table{border-collapse:collapse;width:100%;font-size:12.5px}.rl-xls td,.rl-xls th{border:1px solid #e1e1e1;padding:3px 7px;height:22px;white-space:nowrap}
+.rl-xls th{background:#f3f3f3;color:#666;font-weight:400;font-size:11px;text-align:center}.rl-xls td:first-child{background:#f3f3f3;color:#666;font-size:11px;text-align:center;width:22px}
+.rl-xls td.h{font-weight:700}.rl-xls td.n{text-align:right}.rl-xls td.e{text-align:center;position:relative}.rl-xls td.e::before{content:"";position:absolute;left:0;top:0;border:4px solid transparent;border-top-color:#1f7a45;border-left-color:#1f7a45}
+.rl-xls td.sel{outline:2px solid #1f7a45;outline-offset:-2px}.rl-xls .wn{display:inline-grid;place-items:center;width:13px;height:13px;margin-right:5px;background:#f5c518;color:#000;font-size:9px;font-weight:800;clip-path:polygon(50% 0,100% 100%,0 100%);vertical-align:-1px}
+.rl-mail{width:450px;font-size:13px;display:grid;grid-template-columns:52px 1fr}
+.rl-mail .sd{background:#f6f8fc;padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.rl-mail .sd .pl{width:34px;height:34px;border-radius:11px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);display:grid;place-items:center;font-size:22px;color:#444;line-height:1}
+.rl-mail .sd i{width:16px;height:13px;border:2px solid #777;border-radius:3px}.rl-mail .sd i:first-of-type{border-color:#0b57d0;background:#d3e3fd}
+.rl-mail .mn{padding:0 18px 16px}
+.rl-mail .tb{display:flex;align-items:center;gap:14px;padding:12px 0;color:#555;font-size:12px}.rl-mail .tb span{width:15px;height:15px;border:1.6px solid #666;border-radius:3px}.rl-mail .tb em{margin-left:auto;font-style:normal;color:#666}
+.rl-mail h4{font-size:19px;font-weight:400;margin:4px 0 12px;display:flex;align-items:center;gap:8px}.rl-mail h4 small{font-size:11px;background:#e8e8e8;border-radius:4px;padding:1px 6px;color:#444}
+.rl-mail .fr{display:flex;gap:10px;align-items:flex-start}.rl-mail .av{flex:none;width:34px;height:34px;border-radius:50%;background:#1a73e8;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+.rl-mail .fr b{font-weight:600}.rl-mail .fr .ad{color:#666;font-size:11.5px}.rl-mail .fr .tm{margin-left:auto;color:#666;font-size:11.5px;white-space:nowrap}
+.rl-mail .bd{margin:10px 0 0 44px;line-height:1.5;font-size:13px}.rl-mail .bd p{margin:0 0 9px}
+.rl-mail .att{display:inline-flex;align-items:center;gap:8px;border:1px solid #dadce0;border-radius:8px;padding:6px 10px;font-size:12px;margin-bottom:10px}.rl-mail .att b{background:#ea4335;color:#fff;font-size:9px;padding:2px 4px;border-radius:2px}
+.rl-mail .ac{display:flex;gap:8px;margin-left:44px}.rl-mail .ac span{border:1px solid #747775;border-radius:18px;padding:6px 16px;font-size:12.5px;color:#333}
+.rl-ph{width:226px;height:452px;border-radius:40px;background:#0d0d0f;padding:9px;box-shadow:0 0 0 1.5px #3a3a3c,0 30px 60px -16px rgba(0,0,0,.7)}
+.rl-ph .sc{position:relative;height:100%;border-radius:32px;background:#fff;overflow:hidden;display:flex;flex-direction:column;font-size:12.5px}
+.rl-ph .sb{display:flex;justify-content:space-between;align-items:center;padding:11px 20px 4px;font-size:12.5px;font-weight:600}.rl-ph .sb svg{height:10px}
+.rl-ph .di{position:absolute;top:9px;left:50%;width:70px;height:20px;margin-left:-35px;border-radius:12px;background:#000}
+.rl-ph .hd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 8px;background:#f7f7f7;border-bottom:.5px solid #d1d1d6;position:relative}.rl-ph .hd .bk{position:absolute;left:12px;top:14px;color:#0a84ff;font-size:22px;line-height:1}
+.rl-ph .hd .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(#a6abb7,#858a96);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600}.rl-ph .hd small{font-size:10px;color:#111}
+.rl-ph .ms{flex:1;padding:10px 10px;display:flex;flex-direction:column;gap:5px}.rl-ph .ts{text-align:center;font-size:9.5px;color:#8a8a8e;margin:2px 0 4px}
+.rl-ph .g,.rl-ph .b{max-width:78%;padding:7px 11px;border-radius:17px;line-height:1.3}.rl-ph .g{background:#e9e9eb;align-self:flex-start}.rl-ph .b{background:#0a84ff;color:#fff;align-self:flex-end}
+.rl-ph .rd{align-self:flex-end;font-size:9.5px;color:#8a8a8e;margin-top:-2px}
+.rl-ph .in{display:flex;align-items:center;gap:8px;padding:8px 10px 16px}.rl-ph .in span{flex:1;border:1px solid #d1d1d6;border-radius:16px;padding:5px 10px;color:#b0b0b5;font-size:11.5px}.rl-ph .in i{width:20px;height:15px;border-radius:4px;background:#8e8e93}
+@media(max-width:760px){.rl-mail{grid-template-columns:1fr}.rl-mail .sd{display:none}}
+.rl-nt{width:340px;padding:10px 14px 12px;border-radius:16px;background:rgba(242,242,247,.86);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 24px 50px -14px rgba(0,0,0,.6)}
+.rl-nt .h{display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.04em;color:rgba(60,60,67,.65);margin-bottom:5px}.rl-nt .h svg{width:19px;height:19px}.rl-nt .h time{margin-left:auto;letter-spacing:0}
+.rl-nt b{display:block;font-size:15px;font-weight:600}.rl-nt p{margin:0;font-size:15px;line-height:1.3}
+.rl-mail h4 small{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -184,11 +234,8 @@ footer{background:#111;color:#bbb;padding:32px max(5vw,16px);font-size:14px;disp
 
 <section class="chaos" id="caos"><div class="cs" id="cs">
 <div class="cap"><p class="mono">001 · Antes de Factory</p><h2><span id="capt">Bitácoras en papel.</span></h2></div>
-<div class="it paper" data-x="-330" data-y="-120" data-r="-8"><b>BITÁCORA MANTTO</b>12/11 compresor 3 ruido<br>13/11 ¿? revisar<br>15/11 cambio banda (Juan)<br>— hoja mojada —</div>
-<div class="it xls" data-x="230" data-y="-150" data-r="5"><div><span>Equipo</span><span>Último</span><span>Próx.</span></div><div><span>MC-12</span><span>03/10</span><span class="err">#¡REF!</span></div><div><span>Rampa 4</span><span>¿?</span><span>¿?</span></div><div><span>Comp. 3</span><span>15/11</span><span class="err">vencido</span></div></div>
-<div class="it bub" data-x="-260" data-y="120" data-r="-3"><small>Supervisor · 2:31 pm</small>¿Alguien sabe si ya revisaron el montacargas 12? 🙏</div>
-<div class="it note" data-x="250" data-y="110" data-r="7">¡¡Pedir filtros!! ya no hay</div>
-<div class="it bub" data-x="20" data-y="-210" data-r="2" style="background:#fff;color:#111"><small>Almacén · 2:40 pm</small>No tenemos esa pieza, hay que pedirla</div>
+<div class="it rl rl-nap" data-x="-410" data-y="-110" data-r="-7">MC-12 ruido en rueda<br>¿quién lo revisó?<br>filtro FA-220 → <span class="ci">ya no hay</span><br><u>pedir 2</u> <i>(Juan)</i></div><div class="it rl rl-win rl-xls" data-x="330" data-y="-70" data-r="4"><div class="tb"><span class="rl-tl"><i></i><i></i><i></i></span><em>⌂ ↶ ↷</em><b>Refacciones_2026_FINAL(3).xlsx</b></div><div class="tabs"><span>Inicio</span><span>Insertar</span><span>Dibujar</span><span>Disposición</span><span>Fórmulas</span><span>Datos</span><span>Revisar</span></div><div class="rib"><div class="grp"><span class="ib">⎘</span><span class="ib">✂</span></div><div class="grp"><span class="fd">Calibri (Cuerpo)</span><span class="fd">11</span></div><div class="grp"><span class="ib">N</span><span class="ib" style="font-style:italic">K</span><span class="ib" style="text-decoration:underline">S</span></div><div class="grp"><span class="ib">≡</span><span class="ib">≣</span></div><div class="grp"><span class="fd">General</span><span class="ib">$</span><span class="ib">%</span></div></div><div class="fx"><span>D3</span><em>fx</em><span>=BUSCARV(A3;Inventario!A:D;4;0)*1.02</span></div><table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>1</td><td class="h">Refacción</td><td class="h">Existencia</td><td class="h">Mínimo</td><td class="h">Pedido</td></tr><tr><td>2</td><td class="">Filtro FA-220</td><td class="n">2</td><td class="n">6</td><td class="e">#¡REF!</td></tr><tr><td>3</td><td class="">Banda B-48</td><td class="e">#¡VALOR!</td><td class="n">4</td><td class="e sel"><span class="wn">!</span>#¡REF!</td></tr><tr><td>4</td><td class="">Rueda poliuretano</td><td class="n">0</td><td class="n">2</td><td class="e">#¡REF!</td></tr><tr><td>5</td><td class="">Batería 48 V</td><td class="n">1</td><td class="n">1</td><td class="">¿?</td></tr><tr><td>6</td><td></td><td></td><td></td><td></td></tr></table></div><div class="it rl rl-win rl-mail" data-x="-250" data-y="190" data-r="-3"><div class="sd"><span class="pl">+</span><i></i><i></i><i></i></div><div class="mn"><div class="tb"><span class="rl-tl"><i></i><i></i><i></i></span><span></span><span></span><span></span><em>1 de 214</em></div><h4>¿Quién revisó el montacargas 12?<small>Recibidos ×</small></h4><div class="fr"><span class="av">GP</span><div><b>Gerencia de planta</b> <span class="ad">&lt;gerencia@empresa.example&gt;</span><div class="ad">para mí ▾</div></div><span class="tm">07:58 (hace 2 min)</span></div><div class="bd"><p>Hola equipo,</p><p>Necesito saber hoy qué le pasó al montacargas 12 y cuántas horas estuvo parado. La auditoría es a las 11.</p><p>Gracias,<br>Gerencia de planta</p></div><div class="ac"><span>↩ Responder</span><span>↪ Reenviar</span></div></div></div><div class="it rl rl-ph" data-x="250" data-y="170" data-r="6"><div class="sc"><div class="sb"><span>9:41</span><svg viewBox="0 0 58 12"><g fill="#000"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M29 3.2a9 9 0 016.4 2.6l1.2-1.2a10.8 10.8 0 00-15.2 0l1.2 1.2A9 9 0 0129 3.2zm0 3.4a5.4 5.4 0 013.9 1.6l1.2-1.2a7.2 7.2 0 00-10.2 0l1.2 1.2A5.4 5.4 0 0129 6.6zm0 3.4l2-2a2.8 2.8 0 00-4 0z"/><rect x="40" y="1" width="16" height="10" rx="3" fill="none" stroke="#000" stroke-opacity=".4"/><rect x="41.5" y="2.5" width="11" height="7" rx="1.6"/><rect x="56.6" y="4" width="1.4" height="4" rx=".7" fill-opacity=".4"/></g></svg></div><div class="di"></div><div class="hd"><span class="bk">‹</span><span class="av">S</span><small>Supervisor ›</small></div><div class="ms"><div class="ts">Mensaje de texto<br>Hoy 2:31 p.m.</div><div class="g">¿Alguien sabe si ya revisaron el montacargas 12?</div><div class="g">Operación lo necesita para el turno de las 3</div><div class="b">Le pregunto a Juan, creo que lo anotó en una hoja</div><div class="rd">Entregado</div><div class="g">??</div></div><div class="in"><i></i><span>Mensaje de texto</span></div></div></div>
+<div class="it rl rl-nt" data-x="-20" data-y="-120" data-r="-2"><div class="h"><svg viewBox="0 0 38 38"><defs><linearGradient id="gwn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FFC7B"/><stop offset="1" stop-color="#28B53F"/></linearGradient></defs><rect width="38" height="38" rx="9" fill="url(#gwn)"/><svg x="7" y="7" width="24" height="24" viewBox="0 0 32 32" fill="#fff"><use href="#W"/></svg></svg><span>WHATSAPP</span><time>08:52</time></div><b>Supervisor de turno</b><p>¿Cuál es el bueno? En el Excel dice 6 filtros y en la hoja 2.</p></div>
 <div class="it ok" id="okc" style="opacity:0"><div class="row"><svg aria-hidden="true"><use href="#F"/></svg>Factory · En vivo</div><small>Disponibilidad de Móviles</small><div class="big">97.4%</div><div class="ln"><span>Órdenes abiertas</span><b>12</b></div><div class="ln"><span>Preventivos de hoy</span><b>8</b></div><div class="ln"><span>Refacciones bajo mínimo</span><b style="color:#E10600">3</b></div></div>
 </div></section>
 
@@ -259,7 +306,7 @@ const tick=()=>{
  const r=chaos.getBoundingClientRect(),cp=cl(-r.top/(chaos.offsetHeight-vh));
  const m=ease(cl((cp-.35)/.45));
  its.forEach((it,i)=>{const x=+it.dataset.x,yy=+it.dataset.y,rt=+it.dataset.r,w=Math.sin(cp*6+i)*8;
-  const mob=innerWidth<760,sx=mob?.42:1,bs=mob?.68:1;
+  const mob=innerWidth<760,sx=mob?.38:1,bs=(mob?.5:1)*Math.min(1,innerHeight/880);
   it.style.transform=`translate(-50%,-50%) translate(${x*sx*(1-m)+w*(1-m)}px,${yy*(mob?.8:1)*(1-m)+(1-cl(cp*3))*80}px) rotate(${rt*(1-m)}deg) scale(${bs*(1-m*.6)})`;it.style.opacity=1-m;});
  okc.style.transform=`translate(-50%,-50%) scale(${.85+.15*ease(cl((cp-.65)/.25))})`;okc.style.opacity=cl((cp-.65)/.2);
  const k=cp<.13?0:cp<.26?1:cp<.6?2:3;if(k!=ci){ci=k;capt.style.opacity=0;setTimeout(()=>{capt.textContent=caps[k];capt.style.opacity=1},180)}
