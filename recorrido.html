@@ -512,7 +512,7 @@ summary{align-items:baseline}
 .p4{list-style:none;padding:0;margin:clamp(56px,8vw,110px) auto 0;max-width:1180px;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;font-family:Inter,sans-serif;counter-reset:p}
 .p4 li{counter-increment:p}.p4 li::before{content:counter(p,decimal-leading-zero);display:block;font-size:clamp(64px,7vw,92px);font-weight:400;letter-spacing:-.05em;line-height:1;color:#111}
 .p4 li::after{content:"+";display:block;order:-1}
-.p4 .ln{display:block;height:1px;margin:22px 0 18px;background:repeating-linear-gradient(90deg,#d8d8de 0 4px,transparent 4px 8px);position:relative}.p4 .ln::before{content:"+";position:absolute;left:-2px;top:-9px;font-size:11px;color:#b9b9c0}
+.p4 .p4l{display:block;height:1px;margin:22px 0 18px;background:repeating-linear-gradient(90deg,#d8d8de 0 4px,transparent 4px 8px);position:relative}.p4 .p4l::before{content:"+";position:absolute;left:-2px;top:-9px;font-size:11px;color:#b9b9c0}
 .p4 h3{font-family:Inter,sans-serif;font-size:19px;font-weight:500;letter-spacing:-.015em;margin:0}.p4 p{color:#6b6b73;font-size:14.5px;line-height:1.45;margin:6px 0 0;max-width:250px}
 .p4 li::after{content:none}
 @media(max-width:900px){.p4{grid-template-columns:repeat(2,1fr);gap:48px 24px}}
@@ -555,6 +555,7 @@ h1 mark,h2 mark,.sth mark{background:none!important;color:#8a8a93!important;padd
 p{text-wrap:pretty}h1,h2{text-wrap:balance}
 .xstp h3,.xsv h4,.grid .box,.vs,.stp h3{font-family:Inter,-apple-system,sans-serif!important;font-weight:500!important;letter-spacing:-.035em}
 .grid .box{border-radius:999px}
+.ln-t{display:inline-flex;align-items:center;gap:7px;letter-spacing:.02em}.ln-t svg{width:30px;height:19px;fill:currentColor;flex:none}.ln-t span{font-size:15px}
 </style>
 </head>
 <body>
@@ -591,7 +592,7 @@ p{text-wrap:pretty}h1,h2{text-wrap:balance}
 <li><a href="#porque">Por qué</a></li><li><a href="#empresas">Empresas</a></li><li><a href="#hogar">Hogar</a></li><li><a href="#qr">Factory</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#ahorro">Precios</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#zona">Zona</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li>
 </ul><a class="btn wa gn-mw" data-m="Hola R Solution, quiero una cotización." href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>Cotizar por WhatsApp</a></div>
 <div class="gn-scrim" id="gns" aria-hidden="true"></div>
-<div class="ln" id="ln"><div class="ln-in"><a class="ln-t" href="#inicio">R Solution</a><a class="ln-b wa" data-m="Hola R Solution, quiero una cotización." href="#contacto" target="_blank" rel="noopener">Cotizar</a></div></div>
+<div class="ln" id="ln"><div class="ln-in"><a class="ln-t" href="#inicio" aria-label="R Solution, inicio"><svg aria-hidden="true"><use href="#R"/></svg><span>SOLUTION</span></a><a class="ln-b wa" data-m="Hola R Solution, quiero una cotización." href="#contacto" target="_blank" rel="noopener">Cotizar</a></div></div>
 
 <header class="xhero" id="inicio"><div class="xhs">
 <div class="xbg"></div>
@@ -715,7 +716,7 @@ p{text-wrap:pretty}h1,h2{text-wrap:balance}
 </div>
 </div></section>
 
-<section class="p4w" id="proceso"><h2>Cómo trabajamos.</h2><p class="sub">Los mismos pasos en cada servicio, para que siempre sepas qué se hizo y cuánto cuesta.</p><ol class="p4"><li><span class="ln"></span><h3>Solicitud</h3><p>Nos mandas un WhatsApp y agendamos la visita.</p></li><li><span class="ln"></span><h3>Visita y cotización</h3><p>Revisamos tus equipos y te cotizamos por escrito.</p></li><li><span class="ln"></span><h3>Trabajo</h3><p>Con checklist y fotos de antes y después.</p></li><li><span class="ln"></span><h3>Reporte y seguimiento</h3><p>Te mandamos el reporte y te recordamos el siguiente servicio.</p></li></ol></section>
+<section class="p4w" id="proceso"><h2>Cómo trabajamos.</h2><p class="sub">Los mismos pasos en cada servicio, para que siempre sepas qué se hizo y cuánto cuesta.</p><ol class="p4"><li><span class="p4l"></span><h3>Solicitud</h3><p>Nos mandas un WhatsApp y agendamos la visita.</p></li><li><span class="p4l"></span><h3>Visita y cotización</h3><p>Revisamos tus equipos y te cotizamos por escrito.</p></li><li><span class="p4l"></span><h3>Trabajo</h3><p>Con checklist y fotos de antes y después.</p></li><li><span class="p4l"></span><h3>Reporte y seguimiento</h3><p>Te mandamos el reporte y te recordamos el siguiente servicio.</p></li></ol></section>
 
 <section class="band zone" id="zona"><div class="in">
 <div><h2>Dónde damos servicio</h2><p style="color:var(--mute);margin-top:16px">Nuestra base está en Tlajomulco de Zúñiga. Atendemos parques industriales, comercios y casas en toda la zona metropolitana de Guadalajara.</p></div>
