@@ -494,9 +494,9 @@ summary{align-items:baseline}
 <section class="band contact" id="contacto" style="background:var(--soft)"><div class="in">
 <div>
 <h2>Pide tu cotización</h2>
-<p style="color:var(--mute);margin-top:16px">Dos toques y se abre WhatsApp con tu mensaje listo. Te respondemos en menos de 2 horas y, si hace falta, agendamos una visita de diagnóstico.</p>
-<dl><dt>WhatsApp</dt><dd id="tel">33 5124 9759</dd><dt>Correo</dt><dd>contacto@rsolution.mx</dd><dt>Horario</dt><dd>Lunes a sábado, 8:00 a 18:00</dd></dl>
-<p class="note">Correo de ejemplo, pendiente del real.</p>
+<p style="color:var(--mute);margin-top:16px">Dos toques y se abre WhatsApp con tu mensaje listo. Te contestamos por ahí y, si hace falta, agendamos una visita.</p>
+<dl><dt>WhatsApp</dt><dd id="tel">33 5124 9759</dd><dt>Horario</dt><dd>Lunes a sábado, 8:00 a 18:00</dd></dl>
+
 </div>
 <div id="qz" class="qz">
 <p class="qn" id="qn">Paso 1 de 2</p>
@@ -552,7 +552,7 @@ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/inner
 const sec=f.parentNode;const tk=()=>{const r=sec.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const c=(r.top+r.height/2-innerHeight/2);
 its.forEach(e=>{const z=+e.dataset.z;e.style.transform=`translate(${e.dataset.ax}%,-50%) translate3d(${mx*z*-50}px,${c*(z-.5)*-.35+my*z*-30}px,0)`})}requestAnimationFrame(tk)};
 if(!RM)requestAnimationFrame(tk);}
-const steps=[['Solicitud','Te respondemos en menos de 2 horas.'],['Visita','Revisamos y etiquetamos tus equipos.'],['Cotización','Por escrito, en menos de 24 horas.'],['Aprobación','Confirmas y agendamos.'],['Trabajo','Con checklist y fotos antes y después.'],['Reporte','Con fotos de antes y después.'],['Seguimiento','Te recordamos el siguiente servicio.']];
+const steps=[['Solicitud','Nos escribes por WhatsApp.'],['Visita','Revisamos tus equipos.'],['Cotización','Por escrito.'],['Aprobación','Confirmas y agendamos.'],['Trabajo','Con checklist y fotos antes y después.'],['Reporte','Con fotos de antes y después.'],['Seguimiento','Te recordamos el siguiente servicio.']];
 document.getElementById('steps').innerHTML=steps.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('');
 const z=['Tlajomulco de Zúñiga','El Salto','Guadalajara','Zapopan','Tlaquepaque','Tonalá','Parque industrial El Salto','Corredor López Mateos Sur'];
 document.getElementById('zones').innerHTML=z.map((x,i)=>`<span class="${i==0?'on':''}">${x}</span>`).join('');
@@ -601,7 +601,7 @@ qo.innerHTML=l.map(x=>`<a class="opt" target="_blank" rel="noopener" href="${wl(
 qo.addEventListener('click',e=>{const b=e.target.closest('button.opt');if(b)st2(b.dataset.t)});
 qb.addEventListener('click',st1);st1();
 const faq=[['¿Qué zona cubren?','Tlajomulco, El Salto, Guadalajara, Zapopan, Tlaquepaque y Tonalá. Fuera de esa zona, pregúntanos.'],
-['¿Cuánto tardan en responder?','Por WhatsApp te respondemos en menos de 2 horas en horario de trabajo, y la cotización llega por escrito en menos de 24 horas.'],
+['¿Cuánto tardan en responder?','Por WhatsApp, en horario de trabajo. La cotización te la mandamos por escrito.'],
 ['¿Qué es el reporte con fotos?','Al terminar cada servicio te enviamos fotos de antes y después, lo que encontramos y lo que recomendamos.'],
 ['¿Qué es Factory?','Es nuestra aplicación de software a la medida que funciona con códigos QR. Sirve para controlar el mantenimiento, el almacén de refacciones y el inventario de tu empresa, y la adaptamos a tu operación.'],
 ['¿Hacen contratos de mantenimiento para empresas?','Sí. Con una póliza mensual o trimestral programamos las visitas a todos tus equipos con un precio fijo.'],
