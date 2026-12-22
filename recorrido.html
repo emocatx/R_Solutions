@@ -488,6 +488,73 @@ summary{align-items:baseline}
 .c-r{color:#c81e1e;background:#fdecec}.c-a{color:#b45309;background:#fdf3e3}.c-g{color:#15803d;background:#e9f7ee}.c-b{color:#1d4ed8;background:#eaf0fe}
 @media(max-width:760px){.mn-tr span{font-size:16px}.mn-tr svg{width:20px;height:20px}.mn-tr{gap:36px}.mn-rb{top:30%}.mn-lb{top:calc(30% - 40px)}.mn-nk{height:60px}.mn-nk::before{width:30px;height:30px;margin-left:-15px;top:-4px}.mn-bz{padding:7px;border-radius:12px}}
 @media(prefers-reduced-motion:reduce){.mn-tr{animation:none}.mn-m{transform:none!important}}
+
+/* ¿Quién eres? acordeón horizontal estilo bracket */
+.ac{display:flex;gap:12px;height:520px;margin-top:clamp(36px,5vw,56px);text-align:left;font-family:Inter,sans-serif}
+.ac-v{flex:0 0 44%;position:relative;border-radius:18px;overflow:hidden;background:#0f0f11;color:#fff}
+.ac-v>div{position:absolute;inset:0;opacity:0;transition:opacity .5s;display:grid;place-items:center}.ac-v>div.on{opacity:1}
+.ac-v svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.ac-v .tag{position:absolute;left:22px;bottom:22px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 14px;font-size:13px}.ac-v .tag b{display:block;font-size:14px}.ac-v .tag i{width:9px;height:9px;border-radius:50%;background:#1FAF55;box-shadow:0 0 0 4px rgba(31,175,85,.25)}
+.ac-p{flex:0 0 96px;position:relative;border:1px solid #e6e6ea;border-radius:18px;background:#faf9f7;padding:24px 26px;cursor:pointer;overflow:hidden;transition:flex-basis .6s cubic-bezier(.2,.8,.2,1),background .3s;color:#111;text-decoration:none}
+.ac-p.on{flex:1 1 auto;cursor:default}.ac-p:not(.on):hover{background:#f3f2ef}
+.ac-n{position:absolute;top:22px;right:24px;font-size:34px;font-weight:400;letter-spacing:-.04em;color:#77777f}.ac-p:not(.on) .ac-n{left:0;right:0;text-align:center}
+.ac-vt{position:absolute;bottom:26px;left:50%;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-size:18px;color:#55555d;white-space:nowrap;transition:opacity .3s}.ac-p.on .ac-vt{opacity:0}
+.ac-c{position:absolute;inset:24px 26px;display:flex;flex-direction:column;opacity:0;transition:opacity .25s;min-width:300px}.ac-p.on .ac-c{opacity:1;transition:opacity .4s .25s}
+.ac-c small{font-size:13px;color:#77777f}.ac-c h3{font-family:Inter,sans-serif;font-size:30px;font-weight:500;letter-spacing:-.03em;margin:6px 70px 0 0;line-height:1.1}
+.ac-c p{margin-top:auto;font-size:clamp(20px,2vw,27px);line-height:1.25;letter-spacing:-.02em;color:#2a2a2e;max-width:430px}.ac-c a{margin-top:20px;font-size:14px;font-weight:500;color:#111;text-decoration:none}.ac-c a:hover{text-decoration:underline}
+@media(max-width:860px){.ac{flex-direction:column;height:auto}.ac-v{flex:none;height:240px}.ac-p{flex:none;height:72px;transition:height .5s cubic-bezier(.2,.8,.2,1)}.ac-p.on{height:300px}.ac-vt{writing-mode:horizontal-tb;transform:none;left:26px;bottom:auto;top:24px;font-size:17px}.ac-p:not(.on) .ac-n{left:auto;right:24px;text-align:right;top:18px;font-size:26px}.ac-c{min-width:0}.ac-c h3{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.ac-p,.ac-c,.ac-v>div{transition:none}}
+
+/* pasos estilo bracket */
+.p4w{background:#fff;color:#111;padding:clamp(90px,11vw,150px) max(5vw,16px)}
+.p4w h2{font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.035em;font-size:clamp(34px,5vw,62px);line-height:1.04;text-align:center;margin:0}
+.p4w .sub{color:#6b6b73;text-align:center;font-size:17px;margin:16px auto 0;max-width:560px}
+.p4{list-style:none;padding:0;margin:clamp(56px,8vw,110px) auto 0;max-width:1180px;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;font-family:Inter,sans-serif;counter-reset:p}
+.p4 li{counter-increment:p}.p4 li::before{content:counter(p,decimal-leading-zero);display:block;font-size:clamp(64px,7vw,92px);font-weight:400;letter-spacing:-.05em;line-height:1;color:#111}
+.p4 li::after{content:"+";display:block;order:-1}
+.p4 .ln{display:block;height:1px;margin:22px 0 18px;background:repeating-linear-gradient(90deg,#d8d8de 0 4px,transparent 4px 8px);position:relative}.p4 .ln::before{content:"+";position:absolute;left:-2px;top:-9px;font-size:11px;color:#b9b9c0}
+.p4 h3{font-family:Inter,sans-serif;font-size:19px;font-weight:500;letter-spacing:-.015em;margin:0}.p4 p{color:#6b6b73;font-size:14.5px;line-height:1.45;margin:6px 0 0;max-width:250px}
+.p4 li::after{content:none}
+@media(max-width:900px){.p4{grid-template-columns:repeat(2,1fr);gap:48px 24px}}
+
+/* impresora térmica con el recibo (estilo bracket) */
+.pr{background:linear-gradient(180deg,#121218 0%,#16161d 32%,#8d8d96 62%,#f4f4f6 82%,#fff 100%);padding:clamp(90px,11vw,150px) max(5vw,16px) clamp(80px,9vw,120px);overflow:hidden}
+.pr-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:stretch}
+.pr-t{display:flex;flex-direction:column;justify-content:space-between;gap:40px;text-align:left}
+.pr-t .mono{color:#7aa2ff}.pr-t h2{font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.035em;color:#fff;font-size:clamp(34px,4.6vw,58px);line-height:1.05;margin-top:14px}
+.pr-t p{color:#3a3a40;font-size:16.5px;max-width:440px;margin:0 0 22px}
+.pr-d{position:relative;width:min(440px,100%);margin:0 auto;aspect-ratio:440/500}
+.pr-lid{position:absolute;left:4%;right:4%;top:0;height:16%;border-radius:14px 14px 4px 4px;background:linear-gradient(#55555c,#2b2b30 70%,#1d1d21);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.pr-lid::after{content:"";position:absolute;left:8%;right:8%;top:58%;height:2px;border-radius:2px;background:rgba(0,0,0,.45);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.pr-bd{position:absolute;left:0;right:0;top:13%;bottom:0;border-radius:10px 10px 14px 14px;background:linear-gradient(90deg,#141417,#222227 12%,#1c1c20 50%,#242429 88%,#141417);box-shadow:0 40px 60px -25px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+.pr-bd::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:10px;border-radius:0 0 12px 12px;background:#0b0b0d}
+.pr-sl{position:absolute;left:12%;right:12%;top:16.5%;height:7%;border-radius:6px;background:linear-gradient(#0a0a0c,#26262b);box-shadow:inset 0 2px 6px rgba(0,0,0,.8)}
+.pr-gl{position:absolute;left:16%;right:16%;top:18.2%;height:2.4%;border-radius:4px;background:#3d7bff;filter:blur(3px);box-shadow:0 0 18px 6px rgba(61,123,255,.65),0 0 40px 12px rgba(61,123,255,.3);animation:prg 2.4s ease-in-out infinite;z-index:2}
+@keyframes prg{50%{opacity:.65}}
+.pr-sd{position:absolute;left:-1.5%;top:22%;width:9%;height:14%;border-radius:6px;background:linear-gradient(90deg,#8e8e95,#c5c5cb 50%,#9a9aa0);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.pr-bt{position:absolute;left:5%;width:9%;aspect-ratio:1;border-radius:7px;border:1.5px solid #4a4a52;background:#18181b;display:grid;place-items:center;color:#8a8a93;font-size:12px}.pr-bt.b1{top:78%}.pr-bt.b2{top:88%}
+.pr-pw{position:absolute;left:15%;right:15%;top:20.5%;height:66%;overflow:hidden;z-index:3}
+.pr-pp{background:#fbfbfd;color:#2347c9;font:500 clamp(10px,1.15vw,12.5px)/1.75 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em;padding:14px 16px 26px;box-shadow:inset 0 10px 14px -8px rgba(61,123,255,.35),0 10px 22px -8px rgba(0,0,0,.4);transform:translateY(-100%);transition:transform 2.6s steps(26,end) .3s;position:relative}
+.pr-pp::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:radial-gradient(circle at 5px -2px,transparent 6px,#fbfbfd 6.5px) 0 0/10px 8px repeat-x}
+.pr.on .pr-pp{transform:none}
+.pr-pp h4{font:inherit;text-align:center;letter-spacing:.14em;margin:0 0 8px}.pr-pp div{display:flex;justify-content:space-between;gap:10px}
+.pr-pp hr{border:0;border-top:1.5px solid #2347c9;margin:8px 0}.pr-pp .t{font-size:1.5em;font-weight:500;align-items:baseline}.pr-pp .t span:first-child{font-size:.62em}
+.pr-pp .g{color:#178f45}.pr-pp small{display:block;text-align:center;font-size:.85em;color:#6a7bd0;margin-top:8px}
+@media(max-width:860px){.pr{background:linear-gradient(180deg,#121218 0%,#16161d 40%,#8d8d96 66%,#f4f4f6 84%,#fff 100%)}.pr-in{grid-template-columns:1fr}.pr-t{gap:24px}.pr-t p{color:#cfcfd6}.pr-t .bot{order:3}.pr-d{order:2;width:min(340px,92%)}.pr-t .bot p{color:#3a3a40}}
+@media(prefers-reduced-motion:reduce){.pr-pp{transition:none;transform:none}.pr-gl{animation:none}}
+.p4w .eye,.p4w>.mono{display:block;text-align:center}
+.pr-lid{background:linear-gradient(#8a8a91,#5a5a61 45%,#2b2b30)}
+
+/* estilo general bracket: tipografía y superficies parejas (pedido de R) */
+h1,h2,.xcap h2,.cap h2,.sth{font-family:Inter,-apple-system,sans-serif!important;font-weight:500!important;letter-spacing:-.04em!important;line-height:1.04!important}
+h3{font-family:Inter,-apple-system,sans-serif;font-weight:500;letter-spacing:-.02em}
+h1 mark,h2 mark,.sth mark{background:none!important;color:#8a8a93!important;padding:0!important;box-shadow:none!important}
+.dark h2 mark,.xchaos h2 mark,.chaos h2 mark{color:#8f8f98!important}
+.btn{border-radius:999px}
+.mono,.eye{letter-spacing:.12em}
+p{text-wrap:pretty}h1,h2{text-wrap:balance}
+.xstp h3,.xsv h4,.grid .box,.vs,.stp h3{font-family:Inter,-apple-system,sans-serif!important;font-weight:500!important;letter-spacing:-.035em}
+.grid .box{border-radius:999px}
 </style>
 </head>
 <body>
@@ -557,11 +624,7 @@ summary{align-items:baseline}
 <section class="band st" id="para"><div class="in">
 <h2 class="sth rv">¿Quién eres?</h2>
 <p class="stp rv">Elige tu caso y ve directo a lo que te sirve.</p>
-<div class="pers">
-<a class="per rv" href="#empresas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 42V20l12-8v8l12-8v8l12-8v30z"/><path d="M12 34h6M22 34h6M32 34h6"/></svg><small>Gerente de planta</small><h3>Que la operación no se detenga</h3><p>Pólizas con visitas programadas y precio fijo para clima, andenes, montacargas y electricidad.</p><em>Ver servicios para empresas &rarr;</em></a>
-<a class="per rv" href="#qr"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="13" height="13"/><rect x="27" y="8" width="13" height="13"/><rect x="8" y="27" width="13" height="13"/><path d="M27 27h5v5h-5zM35 35h5v5h-5z"/></svg><small>Jefe de mantenimiento</small><h3>Control de equipos y refacciones</h3><p>Factory: órdenes de trabajo, planes, almacén e indicadores con código QR.</p><em>Conocer Factory &rarr;</em></a>
-<a class="per rv" href="#hogar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 23L24 8l18 15"/><path d="M11 20v20h26V20"/><path d="M20 40V29h8v11"/></svg><small>Dueño de casa</small><h3>Tu casa en orden, con garantía</h3><p>Minisplits, electricidad, cámaras y tinacos, con reporte de fotos y precio desde el principio.</p><em>Ver servicios para tu casa &rarr;</em></a>
-</div></div></section>
+<div class="ac" id="acc"><div class="ac-v" aria-hidden="true"><div><svg class="bg" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gPól" cx=".7" cy=".2" r=".9"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0f0f11"/></radialGradient></defs><rect width="600" height="520" fill="url(#gPól)"/><g fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 380V230l90-60v60l90-60v60l90-60v60l90-60v210z"/><path d="M60 380h420"/><path d="M110 380v-60h60v60M210 380v-60h60v60M310 380v-60h60v60"/><path d="M480 380h60"/><rect x="420" y="300" width="40" height="30" rx="4"/><path d="M300 150v-40M330 160l20-30M270 160l-20-30" stroke="#E10600"/></g></svg><div class="tag"><i></i><span><b>Póliza activa</b>Próxima visita: 15 de enero</span></div></div><div><svg class="bg" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gEsc" cx=".7" cy=".2" r=".9"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0f0f11"/></radialGradient></defs><rect width="600" height="520" fill="url(#gEsc)"/><g fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="200" y="110" width="200" height="300" rx="28"/><rect x="215" y="140" width="170" height="240" rx="10" stroke-opacity=".4"/><path d="M250 190h40v40h-40zM310 190h40v40h-40zM250 250h40v40h-40zM325 265h10v10h-10z"/><path d="M240 320h120M240 345h80" stroke-opacity=".5"/><path d="M190 240h220" stroke="#E10600" stroke-width="2.5"/></g></svg><div class="tag"><i></i><span><b>Escaneado</b>Montacargas 12 · Opera</span></div></div><div class="on"><svg class="bg" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gSer" cx=".7" cy=".2" r=".9"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0f0f11"/></radialGradient></defs><rect width="600" height="520" fill="url(#gSer)"/><g fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M140 260L300 130l160 130"/><path d="M175 235v165h250V235"/><path d="M265 400v-90h70v90"/><rect x="195" y="270" width="50" height="40" rx="3"/><rect x="355" y="270" width="50" height="40" rx="3"/><rect x="360" y="170" width="70" height="26" rx="6"/><path d="M372 204v10M395 204v14M418 204v10" stroke="#E10600"/></g></svg><div class="tag"><i></i><span><b>Servicio terminado</b>Reporte con fotos enviado</span></div></div></div><div class="ac-p" data-k="0" tabindex="0" role="button" aria-expanded="false"><span class="ac-n">01</span><span class="ac-vt">Gerente de planta</span><div class="ac-c"><small>Gerente de planta</small><h3>Que la operación no se detenga.</h3><p>Pólizas con visitas programadas y precio fijo para clima, andenes, montacargas y electricidad.</p><a href="#empresas">Servicios para empresas &raquo;</a></div></div><div class="ac-p" data-k="1" tabindex="0" role="button" aria-expanded="false"><span class="ac-n">02</span><span class="ac-vt">Jefe de mantenimiento</span><div class="ac-c"><small>Jefe de mantenimiento</small><h3>Control de equipos y refacciones.</h3><p>Factory: órdenes de trabajo, planes, almacén e indicadores con código QR.</p><a href="#qr">Conocer Factory &raquo;</a></div></div><div class="ac-p on" data-k="2" tabindex="0" role="button" aria-expanded="true"><span class="ac-n">03</span><span class="ac-vt">Dueño de casa</span><div class="ac-c"><small>Dueño de casa</small><h3>Tu casa en orden, con garantía.</h3><p>Minisplits, electricidad, cámaras y tinacos, con reporte de fotos y precio desde el principio.</p><a href="#hogar">Servicios para tu casa &raquo;</a></div></div></div></div></section>
 
 <section class="xchaos" id="porque"><div class="xcs">
 <div class="xcap"><p class="mono" style="color:#9a9a9a">El problema</p><h2><span id="xcapt">Técnicos que no llegan.</span></h2></div>
@@ -595,19 +658,9 @@ summary{align-items:baseline}
 <div class="tot"><b>TOTAL</b><span>Más de un día de operación detenida, más la reparación urgente.</span><i>&gt;24 h</i></div>
 <div class="tot ok"><b>CON PÓLIZA</b><span>La falla se detecta en la visita programada, antes del paro.</span><i>0 h</i></div>
 </div>
-<div class="rcpt rv" role="img" aria-label="Recibo ilustrativo: una falla sin mantenimiento puede costar alrededor de 20 mil pesos contra 900 de una visita preventiva">
-<span class="tag">ILUSTRATIVO</span>
-<h3>RECIBO DE UNA FALLA</h3>
-<div><span>Reparación urgente</span><span>$4,500</span></div>
-<div><span>Refacción con sobreprecio</span><span>$2,800</span></div>
-<div><span>Horas extra del personal</span><span>$1,600</span></div>
-<div><span>Operación detenida (8 h)</span><span>$12,000</span></div>
-<hr><div class="t"><span>TOTAL</span><span>$20,900</span></div>
-<hr><div class="g"><span>Visita preventiva</span><span>desde $900</span></div>
-<p>Ejemplo con cifras ilustrativas. El costo real depende de tu operación.</p>
-</div>
 </div></section>
 
+<section class="pr" id="recibo"><div class="pr-in"><div class="pr-t"><div><p class="mono">Ejemplo ilustrativo</p><h2>Lo que de verdad<br>cuesta una falla.</h2></div><div class="bot"><p>Una reparación urgente no es solo el técnico: es la refacción con sobreprecio, las horas extra y, sobre todo, la operación detenida. Una visita preventiva cuesta una fracción. El costo real depende de tu operación.</p><a class="btn wa" style="background:#1FAF55;border-color:#1FAF55;color:#fff;border-radius:999px" data-m="Hola R Solution, quiero cotizar una póliza de mantenimiento preventivo." href="#contacto" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 32 32" width="18" height="18"><use href="#W"/></svg>Cotizar mi póliza</a></div></div><div class="pr-d" aria-hidden="false"><div class="pr-bd"></div><div class="pr-lid"></div><div class="pr-sd"></div><div class="pr-sl"></div><div class="pr-pw"><div class="pr-pp" role="img" aria-label="Recibo ilustrativo: una falla sin mantenimiento puede costar alrededor de 20 mil pesos contra 900 de una visita preventiva"><h4>RECIBO DE UNA FALLA</h4><div><span>REPARACIÓN URGENTE</span><span>$4,500</span></div><div><span>REFACCIÓN C/SOBREPRECIO</span><span>$2,800</span></div><div><span>HORAS EXTRA</span><span>$1,600</span></div><div><span>OPERACIÓN DETENIDA 8 H</span><span>$12,000</span></div><hr><div class="t"><span>TOTAL</span><span>$20,900</span></div><hr><div class="g"><span>VISITA PREVENTIVA</span><span>DESDE $900</span></div><small>* CIFRAS ILUSTRATIVAS *</small></div></div><div class="pr-gl"></div><span class="pr-bt b1">⤓</span><span class="pr-bt b2">⏻</span></div></div></section>
 <section class="nts" id="avisos"><div class="nts-o" aria-hidden="true"><svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#9fb4d1" stroke-width="1.2"><ellipse cx="600" cy="560" rx="520" ry="170"/><ellipse cx="600" cy="560" rx="380" ry="120" stroke-dasharray="5 7"/><ellipse cx="600" cy="560" rx="250" ry="80"/><ellipse cx="600" cy="560" rx="660" ry="230" stroke-dasharray="2 9"/></g>
 <circle r="7" fill="#2563eb"><animateMotion dur="14s" repeatCount="indefinite" path="M80,560a520,170 0 1,0 1040,0a520,170 0 1,0 -1040,0"/></circle>
 <circle r="6" fill="#2563eb"><animateMotion dur="9s" repeatCount="indefinite" path="M220,560a380,120 0 1,1 760,0a380,120 0 1,1 -760,0"/></circle>
@@ -662,10 +715,7 @@ summary{align-items:baseline}
 </div>
 </div></section>
 
-<section class="band dark" id="proceso"><div class="in">
-<div class="head"><h2>Cómo trabajamos</h2><p>Los mismos pasos en cada servicio, para que siempre sepas qué se hizo y cuánto cuesta.</p></div>
-<ol class="steps" id="steps"></ol>
-</div></section>
+<section class="p4w" id="proceso"><h2>Cómo trabajamos.</h2><p class="sub">Los mismos pasos en cada servicio, para que siempre sepas qué se hizo y cuánto cuesta.</p><ol class="p4"><li><span class="ln"></span><h3>Solicitud</h3><p>Nos mandas un WhatsApp y agendamos la visita.</p></li><li><span class="ln"></span><h3>Visita y cotización</h3><p>Revisamos tus equipos y te cotizamos por escrito.</p></li><li><span class="ln"></span><h3>Trabajo</h3><p>Con checklist y fotos de antes y después.</p></li><li><span class="ln"></span><h3>Reporte y seguimiento</h3><p>Te mandamos el reporte y te recordamos el siguiente servicio.</p></li></ol></section>
 
 <section class="band zone" id="zona"><div class="in">
 <div><h2>Dónde damos servicio</h2><p style="color:var(--mute);margin-top:16px">Nuestra base está en Tlajomulco de Zúñiga. Atendemos parques industriales, comercios y casas en toda la zona metropolitana de Guadalajara.</p></div>
@@ -736,7 +786,7 @@ const sec=f.parentNode;const tk=()=>{const r=sec.getBoundingClientRect();if(r.bo
 its.forEach(e=>{const z=+e.dataset.z;e.style.transform=`translate(${e.dataset.ax}%,-50%) translate3d(${mx*z*-50}px,${c*(z-.5)*-.35+my*z*-30}px,0)`})}requestAnimationFrame(tk)};
 if(!RM)requestAnimationFrame(tk);}
 const steps=[['Solicitud','Te respondemos en menos de 2 horas.'],['Visita','Revisamos y etiquetamos tus equipos.'],['Cotización','Por escrito, en menos de 24 horas.'],['Aprobación','Confirmas y agendamos.'],['Trabajo','Con checklist y fotos antes y después.'],['Reporte','Con fotos de antes y después.'],['Seguimiento','Te recordamos el siguiente servicio.']];
-document.getElementById('steps').innerHTML=steps.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('');
+document.getElementById('steps')&&(document.getElementById('steps').innerHTML=steps.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join(''));
 const z=['Tlajomulco de Zúñiga','El Salto','Guadalajara','Zapopan','Tlaquepaque','Tonalá','Parque industrial El Salto','Corredor López Mateos Sur'];
 document.getElementById('zones').innerHTML=z.map((x,i)=>`<span class="${i==0?'on':''}">${x}</span>`).join('');
 const WA='523351249759';
@@ -826,5 +876,9 @@ document.getElementById('faq').innerHTML=faq.map(([q,a],k)=>`<details><summary><
 <script>{const m=document.getElementById('mnm'),sc=m.querySelector('.mn-scr'),ui=m.querySelector('.mn-ui');
 const fit=()=>ui.style.setProperty('--k',sc.clientWidth/1000);fit();addEventListener('resize',fit);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const t=()=>{const r=m.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.85)));m.style.transform=`rotateX(${(1-p)*22}deg) scale(${.88+.12*p}) translateY(${(1-p)*60}px)`;requestAnimationFrame(t)};t()}}</script>
+<script>{const a=document.getElementById('acc'),ps=[...a.querySelectorAll('.ac-p')],vs=[...a.querySelectorAll('.ac-v>div')];
+const op=k=>{ps.forEach((p,i)=>{p.classList.toggle('on',i==k);p.setAttribute('aria-expanded',i==k)});vs.forEach((v,i)=>v.classList.toggle('on',i==k))};
+ps.forEach((p,k)=>{p.addEventListener('click',()=>op(k));p.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();op(k)}});if(matchMedia('(hover:hover)').matches)p.addEventListener('mouseenter',()=>op(k))})}</script>
+<script>{const p=document.getElementById('recibo');new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){p.classList.add('on');o.disconnect()}}),{threshold:.35}).observe(p)}</script>
 </body>
 </html>

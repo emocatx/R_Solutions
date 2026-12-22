@@ -259,6 +259,31 @@ footer{background:#111;color:#bbb;padding:32px max(5vw,16px);font-size:14px;disp
 .un-ft{margin-top:8px;border:1px dashed #d9d9e0;border-radius:9px;padding:8px 10px;color:#55555d;font-size:11px;display:flex;align-items:center;gap:6px}
 @media(max-width:1100px){.un-g{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.un-g{grid-template-columns:1fr}.un-c{height:340px}}
+
+/* pasos estilo bracket */
+.p4w{background:#fff;color:#111;padding:clamp(90px,11vw,150px) max(5vw,16px)}
+.p4w h2{font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.035em;font-size:clamp(34px,5vw,62px);line-height:1.04;text-align:center;margin:0}
+.p4w .sub{color:#6b6b73;text-align:center;font-size:17px;margin:16px auto 0;max-width:560px}
+.p4{list-style:none;padding:0;margin:clamp(56px,8vw,110px) auto 0;max-width:1180px;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;font-family:Inter,sans-serif;counter-reset:p}
+.p4 li{counter-increment:p}.p4 li::before{content:counter(p,decimal-leading-zero);display:block;font-size:clamp(64px,7vw,92px);font-weight:400;letter-spacing:-.05em;line-height:1;color:#111}
+.p4 li::after{content:"+";display:block;order:-1}
+.p4 .ln{display:block;height:1px;margin:22px 0 18px;background:repeating-linear-gradient(90deg,#d8d8de 0 4px,transparent 4px 8px);position:relative}.p4 .ln::before{content:"+";position:absolute;left:-2px;top:-9px;font-size:11px;color:#b9b9c0}
+.p4 h3{font-family:Inter,sans-serif;font-size:19px;font-weight:500;letter-spacing:-.015em;margin:0}.p4 p{color:#6b6b73;font-size:14.5px;line-height:1.45;margin:6px 0 0;max-width:250px}
+.p4 li::after{content:none}
+@media(max-width:900px){.p4{grid-template-columns:repeat(2,1fr);gap:48px 24px}}
+.p4w .eye,.p4w>.mono{display:block;text-align:center}
+.pr-lid{background:linear-gradient(#8a8a91,#5a5a61 45%,#2b2b30)}
+
+/* estilo general bracket: tipografía y superficies parejas (pedido de R) */
+h1,h2,.xcap h2,.cap h2,.sth{font-family:Inter,-apple-system,sans-serif!important;font-weight:500!important;letter-spacing:-.04em!important;line-height:1.04!important}
+h3{font-family:Inter,-apple-system,sans-serif;font-weight:500;letter-spacing:-.02em}
+h1 mark,h2 mark,.sth mark{background:none!important;color:#8a8a93!important;padding:0!important;box-shadow:none!important}
+.dark h2 mark,.xchaos h2 mark,.chaos h2 mark{color:#8f8f98!important}
+.btn{border-radius:999px}
+.mono,.eye{letter-spacing:.12em}
+p{text-wrap:pretty}h1,h2{text-wrap:balance}
+.xstp h3,.xsv h4,.grid .box,.vs,.stp h3{font-family:Inter,-apple-system,sans-serif!important;font-weight:500!important;letter-spacing:-.035em}
+.grid .box{border-radius:999px}
 </style>
 </head>
 <body>
@@ -336,15 +361,7 @@ footer{background:#111;color:#bbb;padding:32px max(5vw,16px);font-size:14px;disp
 <div class="num rv"><b data-n="1">0</b><span>app para celular y computadora</span></div>
 </div></div></section>
 
-<section class="band c" id="arranque" style="background:var(--soft)"><div class="in">
-<p class="mono rv">004 · Arranque</p>
-<h2 class="rv" style="margin-top:14px">En marcha<br>en semanas.</h2>
-<ol class="on4">
-<li class="rv"><h3>Diagnóstico</h3><p>Vemos cómo trabaja hoy tu mantenimiento y tu almacén.</p></li>
-<li class="rv"><h3>Carga</h3><p>Subimos tus equipos y tu programa anual desde Excel.</p></li>
-<li class="rv"><h3>Etiquetas</h3><p>Imprimimos y pegamos los códigos QR en equipos y anaqueles.</p></li>
-<li class="rv"><h3>Capacitación</h3><p>Tu equipo aprende a usarla en su propio celular.</p></li>
-</ol></div></section>
+<section class="p4w" id="arranque"><p class="mono" style="text-align:center;color:#2563eb;margin-bottom:14px">004 · Arranque</p><h2>Así arrancamos.</h2><p class="sub">Cuatro pasos para que tu equipo use Factory en su propio celular.</p><ol class="p4"><li><span class="ln"></span><h3>Diagnóstico</h3><p>Vemos cómo trabaja hoy tu mantenimiento y tu almacén.</p></li><li><span class="ln"></span><h3>Carga</h3><p>Subimos tus equipos y tu programa anual desde Excel.</p></li><li><span class="ln"></span><h3>Etiquetas</h3><p>Imprimimos y pegamos los códigos QR en equipos y anaqueles.</p></li><li><span class="ln"></span><h3>Capacitación</h3><p>Tu equipo aprende a usarla en su propio celular.</p></li></ol></section>
 
 <a class="grid wa" id="cta" data-m="Hola R Solution, quiero una demo de Factory." href="#cta" target="_blank" rel="noopener"><span class="box">Pide tu demo por WhatsApp <b aria-hidden="true">&rarr;</b></span></a>
 <footer><span>Factory es un producto de R SOLUTION</span><span>Tlajomulco y zona metropolitana de Guadalajara</span></footer>
