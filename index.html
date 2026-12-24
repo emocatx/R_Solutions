@@ -33,7 +33,6 @@ p{margin:0}a{color:inherit}
 /* services */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
 .head p{color:var(--mute);max-width:36em}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:2px;background:var(--line);border:2px solid var(--line)}
 .card{background:var(--bg);padding:26px 24px 28px;display:flex;flex-direction:column;gap:10px}
 .dark .card{background:#141414}
 .card svg{width:40px;height:40px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -174,10 +173,6 @@ footer{background:#111!important}
 .pill{background:#111;color:#fff;border-radius:999px;padding:10px 22px;font-weight:700;font-size:17px}
 .scn:first-child .art{animation:shk 2.4s ease-in-out infinite}
 @keyframes shk{0%,86%,100%{transform:none}89%{transform:translateX(-3px)}92%{transform:translateX(3px)}95%{transform:translateX(-2px)}}
-.grid{display:flex;justify-content:center;padding:clamp(40px,7vw,72px) 16px;text-decoration:none;background-color:#111;background-image:linear-gradient(#2a2a2a 1px,transparent 1px),linear-gradient(90deg,#2a2a2a 1px,transparent 1px);background-size:56px 56px;animation:gm 14s linear infinite}
-@keyframes gm{to{background-position:56px 56px}}
-.grid .box{background:#fff;color:#111;font-family:"Archivo Black",Inter,sans-serif;font-size:clamp(22px,4vw,40px);padding:.45em .8em;line-height:1.1;transition:transform .25s}
-.grid .box b{color:#1FAF55}.grid:hover .box{transform:scale(1.03)}
 .lbl{margin-top:16px;font-weight:700;font-size:clamp(17px,2.2vw,22px)}
 .cost{display:flex;align-items:flex-end;justify-content:center;gap:clamp(16px,4vw,48px);margin:36px auto 28px}
 .tw{display:flex;flex-direction:column-reverse;gap:6px;width:min(52%,300px)}
@@ -191,14 +186,13 @@ footer{background:#111!important}
 @keyframes fl{50%{transform:translateY(-10px)}}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.on{opacity:1;transform:none}
 @media(max-width:700px){.pair{grid-template-columns:1fr}.tw span{font-size:13px;padding:14px 8px}}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.scn .art,.grid{animation:none}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.scn .art{animation:none}}
 
 /* más espacio entre secciones (pedido de R) */
 .band{padding-block:clamp(72px,10vw,140px)}
 .head{margin-bottom:clamp(28px,4vw,48px)}
 .pair{margin-top:clamp(40px,6vw,72px)}
 .cost{margin:48px auto 40px}
-.grid{padding:clamp(56px,9vw,100px) 16px}
 .list .row{padding-block:clamp(22px,2.6vw,30px)}
 
 /* menú estilo Apple */
@@ -237,11 +231,6 @@ html{scroll-padding-top:53px}
 @media(min-width:1061px){.gn-m{display:none!important}}
 @media(prefers-reduced-motion:reduce){.gn-fly,.gn-bg span,.gn-scrim{transition:none}.gn-p.on,.gn-m.on li{animation:none}}
 
-/* ideas de contentarchitecture.dev: etiquetas numeradas en mono */
-.eye{font:500 12px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 16px;display:block}
-.st .eye,.c .eye{text-align:center}
-.row h3 .n{display:block;font:500 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;color:#999;margin-bottom:6px}
-summary .qn{font:500 12px "IBM Plex Mono",ui-monospace,monospace;color:#999;margin-right:14px;letter-spacing:.06em;flex:none}
 summary{align-items:baseline}
 .tl{max-width:760px;margin:40px auto 0;text-align:left;border-top:2px solid #111;font-size:16px}
 .tl div{display:grid;grid-template-columns:110px 1fr auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -277,7 +266,6 @@ summary{align-items:baseline}
 .cl-i svg{width:calc(22px + var(--z)*14px);height:calc(22px + var(--z)*14px);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .cl-i b{font-weight:700}.cl-i:nth-child(3n){color:#2563eb}.cl-i:nth-child(4n){color:#1FAF55}
 .cl-c{position:relative;z-index:2;text-align:center;max-width:720px}
-.cl-e{font:500 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#2563eb;margin-bottom:18px}
 .cl-c h2{font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.03em;font-size:clamp(36px,6vw,72px);line-height:1.04}
 .cl-s{color:#555;margin:22px auto 0;max-width:420px;font-size:15px}
 @media(max-width:700px){.cl-i b{display:none}.cl-i{font-size:calc(11px + var(--z)*5px)}.cl-i svg{width:calc(18px + var(--z)*8px);height:calc(18px + var(--z)*8px)}.cl-i svg{width:calc(24px + var(--z)*14px)!important;height:calc(24px + var(--z)*14px)!important}}
@@ -293,11 +281,10 @@ summary{align-items:baseline}
 .btn.wa,.btn.wa-b{background:#111;border-color:#111;color:#fff}.btn.wa:hover,.btn.wa-b:hover{background:#2b2b2b;border-color:#2b2b2b}
 .btn.wa svg,.btn.wa-b svg{color:#25D366}
 .fab{background:#111;color:#fff;animation:none;box-shadow:0 6px 20px rgba(0,0,0,.18)}.fab svg{color:#25D366}.fab{transition:opacity .25s,visibility .25s}.fab.off{opacity:0;visibility:hidden}
-.grid .box b,.tl .ok i,.rcpt .g{color:#111}.tl .ok i{font-weight:700}
 .tw span:nth-child(2){background:#333}
-.per:hover{background:#fafafa}.per small,.rcpt p,.row h3 .n,summary .qn{color:#666}
+.per:hover{background:#fafafa}.per small,.rcpt p{color:#666}
 .qz{background:var(--bg)}
-.cl-i:nth-child(3n){color:#555}.cl-i:nth-child(4n){color:#333}.cl-e{color:var(--mute)}
+.cl-i:nth-child(3n){color:#555}.cl-i:nth-child(4n){color:#333}
 
 /* servicios: un equipo al centro y su nombre detrás */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -320,21 +307,28 @@ summary{align-items:baseline}
 .sv-c{display:flex;align-items:center;gap:4px}.sv-k{font-size:14px;color:#666;font-variant-numeric:tabular-nums;min-width:58px;text-align:center}.sv-k b{color:#111;font-weight:600}
 .sv-f{position:relative;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#555;display:grid;place-items:center;cursor:pointer;transition:color .2s,transform .15s}.sv-f::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#e6e6e6;transition:background .2s}.sv-f:hover{color:#111}.sv-f:hover::before{background:#d9d9d9}.sv-f:active{transform:scale(.94)}
 .sv-f svg{position:relative;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sv-a{display:flex;justify-content:flex-end;gap:10px}.sv-a .btn{font-size:15px;padding:0 20px;white-space:nowrap}.sv .sv-a .wa{background:#25D366;border-color:transparent;color:#111}.sv .sv-a .wa:hover{background:#1fc45c}.sv .sv-a .wa svg{color:#111}.sv-m{border:1.5px solid #8a8a8a}.sv-m:hover{border-color:#111}
+.sv-a{display:flex;justify-content:flex-end;gap:10px}.sv-a .btn{font-size:15px;padding:0 20px;white-space:nowrap}.sv .sv-a .wa{background:#15863f;border-color:transparent;color:#fff}.sv .sv-a .wa:hover{background:#117336}.sv .sv-a .wa svg{color:#fff}.sv-m{border:1.5px solid #8a8a8a}.sv-m:hover{border-color:#111}
 .sv button:focus-visible{outline:3px solid #111;outline-offset:2px}.sv-t button:focus-visible{outline-offset:-4px;border-radius:10px}
 .sv-i{text-align:center;color:#666;font-size:13px;margin-top:clamp(12px,2.4vh,24px);padding-inline:16px}
 @media(max-width:960px){.sv-t{margin:0}.sv-e{height:clamp(190px,calc(100svh - 470px),420px)}.sv-b{grid-template-columns:minmax(0,1fr);gap:20px;justify-items:center;text-align:center}.sv-c{order:-2}.sv-a{order:-1}.sv-x{display:block;text-align:center}.sv-x p{font-size:16px;margin:6px auto 0}.sv-d p{max-width:32em}.sv-a{width:100%;max-width:420px}.sv-a .btn{flex:1 1 auto;padding:0 12px}.sv-a .btn svg{flex:none}}
 @media(min-width:700px) and (max-width:960px){.sv-t{margin:0 auto}}
 @media(prefers-reduced-motion:reduce){.sv-f:active,.btn:active,.fab:active{transform:none}}
-.ct{box-sizing:border-box;min-height:calc(100svh - 130px);display:flex;flex-direction:column;justify-content:center;background:#000;color:#f5f5f7;padding:clamp(72px,12vw,168px) max(5vw,20px) clamp(64px,9vw,128px)}
-.ct-in{width:100%;max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);gap:clamp(40px,7vw,112px);align-items:end}
-.ct-m{color:#6e6e73}.ct-m svg{display:block;fill:currentColor}.ct-s{width:100%;height:auto;aspect-ratio:10948/1562}.ct-r{width:13.6%;height:auto;aspect-ratio:1;margin-bottom:4.5%}
-.ct h2{font:600 15px/1.4 Inter,system-ui,sans-serif;letter-spacing:0;color:#a1a1a6;margin:0}
-.ct-t{display:block;font:600 clamp(32px,3.2vw,46px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#f5f5f7;text-decoration:none;white-space:nowrap;padding:6px 0;margin-bottom:20px;font-variant-numeric:tabular-nums}.ct-t:hover{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-.ct .ct-w{background:#f5f5f7;color:#111}.ct .ct-w svg{color:#178f45}.ct a:focus-visible{outline:3px solid #f5f5f7;outline-offset:4px}
-.ct dl{margin:32px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:15px}.ct dt{color:#a1a1a6}.ct dd{margin:0;color:#d2d2d7}
-footer{background:#000!important}footer .in{border-top:1px solid #2c2c2e;padding-top:24px}
-@media(max-width:860px){.ct-in{grid-template-columns:minmax(0,1fr);gap:56px}.ct-w{width:100%}}
+/* mismo estilo que la portada en toda la página */
+h1,h2,h3,.vs{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.03em}h3{letter-spacing:-.015em}
+.sth,.uno h2,.cl-c h2{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;font-size:clamp(32px,4.8vw,60px);line-height:1.06}
+mark{background:none;color:inherit;padding:0}.lbl{color:var(--mute);font-weight:600}
+.per small,.tl b,.tl i{font-family:Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}.per small{font-size:14px}.tl b,.tl i{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.opt,.chips span{border-width:1.5px;border-radius:999px}.opt{padding-inline:20px}.qz,.phone{border-radius:22px}.qz{border-width:1px}.list,details:first-child{border-top-width:1px}.tw span,.one{border-radius:14px}.one{border-width:2px}.tl{border-top-width:1px}
+.steps{border-top:0;gap:32px 20px;counter-reset:p}.steps li{padding:0;counter-increment:p}
+.steps li::before{content:counter(p,decimal-leading-zero);position:static;display:block;width:auto;height:auto;background:none;border-radius:0;font:700 40px/1 Inter,system-ui,sans-serif;letter-spacing:-.04em;color:#868686;margin-bottom:16px;font-variant-numeric:tabular-nums}
+.uno{text-align:center;padding:clamp(72px,10vw,140px) max(5vw,16px);overflow:hidden;background:radial-gradient(ellipse 60% 55% at 50% 60%,#f8f8f8,#f2f2f2 75%)}
+.uno-e{position:relative;margin:clamp(40px,6vw,72px) 0 clamp(36px,5vw,56px);padding-top:clamp(40px,9vw,120px)}
+.uno-w{position:absolute;left:50%;top:0;transform:translateX(-50%);font:600 clamp(64px,17vw,230px)/1 Inter,system-ui,sans-serif;letter-spacing:-.045em;white-space:nowrap;color:#dfdfdf}
+.uno-f{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,2.4vw,36px)}.uno-f div{position:relative;aspect-ratio:1}.uno-f img{position:absolute;max-width:none;height:auto}
+.contact dd a{text-decoration:none}.contact dd a:hover{text-decoration:underline}.contact #tel{display:inline-block;font-size:26px;letter-spacing:-.02em;padding:4px 0}
+footer{background:#000!important;color:#fff;font-size:13px;padding:20px max(5vw,16px)}footer .in{gap:10px 24px}
+footer .logo{gap:5px}footer .logo svg{width:20px;height:20px}footer .logo .wmk{width:89px;height:12.7px;margin-bottom:.5px}
+@media(max-width:700px){.uno-f{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}.uno-e{padding-top:15vw}.uno-w{font-size:19vw}.steps{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body id="inicio">
@@ -387,13 +381,17 @@ footer{background:#000!important}footer .in{border-top:1px solid #2c2c2e;padding
 <div class="mq" aria-hidden="true"><div class="tr" id="mq"></div></div>
 
 <section class="band st" id="para"><div class="in">
-<h2 class="sth rv">¿Quién eres?</h2>
-<p class="stp rv">Elige tu caso y ve directo a lo que te sirve.</p>
+<h2 class="sth rv">¿Qué estás buscando?</h2>
+<p class="stp rv">Elige y te llevamos directo a la solución.</p>
 <div class="pers">
-<a class="per rv" href="#empresas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 42V20l12-8v8l12-8v8l12-8v30z"/><path d="M12 34h6M22 34h6M32 34h6"/></svg><small>Gerente de planta</small><h3>Que la operación no se detenga</h3><p>Pólizas con visitas programadas y precio fijo para clima, andenes, montacargas y electricidad.</p><em>Ver servicios para empresas &rarr;</em></a>
-<a class="per rv" href="factory-recorrido.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="13" height="13"/><rect x="27" y="8" width="13" height="13"/><rect x="8" y="27" width="13" height="13"/><path d="M27 27h5v5h-5zM35 35h5v5h-5z"/></svg><small>Jefe de mantenimiento</small><h3>Control de equipos y refacciones</h3><p>Factory: órdenes de trabajo, planes, almacén e indicadores con código QR.</p><em>Conocer Factory &rarr;</em></a>
-<a class="per rv" href="#hogar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 23L24 8l18 15"/><path d="M11 20v20h26V20"/><path d="M20 40V29h8v11"/></svg><small>Dueño de casa</small><h3>Tu casa en orden, con garantía</h3><p>Minisplits, electricidad, cámaras y tinacos, con reporte de fotos y precio desde el principio.</p><em>Ver servicios para tu casa &rarr;</em></a>
+<a class="per rv" href="#empresas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 42V20l12-8v8l12-8v8l12-8v30z"/><path d="M12 34h6M22 34h6M32 34h6"/></svg><small>Para tu empresa</small><h3>Que mi operación no se detenga</h3><p>Pólizas con visitas programadas y precio fijo para clima, andenes, montacargas y electricidad.</p><em>Ver servicios para empresas &rarr;</em></a>
+<a class="per rv" href="factory-recorrido.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="13" height="13"/><rect x="27" y="8" width="13" height="13"/><rect x="8" y="27" width="13" height="13"/><path d="M27 27h5v5h-5zM35 35h5v5h-5z"/></svg><small>Para tu equipo de mantenimiento</small><h3>Tener control de mis equipos y refacciones</h3><p>Factory: órdenes de trabajo, planes, almacén e indicadores con código QR.</p><em>Conocer Factory &rarr;</em></a>
+<a class="per rv" href="#hogar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 23L24 8l18 15"/><path d="M11 20v20h26V20"/><path d="M20 40V29h8v11"/></svg><small>Para tu casa</small><h3>Mi casa en orden, con garantía</h3><p>Minisplits, electricidad, cámaras y tinacos, con reporte de fotos y precio desde el principio.</p><em>Ver servicios para tu casa &rarr;</em></a>
 </div></div></section>
+
+<section class="cloud" aria-label="Servicios de R Solutions"><div class="cl-f" id="cloud"></div>
+<div class="cl-c"><h2>Todo el mantenimiento,<br>un solo proveedor.</h2><p class="cl-s">Clima, andenes, montacargas, electricidad, cámaras, tu casa y hasta tu software. Una sola llamada y un solo reporte.</p></div>
+</section>
 
 <section class="band st" id="porque"><div class="in">
 <h2 class="sth rv">Enfócate en tu negocio,<br>no en lo que se descompone.</h2>
@@ -415,19 +413,6 @@ footer{background:#000!important}footer .in{border-top:1px solid #2c2c2e;padding
 <circle cx="230" cy="176" r="22"/><path d="M220 176l7 7 14-14"/>
 </g></svg></div><span class="pill">2:30 pm · Con R Solutions</span><p>Visitas programadas, checklist y un reporte con fotos. La falla se detecta antes del paro.</p></div>
 </div></div></section>
-
-<section class="band st" id="todo"><div class="in">
-<h2 class="sth rv">No necesitas un técnico<br>para cada cosa.</h2>
-<p class="stp rv">Clima, andenes, montacargas, electricidad, cámaras y hasta tu página web. Un solo equipo, un solo número.</p>
-</div></section>
-<a class="grid wa" data-m="Hola R Solutions, quiero una cotización." href="#contacto" target="_blank" rel="noopener"><span class="box">Solo mándanos un WhatsApp <b aria-hidden="true">&rarr;</b></span></a>
-
-<section class="band st" id="ahorro"><div class="in">
-<h2 class="sth rv">Prevenir cuesta<br>mucho menos que reparar.</h2>
-<p class="lbl rv"><mark>Una póliza fija en lugar de sorpresas</mark></p>
-<div class="cost rv"><div class="tw" aria-label="Costos de no dar mantenimiento"><span style="--r:-2deg">Reparación urgente</span><span style="--r:1.5deg">Paro de operación</span><span style="--r:-1deg">Refacción de emergencia</span><span style="--r:2deg">Horas extra</span><span style="--r:-1.5deg">Técnico sin garantía</span></div><div class="vs">vs</div><div class="one"><span>Póliza preventiva</span><small>precio fijo al mes</small></div></div>
-<div class="ctr"><a class="btn pillb" href="#hogar">Ver precios <b aria-hidden="true">&rarr;</b></a></div>
-</div></section>
 
 <section class="band st" id="paro"><div class="in">
 <h2 class="sth rv">Lo que cuesta<br><mark>un solo paro.</mark></h2>
@@ -454,9 +439,19 @@ footer{background:#000!important}footer .in{border-top:1px solid #2c2c2e;padding
 </div>
 </div></section>
 
-<section class="cloud" aria-label="Servicios de R Solutions"><div class="cl-f" id="cloud"></div>
-<div class="cl-c"><p class="cl-e">10 servicios · un solo número</p><h2>Todo el mantenimiento,<br>un solo proveedor.</h2><p class="cl-s">Clima, andenes, montacargas, electricidad, cámaras, tu casa y hasta tu software. Una sola llamada y un solo reporte.</p></div>
-</section>
+<section class="band st" id="ahorro"><div class="in">
+<h2 class="sth rv">Prevenir cuesta<br>mucho menos que reparar.</h2>
+<p class="lbl rv"><mark>Una póliza fija en lugar de sorpresas</mark></p>
+<div class="cost rv"><div class="tw" aria-label="Costos de no dar mantenimiento"><span style="--r:-2deg">Reparación urgente</span><span style="--r:1.5deg">Paro de operación</span><span style="--r:-1deg">Refacción de emergencia</span><span style="--r:2deg">Horas extra</span><span style="--r:-1.5deg">Técnico sin garantía</span></div><div class="vs">vs</div><div class="one"><span>Póliza preventiva</span><small>precio fijo al mes</small></div></div>
+<div class="ctr"><a class="btn pillb" href="#hogar">Ver precios <b aria-hidden="true">&rarr;</b></a></div>
+</div></section>
+
+<section class="uno" id="todo"><div class="in">
+<h2 class="rv">No necesitas un técnico<br>para cada cosa.</h2>
+<p class="stp rv">Clima, andenes, montacargas, electricidad, cámaras y hasta tu página web. Un solo equipo, un solo número.</p>
+<div class="uno-e rv" aria-hidden="true"><span class="uno-w">Un equipo</span><div class="uno-f" id="unof"></div></div>
+<a class="btn wa" data-m="Hola R Solutions, quiero una cotización." href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>Solo mándanos un WhatsApp</a>
+</div></section>
 
 <section class="band" id="empresas"><div class="in">
 <div class="head"><h2>Para empresas</h2><p>Toca cualquier servicio para escribirnos por WhatsApp. Un solo proveedor para todo el mantenimiento de tu nave, bodega o sucursal, con visitas programadas y precio fijo por póliza.</p></div>
@@ -508,11 +503,11 @@ footer{background:#000!important}footer .in{border-top:1px solid #2c2c2e;padding
 
 <section class="band" id="preguntas"><div class="in faqw"><h2>Preguntas frecuentes</h2><div id="faq"></div></div></section>
 
-<section class="band contact" id="cotiza" style="background:var(--soft)"><div class="in">
+<section class="band contact" id="contacto" style="background:var(--soft)"><div class="in">
 <div>
 <h2>Pide tu cotización</h2>
 <p style="color:var(--mute);margin-top:16px">Dos toques y se abre WhatsApp con tu mensaje listo. Te contestamos por ahí y, si hace falta, agendamos una visita.</p>
-
+<dl><dt>Teléfono y WhatsApp</dt><dd><a id="tel" href="tel:+523351249759">33 5124 9759</a></dd><dt>Horario</dt><dd>Lunes a sábado, 8:00 a 18:00</dd></dl>
 </div>
 <div id="qz" class="qz">
 <p class="qn" id="qn">Paso 1 de 2</p>
@@ -522,16 +517,9 @@ footer{background:#000!important}footer .in{border-top:1px solid #2c2c2e;padding
 </div>
 </div></section>
 
-<section class="ct" id="contacto" aria-labelledby="ctt"><div class="ct-in">
-<div class="ct-m rv" role="img" aria-label="R Solutions"><svg class="ct-r" aria-hidden="true"><use href="#R"/></svg><svg class="ct-s" aria-hidden="true"><use href="#S"/></svg></div>
-<div class="ct-d rv"><h2 id="ctt">Contacto</h2>
-<a class="ct-t" id="tel" href="tel:+523351249759">33 5124 9759</a>
-<a class="btn wa ct-w" data-m="Hola R Solutions, quiero una cotización." href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>Escribir por WhatsApp</a>
-<dl><dt>Horario</dt><dd>Lunes a sábado, 8:00 a 18:00</dd><dt>Zona</dt><dd>Tlajomulco y Guadalajara</dd></dl></div>
-</div></section>
-
 <a class="fab wa" data-m="Hola R Solutions, quiero información." href="#contacto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg><span>Escríbenos</span></a>
-<footer class="band" style="padding-block:28px"><div class="in">
+<footer><div class="in">
+<span class="logo"><svg aria-hidden="true"><use href="#R"/></svg><svg class="wmk" role="img" aria-label="Solutions"><use href="#S"/></svg></span>
 <span>Mantenimiento industrial y residencial · Tlajomulco, Jalisco</span>
 </div></footer>
 
@@ -563,7 +551,7 @@ const home=[
 ['drop','Lavado de tinacos','Limpieza y desinfección de tinacos y cisternas. Desde $900.',[]],
 ['cam','Cámaras','Kits de cámaras instalados con vista desde tu celular. Kit de 4 desde $13,000.',[]],
 ['home','Reparaciones','Mantenimiento general de casa habitación.',[]]];
-const card=([i,t,d,l],k)=>`<a class="row wa" data-m="Hola R Solutions, me interesa: ${t}." href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg><h3><span class="n">${String(k+1).padStart(3,'0')}</span>${t}</h3><p>${d}${l.length?' '+l.join('. ')+'.':''}</p><span class="ar" aria-hidden="true">&rarr;</span></a>`;
+const card=([i,t,d,l],k)=>`<a class="row wa" data-m="Hola R Solutions, me interesa: ${t}." href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}${l.length?' '+l.join('. ')+'.':''}</p><span class="ar" aria-hidden="true">&rarr;</span></a>`;
 document.getElementById('mq').innerHTML=Array(2).fill([...biz,...home].map(x=>`<svg viewBox="0 0 40 40">${ic[x[0]]}</svg><span>${x[1]}</span>`).join('')).join('');
 document.getElementById('biz').innerHTML=biz.map(card).join('');
 document.getElementById('home').innerHTML=home.map(card).join('');
@@ -582,8 +570,6 @@ document.getElementById('zones').innerHTML=z.map((x,i)=>`<span class="${i==0?'on
 const WA='523351249759';
 const wl=m=>'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
 
-{const L={para:'Para quién',porque:'El problema',todo:'Un solo proveedor',ahorro:'Costos',paro:'Un paro',empresas:'Empresas',hogar:'Hogar',qr:'App Factory',proceso:'Proceso',zona:'Zona',preguntas:'Preguntas',cotiza:'Cotización'};
-Object.keys(L).forEach((id,k)=>{const h=document.querySelector('#'+id+' h2');if(!h)return;const e=document.createElement('span');e.className='eye';e.textContent=String(k+1).padStart(3,'0')+' · '+L[id];h.before(e);});}
 document.querySelectorAll('.wa').forEach(a=>a.href=wl(a.dataset.m));
 {const gn=document.getElementById('gn'),fly=document.getElementById('gnfly'),sc=document.getElementById('gns'),tr=[...gn.querySelectorAll('[data-p]')].filter(a=>a.tagName=='A'),ps=[...fly.querySelectorAll('.gn-p')];
 const it=(arr,id)=>{document.getElementById(id).innerHTML=arr.map(x=>`<li><a class="wa" target="_blank" rel="noopener" href="${wl('Hola R Solutions, me interesa: '+x[1]+'.')}">${x[1]}</a></li>`).join('')};
@@ -667,8 +653,10 @@ const suelta=e=>{if(!g)return;const q=g;g=null;E.classList.remove('mv');if(!q.on
  v=h.length>1&&e.timeStamp-b[0]<80?(b[1]-a[1])/Math.max(8,b[0]-a[0])*1000:0;const o=Math.round(q.p0);ir(Math.max(o-1,Math.min(o+1,Math.round(p+v*.25))))};
 E.addEventListener('pointerup',suelta);E.addEventListener('pointercancel',suelta);
 sl.forEach(({im})=>im.addEventListener('load',medir));new ResizeObserver(medir).observe(E);document.fonts&&document.fonts.ready.then(medir);
-/* el botón flotante se aparta mientras el carrusel o Contacto ya muestran el suyo */
-const vis=new Set(),fo=new IntersectionObserver(es=>{es.forEach(e=>vis[e.isIntersecting?'add':'delete'](e.target));document.querySelector('.fab').classList.toggle('off',vis.size>0)});fo.observe($('svw'));fo.observe(document.querySelector('.ct-w'));
+/* el botón flotante se aparta mientras se ve el del carrusel o el pie de página */
+const vis=new Set(),fo=new IntersectionObserver(es=>{es.forEach(e=>vis[e.isIntersecting?'add':'delete'](e.target));document.querySelector('.fab').classList.toggle('off',vis.size>0)});fo.observe($('svw'));fo.observe(document.querySelector('footer'));
+$('unof').innerHTML=sv.slice(0,6).map(x=>`<div><img src="img/servicios/${x.img}.webp" alt="" loading="lazy" decoding="async"></div>`).join('');
+[...$('unof').children].forEach((d,i)=>{const m=d.firstChild,c=sv[i].caja,f=()=>{const w=m.naturalWidth,h=m.naturalHeight;if(!w)return;const e=100/Math.max((c[2]-c[0])*w,(c[3]-c[1])*h);m.style.cssText=`width:${w*e}%;left:${50-(c[0]+c[2])/2*w*e}%;top:${100-c[3]*h*e}%`};m.addEventListener('load',f);f()});
 texto(0);medir();mide();new ResizeObserver(mide).observe(S);addEventListener('resize',mide);addEventListener('load',mide)}
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(e=>io.observe(e));}
 
@@ -687,7 +675,7 @@ const faq=[['¿Qué zona cubren?','Tlajomulco, El Salto, Guadalajara, Zapopan, T
 ['¿Qué es Factory?','Es nuestra aplicación de software a la medida que funciona con códigos QR. Sirve para controlar el mantenimiento, el almacén de refacciones y el inventario de tu empresa, y la adaptamos a tu operación.'],
 ['¿Hacen contratos de mantenimiento para empresas?','Sí. Con una póliza mensual o trimestral programamos las visitas a todos tus equipos con un precio fijo.'],
 ['¿También hacen páginas web?','Sí, hacemos páginas web para negocios como esta, con botón de WhatsApp, y apps a la medida para control de mantenimiento e inventario.']];
-document.getElementById('faq').innerHTML=faq.map(([q,a],k)=>`<details><summary><span class="qn">P.${String(k+1).padStart(3,'0')}</span><span style="flex:1">${q}</span></summary><p>${a}</p></details>`).join('');
+document.getElementById('faq').innerHTML=faq.map(([q,a])=>`<details><summary><span style="flex:1">${q}</span></summary><p>${a}</p></details>`).join('');
 
 }
 </script>
