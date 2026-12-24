@@ -202,7 +202,7 @@ footer{background:#111!important}
 .list .row{padding-block:clamp(22px,2.6vw,30px)}
 
 /* menú estilo Apple */
-html{scroll-padding-top:64px}
+html{scroll-padding-top:53px}
 .gn{position:sticky;top:0;z-index:30;border-bottom:1px solid rgba(0,0,0,.12);background:rgba(250,250,252,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#1d1d1f;font-size:12.5px}
 .gn-in{max-width:none;margin:0;height:52px;display:flex;align-items:center;gap:8px;padding:0 22px}
 .gn-logo{display:flex;align-items:flex-end;gap:6px;text-decoration:none;margin-right:auto;flex:none}
@@ -302,28 +302,39 @@ summary{align-items:baseline}
 /* servicios: un equipo al centro y su nombre detrás */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sv{background:radial-gradient(ellipse 60% 55% at 50% 45%,#f8f8f8,#f2f2f2 75%);padding-block:clamp(24px,4vh,48px) clamp(24px,3.5vh,40px);overflow:hidden;position:relative}
+.sv-r{background:#f2f2f2}
+.sv-r.fija .sv{position:sticky;top:max(min(53px,calc(100svh - var(--h,0px))),calc(53px - var(--t,0px)));min-height:calc(100svh - 53px);display:flex;flex-direction:column;justify-content:center}.sv-r.fija .sv>*{flex:none;width:100%;box-sizing:border-box}.sv-r.fija .sv-t{width:fit-content}
 .sv-x{max-width:1240px;margin:0 auto 8px;padding-inline:max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:32px}
 .sv-h{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:clamp(34px,3.6vw,52px);line-height:1.05;letter-spacing:-.035em}
 .sv-x p{font-size:17px;line-height:1.45;color:#333;max-width:27em;text-wrap:balance}
 .sv-t{display:flex;gap:4px;width:fit-content;max-width:100%;margin:0 auto;padding:0 16px;overflow-x:auto;scrollbar-width:none;position:relative}.sv-t::-webkit-scrollbar{display:none}
 .sv-t button{flex:none;min-height:44px;padding:0 14px;border:0;background:none;font:500 15px Inter,system-ui,sans-serif;color:#666;cursor:pointer;transition:color .2s}
 .sv-t button:hover{color:#111}.sv-t button[aria-current=true]{color:#111;font-weight:700}
-.sv-e{position:relative;height:clamp(280px,calc(100svh - 455px),620px);margin-top:8px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.sv-e.mv{cursor:grabbing}
+.sv-e{position:relative;height:clamp(250px,calc(100svh - 470px),620px);margin-top:8px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.sv-e.mv{cursor:grabbing}
 .sv-s{position:absolute;inset:0;pointer-events:none}
 .sv-w{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font-family:Inter,system-ui,sans-serif;font-weight:600;line-height:1;letter-spacing:-.045em;white-space:nowrap;color:#dfdfdf}
 .sv-s img{position:absolute;max-width:none;height:auto;will-change:transform}
 .sv-b{max-width:1240px;margin:clamp(12px,2vh,28px) auto 0;padding-inline:max(5vw,16px);display:grid;grid-template-columns:1fr auto 1fr;gap:32px;align-items:end}
 .sv-d h3{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.015em}
 .sv-d p{color:var(--mute);font-size:15px;line-height:1.5;margin-top:8px;max-width:25em;min-height:4.5em}.sv-d .sv-p{color:#111;font-weight:600;min-height:1.5em;margin-top:6px}
-.sv-c{display:flex;align-items:center;gap:14px}.sv-k{font-size:14px;color:#666;font-variant-numeric:tabular-nums;min-width:58px;text-align:center}.sv-k b{color:#111;font-weight:600}
-.sv-f{width:48px;height:48px;border:0;border-radius:50%;background:#e2e2e2;color:#111;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .15s}.sv-f:hover{background:#d6d6d6}.sv-f:active{transform:scale(.94)}
-.sv-f svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sv-a{display:flex;justify-content:flex-end;gap:10px}.sv-a .btn{font-size:15px;padding:0 20px;white-space:nowrap}.sv-m{border:1.5px solid #8a8a8a}.sv-m:hover{border-color:#111}
+.sv-c{display:flex;align-items:center;gap:4px}.sv-k{font-size:14px;color:#666;font-variant-numeric:tabular-nums;min-width:58px;text-align:center}.sv-k b{color:#111;font-weight:600}
+.sv-f{position:relative;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#555;display:grid;place-items:center;cursor:pointer;transition:color .2s,transform .15s}.sv-f::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#e6e6e6;transition:background .2s}.sv-f:hover{color:#111}.sv-f:hover::before{background:#d9d9d9}.sv-f:active{transform:scale(.94)}
+.sv-f svg{position:relative;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sv-a{display:flex;justify-content:flex-end;gap:10px}.sv-a .btn{font-size:15px;padding:0 20px;white-space:nowrap}.sv .sv-a .wa{background:#25D366;color:#111}.sv .sv-a .wa:hover{background:#1fc45c}.sv .sv-a .wa svg{color:#111}.sv-m{border:1.5px solid #8a8a8a}.sv-m:hover{border-color:#111}
 .sv button:focus-visible{outline:3px solid #111;outline-offset:2px}.sv-t button:focus-visible{outline-offset:-4px;border-radius:10px}
 .sv-i{text-align:center;color:#666;font-size:13px;margin-top:clamp(12px,2.4vh,24px);padding-inline:16px}
 @media(max-width:960px){.sv-t{margin:0}.sv-e{height:clamp(190px,calc(100svh - 470px),420px)}.sv-b{grid-template-columns:minmax(0,1fr);gap:20px;justify-items:center;text-align:center}.sv-c{order:-2}.sv-a{order:-1}.sv-x{display:block;text-align:center}.sv-x p{font-size:16px;margin:6px auto 0}.sv-d p{max-width:32em}.sv-a{width:100%;max-width:420px}.sv-a .btn{flex:1 1 auto;padding:0 12px}.sv-a .btn svg{flex:none}}
 @media(min-width:700px) and (max-width:960px){.sv-t{margin:0 auto}}
 @media(prefers-reduced-motion:reduce){.sv-f:active,.btn:active,.fab:active{transform:none}}
+.ct{box-sizing:border-box;min-height:calc(100svh - 130px);display:flex;flex-direction:column;justify-content:center;background:#000;color:#f5f5f7;padding:clamp(72px,12vw,168px) max(5vw,20px) clamp(64px,9vw,128px)}
+.ct-in{width:100%;max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);gap:clamp(40px,7vw,112px);align-items:end}
+.ct-m{color:#6e6e73}.ct-m svg{display:block;fill:currentColor}.ct-s{width:100%;height:auto;aspect-ratio:10948/1562}.ct-r{width:13.6%;height:auto;aspect-ratio:1;margin-bottom:4.5%}
+.ct h2{font:600 15px/1.4 Inter,system-ui,sans-serif;letter-spacing:0;color:#a1a1a6;margin:0}
+.ct-t{display:block;font:600 clamp(32px,3.2vw,46px)/1.15 Inter,system-ui,sans-serif;letter-spacing:-.03em;color:#f5f5f7;text-decoration:none;white-space:nowrap;padding:6px 0;margin-bottom:20px;font-variant-numeric:tabular-nums}.ct-t:hover{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.ct .ct-w{background:#f5f5f7;color:#111}.ct .ct-w svg{color:#178f45}.ct a:focus-visible{outline:3px solid #f5f5f7;outline-offset:4px}
+.ct dl{margin:32px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:15px}.ct dt{color:#a1a1a6}.ct dd{margin:0;color:#d2d2d7}
+footer{background:#000!important}footer .in{border-top:1px solid #2c2c2e;padding-top:24px}
+@media(max-width:860px){.ct-in{grid-template-columns:minmax(0,1fr);gap:56px}.ct-w{width:100%}}
 </style>
 </head>
 <body id="inicio">
@@ -362,7 +373,7 @@ summary{align-items:baseline}
 </ul><a class="btn wa gn-mw" data-m="Hola R Solutions, quiero una cotización." href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>Cotizar por WhatsApp</a></div>
 <div class="gn-scrim" id="gns" aria-hidden="true"></div>
 
-<section class="sv" id="servicios" aria-roledescription="carrusel" aria-label="Servicios">
+<div class="sv-r" id="servicios"><section class="sv" id="svx" aria-roledescription="carrusel" aria-label="Servicios">
 <div class="sv-x"><h1 class="sv-h">Servicios</h1><p>Mantenimiento preventivo para naves, bodegas, comercios y casas en Tlajomulco y Guadalajara.</p></div>
 <div class="sv-t" id="svt" role="group" aria-label="Elige un servicio"></div>
 <div class="sv-e" id="sve"></div>
@@ -372,7 +383,7 @@ summary{align-items:baseline}
 <div class="sv-a"><a class="btn sv-m" id="svm" href="#empresas">Ver detalles</a><a class="btn wa" id="svw" target="_blank" rel="noopener" href="#contacto"></a></div>
 </div>
 <p class="sv-i">Imágenes ilustrativas.</p>
-</section>
+</section></div>
 <div class="mq" aria-hidden="true"><div class="tr" id="mq"></div></div>
 
 <section class="band st" id="para"><div class="in">
@@ -497,11 +508,10 @@ summary{align-items:baseline}
 
 <section class="band" id="preguntas"><div class="in faqw"><h2>Preguntas frecuentes</h2><div id="faq"></div></div></section>
 
-<section class="band contact" id="contacto" style="background:var(--soft)"><div class="in">
+<section class="band contact" id="cotiza" style="background:var(--soft)"><div class="in">
 <div>
 <h2>Pide tu cotización</h2>
 <p style="color:var(--mute);margin-top:16px">Dos toques y se abre WhatsApp con tu mensaje listo. Te contestamos por ahí y, si hace falta, agendamos una visita.</p>
-<dl><dt>WhatsApp</dt><dd id="tel">33 5124 9759</dd><dt>Horario</dt><dd>Lunes a sábado, 8:00 a 18:00</dd></dl>
 
 </div>
 <div id="qz" class="qz">
@@ -512,9 +522,16 @@ summary{align-items:baseline}
 </div>
 </div></section>
 
+<section class="ct" id="contacto" aria-labelledby="ctt"><div class="ct-in">
+<div class="ct-m rv" role="img" aria-label="R Solutions"><svg class="ct-r" aria-hidden="true"><use href="#R"/></svg><svg class="ct-s" aria-hidden="true"><use href="#S"/></svg></div>
+<div class="ct-d rv"><h2 id="ctt">Contacto</h2>
+<a class="ct-t" id="tel" href="tel:+523351249759">33 5124 9759</a>
+<a class="btn wa ct-w" data-m="Hola R Solutions, quiero una cotización." href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>Escribir por WhatsApp</a>
+<dl><dt>Horario</dt><dd>Lunes a sábado, 8:00 a 18:00</dd><dt>Zona</dt><dd>Tlajomulco y Guadalajara</dd></dl></div>
+</div></section>
+
 <a class="fab wa" data-m="Hola R Solutions, quiero información." href="#contacto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg><span>Escríbenos</span></a>
 <footer class="band" style="padding-block:28px"><div class="in">
-<span class="logo"><svg aria-hidden="true"><use href="#R"/></svg><svg class="wmk" role="img" aria-label="Solutions"><use href="#S"/></svg></span>
 <span>Mantenimiento industrial y residencial · Tlajomulco, Jalisco</span>
 </div></footer>
 
@@ -565,7 +582,7 @@ document.getElementById('zones').innerHTML=z.map((x,i)=>`<span class="${i==0?'on
 const WA='523351249759';
 const wl=m=>'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
 
-{const L={para:'Para quién',porque:'El problema',todo:'Un solo proveedor',ahorro:'Costos',paro:'Un paro',empresas:'Empresas',hogar:'Hogar',qr:'App Factory',proceso:'Proceso',zona:'Zona',preguntas:'Preguntas',contacto:'Contacto'};
+{const L={para:'Para quién',porque:'El problema',todo:'Un solo proveedor',ahorro:'Costos',paro:'Un paro',empresas:'Empresas',hogar:'Hogar',qr:'App Factory',proceso:'Proceso',zona:'Zona',preguntas:'Preguntas',cotiza:'Cotización'};
 Object.keys(L).forEach((id,k)=>{const h=document.querySelector('#'+id+' h2');if(!h)return;const e=document.createElement('span');e.className='eye';e.textContent=String(k+1).padStart(3,'0')+' · '+L[id];h.before(e);});}
 document.querySelectorAll('.wa').forEach(a=>a.href=wl(a.dataset.m));
 {const gn=document.getElementById('gn'),fly=document.getElementById('gnfly'),sc=document.getElementById('gns'),tr=[...gn.querySelectorAll('[data-p]')].filter(a=>a.tagName=='A'),ps=[...fly.querySelectorAll('.gn-p')];
@@ -595,7 +612,7 @@ m.addEventListener('click',e=>{if(e.target.closest('a'))mc()});}
 {n:'Cámaras',img:'camara',caja:[.246,.174,.754,.833],d:'Instalación y mantenimiento de cámaras de seguridad, con vista desde tu celular.',p:'Kit de 4 desde $13,000',m:'Cámaras de seguridad',a:'#empresas'},
 {n:'Tu casa',img:'casa',caja:[.143,.291,.858,.785],d:'Reparaciones, lavado de tinacos y cisternas, y luces de fachada y jardín que prenden y apagan solas.',p:'Tinacos desde $900',m:'Mantenimiento para mi casa',a:'#hogar'},
 {n:'Software',img:'software',caja:[.104,.11,.939,.91],d:'Factory, nuestra app de mantenimiento con código QR, además de páginas web y aplicaciones a la medida.',m:'Páginas web y aplicaciones',a:'factory-recorrido.html',t:'Conocer Factory'}];
-const $=i=>document.getElementById(i),S=$('servicios'),E=$('sve'),T=$('svt'),N=sv.length,RM=matchMedia('(prefers-reduced-motion: reduce)');
+const $=i=>document.getElementById(i),R=$('servicios'),S=$('svx'),E=$('sve'),T=$('svt'),N=sv.length,RM=matchMedia('(prefers-reduced-motion: reduce)');
 const ico=document.querySelector('.gn-ic svg').outerHTML;
 T.innerHTML=sv.map(x=>`<button type="button">${x.n}</button>`).join('');
 E.innerHTML=sv.map((x,i)=>`<div class="sv-s" aria-hidden="true"><span class="sv-w">${x.n}</span><img src="img/servicios/${x.img}.webp" alt="" draggable="false" decoding="async" loading="${i?'lazy':'eager'}"></div>`).join('');
@@ -606,6 +623,8 @@ const medir=()=>{W=E.clientWidth;H=E.clientHeight;sl.forEach(({w,im,x})=>{
  w.style.fontSize='100px';const f=Math.min(W*.94/w.offsetWidth*100,H*.74,W*.27);w.style.fontSize=f+'px';w.style.top=H*(x.g||.46)+'px';
  if(!im.naturalWidth)return;const c=x.caja||[0,0,1,1],iw=im.naturalWidth,ih=im.naturalHeight,e=Math.min(W*(W<700?.86:.56)/((c[2]-c[0])*iw),H*(x.h||.9)/((c[3]-c[1])*ih));
  im.style.width=iw*e+'px';im.style.left=W/2-(c[0]+c[2])/2*iw*e+'px';im.style.top=H*(x.y||.5)-(c[1]+c[3])/2*ih*e+'px';});pinta()};
+/* reserva la altura del texto más largo, para que nada brinque al cambiar de servicio */
+const alto=()=>{const d=$('svd'),c=d.cloneNode();c.removeAttribute('id');c.style.cssText=`position:absolute;visibility:hidden;min-height:0;width:${d.parentNode.clientWidth}px`;S.append(c);const h=Math.max(...sv.map(x=>{c.textContent=x.d;return c.offsetHeight}));c.remove();d.style.minHeight=h+'px'};
 /* la imagen sigue al dedo y la palabra de atrás se mueve más lento: eso da la profundidad */
 const pinta=()=>sl.forEach(({el,w,im},i)=>{const d=mod(i-p+N/2,N)-N/2,a=Math.abs(d),ver=a<.98;el.style.visibility=ver?'visible':'hidden';if(!ver)return;
  im.style.transform=`translate3d(${d*W*.92}px,0,0) scale(${1-a*.12})`;im.style.opacity=Math.max(0,1-a*1.15);
@@ -618,11 +637,28 @@ const texto=i=>{if(i==sel)return;sel=i;const x=sv[i];
 /* resorte: arranca desde donde esté y con la velocidad que traiga */
 const paso=t=>{const dt=Math.min(.032,(t-last)/1000||.016);last=t;const k=150,z=2*Math.sqrt(k);for(let q=0;q<4;q++){v+=(-k*(p-meta)-z*v)*dt/4;p+=v*dt/4}
  if(Math.abs(p-meta)<.0006&&Math.abs(v)<.004){p=meta=mod(meta,N);v=0;raf=0;pinta();return}pinta();raf=requestAnimationFrame(paso)};
-const ir=m=>{meta=m;texto(mod(Math.round(m),N));if(RM.matches){p=meta=mod(m,N);v=0;pinta();return}if(!raf){last=performance.now();raf=requestAnimationFrame(paso)}};
+const mueve=m=>{meta=m;texto(mod(Math.round(m),N));if(RM.matches){p=meta=mod(m,N);v=0;pinta();return}if(!raf){last=performance.now();raf=requestAnimationFrame(paso)}};
+/* al bajar la página la portada se queda fija y cada tramo de scroll pasa al siguiente servicio */
+let g=null,fija=false,ini=0,tramo=1,libre=0,quieto=0;
+const suelto=()=>performance.now()>libre;
+const mide=()=>{fija=!RM.matches;R.classList.toggle('fija',fija);R.style.height='';alto();if(!fija)return;
+ const h=S.offsetHeight,nav=document.querySelector('.gn').offsetHeight;S.style.setProperty('--h',h+'px');S.style.setProperty('--t',T.offsetTop-6+'px');
+ tramo=Math.round(Math.max(200,Math.min(320,innerHeight*.36)));R.style.height=h+tramo*(N-1)+'px';
+ ini=R.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(S).top)||nav);if(suelto())lee()};
+const lee=()=>{if(!fija||g||!suelto())return;const f=Math.max(0,Math.min(N-1,(scrollY-ini)/tramo)),i=Math.round(f),b=Math.round((meta-i)/N)*N;
+ clearTimeout(quieto);const m=i+b;if(scrollY<ini-1||scrollY>ini+tramo*(N-1)+1){if(m!=Math.round(meta)||meta!=m)mueve(m);return}
+ /* asoma un poco hacia donde vas y, al soltar, se centra */
+ mueve(m+(f-i)*.16);quieto=setTimeout(()=>{if(!g&&suelto())mueve(Math.round(meta))},140)};
+addEventListener('scroll',lee,{passive:true});
+/* flechas, nombres, dedo y teclado: cambia el servicio y acomoda el scroll para que coincida */
+const ir=m=>{m=Math.round(m);clearTimeout(quieto);mueve(m);if(!fija)return;const y=ini+mod(m,N)*tramo,ya=scrollY>=ini-1&&scrollY<=ini+tramo*(N-1)+1;
+ libre=performance.now()+(ya?120:900);scrollTo({top:y,behavior:ya?'instant':'smooth'})};
+/* un enlace del menú salta directo, sin ir pasando los servicios */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&!a.target){libre=performance.now()+1200;setTimeout(lee,1250)}});
+RM.addEventListener('change',mide);
 $('sva').onclick=()=>ir(Math.round(meta)-1);$('svs').onclick=()=>ir(Math.round(meta)+1);
 tb.forEach((b,i)=>b.onclick=()=>{const a=Math.round(meta);ir(a+mod(i-a+Math.floor(N/2),N)-Math.floor(N/2))});
 S.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&!e.altKey&&!e.ctrlKey&&!e.metaKey){e.preventDefault();ir(Math.round(meta)+d)}});
-let g=null;
 E.addEventListener('pointerdown',e=>{if(e.button||!e.isPrimary)return;g={x:e.clientX,y:e.clientY,p0:p,on:false,h:[]}});
 E.addEventListener('pointermove',e=>{if(!g||!e.isPrimary)return;const dx=e.clientX-g.x;
  if(!g.on){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(e.clientY-g.y))return;g.on=true;g.x=e.clientX;g.p0=p;cancelAnimationFrame(raf);raf=0;E.setPointerCapture(e.pointerId);E.classList.add('mv');return}
@@ -631,9 +667,9 @@ const suelta=e=>{if(!g)return;const q=g;g=null;E.classList.remove('mv');if(!q.on
  v=h.length>1&&e.timeStamp-b[0]<80?(b[1]-a[1])/Math.max(8,b[0]-a[0])*1000:0;const o=Math.round(q.p0);ir(Math.max(o-1,Math.min(o+1,Math.round(p+v*.25))))};
 E.addEventListener('pointerup',suelta);E.addEventListener('pointercancel',suelta);
 sl.forEach(({im})=>im.addEventListener('load',medir));new ResizeObserver(medir).observe(E);document.fonts&&document.fonts.ready.then(medir);
-/* el botón flotante se aparta mientras el carrusel ya muestra el suyo */
-new IntersectionObserver(([e])=>document.querySelector('.fab').classList.toggle('off',e.isIntersecting),{rootMargin:'0px'}).observe($('svw'));
-texto(0);medir();}
+/* el botón flotante se aparta mientras el carrusel o Contacto ya muestran el suyo */
+const vis=new Set(),fo=new IntersectionObserver(es=>{es.forEach(e=>vis[e.isIntersecting?'add':'delete'](e.target));document.querySelector('.fab').classList.toggle('off',vis.size>0)});fo.observe($('svw'));fo.observe(document.querySelector('.ct-w'));
+texto(0);medir();mide();new ResizeObserver(mide).observe(S);addEventListener('resize',mide);addEventListener('load',mide)}
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(e=>io.observe(e));}
 
 let tipo='';
