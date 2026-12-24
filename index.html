@@ -330,6 +330,42 @@ mark{background:none;color:inherit;padding:0}.lbl{color:var(--mute);font-weight:
 footer{background:#000!important;color:#fff;font-size:13px;padding:20px max(5vw,16px)}footer .in{gap:10px 24px}
 footer .logo{gap:5px}footer .logo svg{width:20px;height:20px}footer .logo .wmk{width:89px;height:12.7px;margin-bottom:.5px}
 @media(max-width:700px){.uno-f{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}.uno-e{padding-top:15vw}.uno-w{font-size:19vw}.steps{grid-template-columns:1fr 1fr}}
+/* menú lateral: solo en computadora ancha; al salir de la portada reemplaza a la lista de arriba.
+   difference invierte el gris según el fondo, así se lee igual en claro y en negro */
+.lat{display:none}
+.gn-l{transition:opacity .25s,visibility .25s}
+@media(min-width:1340px) and (min-height:520px){
+.lat{display:block;position:fixed;top:85px;right:32px;z-index:19;mix-blend-mode:difference;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.lat.on{opacity:1;visibility:visible}
+.lat ul{list-style:none;margin:0;padding:0;display:grid;justify-items:end}
+.lat a{display:flex;align-items:center;gap:8px;padding:6px 0;font:500 13px/20px Inter,system-ui,sans-serif;text-transform:uppercase;text-decoration:none;color:#8a8a8a;transition:color .2s}
+.lat a:hover,.lat a[aria-current]{color:#fff}.lat a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.lat svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s}
+.lat a[aria-current] svg{opacity:1;transform:none}
+.gn.lateral .gn-l{opacity:0;visibility:hidden}
+.band:not(.st){padding-right:max(5vw,176px)}.band.st,.uno,.cloud{padding-inline:max(5vw,176px)}.cl-f{inset-inline:150px}
+.steps{grid-template-columns:repeat(7,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.lat,.lat *,.gn-l{transition:none!important}}
+/* cotizador: el teléfono y el horario viven en el pie, justo debajo */
+#contacto{background:var(--bg)!important}#contacto .qz{background:#fff}
+/* pie de página: claro y amplio */
+footer{position:relative;background:#fff!important;color:#111;font-size:15px;line-height:1.5;padding:clamp(64px,8vw,120px) max(5vw,16px) 40px}
+footer .in{display:block}
+footer h2{margin:0;font-size:clamp(52px,8.4vw,124px);line-height:1;letter-spacing:-.05em}
+footer h3{margin:0 0 6px;font:600 22px/1.3 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+footer p{margin:0;color:var(--mute);max-width:22em}footer .et{color:var(--mute);font-size:14px;margin:0 0 8px}
+footer .tel{display:inline-block;font-size:clamp(34px,4vw,58px);font-weight:500;line-height:1.1;letter-spacing:-.04em;padding-bottom:8px;border-bottom:1.5px solid currentColor;text-decoration:none;transition:opacity .2s}footer .tel:hover{opacity:.65}
+.pie-t{margin:clamp(36px,5vw,64px) 0 clamp(48px,6vw,88px)}
+.pie-c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.8fr);gap:clamp(36px,4vw,56px) clamp(24px,4vw,64px)}
+.pie-s{grid-column:3;grid-row:1/3}.pie-s ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.fl{display:inline-flex;align-items:center;gap:12px;margin-top:10px;padding:6px 0;color:#111;text-decoration:none;font-weight:500}.fl svg,.sube svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}.fl svg{transition:transform .2s}.fl:hover svg{transform:translateX(4px)}
+.red{font:600 22px/1.3 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#111;text-decoration:none;overflow-wrap:anywhere}a.red:hover{text-decoration:underline}
+.red.no{color:#949494}li .red.no::after{content:"Próximamente";display:block;font-size:14px;font-weight:400;letter-spacing:0;color:var(--mute)}
+.pie-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;min-height:64px;margin-top:clamp(48px,6vw,80px);padding-right:88px;color:var(--mute);font-size:14px}footer .logo{color:#111}
+.sube{position:absolute;right:max(5vw,16px);bottom:40px;display:grid;place-items:center;width:64px;height:64px;border:1px solid #111;border-radius:50%;color:#111;transition:background .2s,color .2s}.sube:hover{background:#111;color:#fff}
+@media(max-width:700px){.pie-c{grid-template-columns:minmax(0,1fr)}.pie-s{grid-column:auto;grid-row:auto}.pie-c .et[aria-hidden]{display:none}.pie-f .logo{width:100%}}
+@media(min-width:1340px) and (min-height:520px){footer{padding-right:max(5vw,176px)}.sube{right:32px}}
 </style>
 </head>
 <body id="inicio">
@@ -342,16 +378,13 @@ footer .logo{gap:5px}footer .logo svg{width:20px;height:20px}footer .logo .wmk{w
 <nav class="gn" id="gn" aria-label="Principal">
 <div class="gn-in">
 <a class="gn-logo" href="#inicio" aria-label="R Solutions, inicio"><svg aria-hidden="true"><use href="#R"/></svg><svg class="wmk" aria-hidden="true"><use href="#S"/></svg></a>
-<ul class="gn-l">
+<ul class="gn-l" id="gnl">
+<li><a href="#servicios">Servicios</a></li>
 <li><a href="#porque">Por qué</a></li>
 <li><a href="#empresas" data-p="emp" aria-haspopup="true" aria-expanded="false">Empresas</a></li>
-<li><a href="#hogar" data-p="hog" aria-haspopup="true" aria-expanded="false">Hogar</a></li>
+<li><a href="#hogar" data-p="hog" aria-haspopup="true" aria-expanded="false">Casa</a></li>
 <li><a href="#qr" data-p="fac" aria-haspopup="true" aria-expanded="false">Factory</a></li>
-<li><a href="#servicios">Servicios</a></li>
-<li><a href="#ahorro">Precios</a></li>
-<li><a href="#proceso">Cómo trabajamos</a></li>
-<li><a href="#zona">Zona</a></li>
-<li><a href="#preguntas">Preguntas</a></li>
+<li><a href="#proceso">Proceso</a></li>
 <li><a href="#contacto">Contacto</a></li>
 </ul>
 <a class="gn-ic wa" data-m="Hola R Solutions, quiero una cotización." href="#contacto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg></a>
@@ -367,6 +400,15 @@ footer .logo{gap:5px}footer .logo svg{width:20px;height:20px}footer .logo .wmk{w
 <li><a href="#porque">Por qué</a></li><li><a href="#empresas">Empresas</a></li><li><a href="#hogar">Hogar</a></li><li><a href="#qr">Factory</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#ahorro">Precios</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#zona">Zona</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li>
 </ul><a class="btn wa gn-mw" data-m="Hola R Solutions, quiero una cotización." href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>Cotizar por WhatsApp</a></div>
 <div class="gn-scrim" id="gns" aria-hidden="true"></div>
+<nav class="lat" id="lat" aria-label="Secciones"><ul>
+<li><a href="#servicios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Servicios</a></li>
+<li><a href="#porque"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Por qué</a></li>
+<li><a href="#empresas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Empresas</a></li>
+<li><a href="#hogar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Casa</a></li>
+<li><a href="#qr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Factory</a></li>
+<li><a href="#proceso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Proceso</a></li>
+<li><a href="#contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Contacto</a></li>
+</ul></nav>
 
 <div class="sv-r" id="servicios"><section class="sv" id="svx" aria-roledescription="carrusel" aria-label="Servicios">
 <div class="sv-x"><h1 class="sv-h">Servicios</h1><p>Mantenimiento preventivo para naves, bodegas, comercios y casas en Tlajomulco y Guadalajara.</p></div>
@@ -508,7 +550,6 @@ footer .logo{gap:5px}footer .logo svg{width:20px;height:20px}footer .logo .wmk{w
 <div>
 <h2>Pide tu cotización</h2>
 <p style="color:var(--mute);margin-top:16px">Dos toques y se abre WhatsApp con tu mensaje listo. Te contestamos por ahí y, si hace falta, agendamos una visita.</p>
-<dl><dt>Teléfono y WhatsApp</dt><dd><a id="tel" href="tel:+523351249759">33 5124 9759</a></dd><dt>Horario</dt><dd>Lunes a sábado, 8:00 a 18:00</dd></dl>
 </div>
 <div id="qz" class="qz">
 <p class="qn" id="qn">Paso 1 de 2</p>
@@ -520,8 +561,17 @@ footer .logo{gap:5px}footer .logo svg{width:20px;height:20px}footer .logo .wmk{w
 
 <a class="fab wa" data-m="Hola R Solutions, quiero información." href="#contacto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg><span>Escríbenos</span></a>
 <footer><div class="in">
-<span class="logo"><svg aria-hidden="true"><use href="#R"/></svg><svg class="wmk" role="img" aria-label="Solutions"><use href="#S"/></svg></span>
-<span>Mantenimiento industrial y residencial · Tlajomulco, Jalisco</span>
+<h2>Hablemos</h2>
+<div class="pie-t"><p class="et">Escríbenos por WhatsApp</p><a class="tel wa" data-m="Hola R Solutions, quiero información." href="#contacto" target="_blank" rel="noopener">33 5124 9759</a><br><a class="fl" href="tel:+523351249759"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Llamar</a></div>
+<div class="pie-c">
+<div><p class="et">Dónde damos servicio</p><h3>Tlajomulco</h3><p>Nuestra base. Parques industriales, comercios y casas.</p><a class="fl" href="#zona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Ver zonas</a></div>
+<div><p class="et" aria-hidden="true">&nbsp;</p><h3>Guadalajara</h3><p>Servicio en toda la zona metropolitana.</p><a class="fl" href="#proceso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Cómo trabajamos</a></div>
+<div><p class="et">Horario</p><h3>Lunes a sábado</h3><p>8:00 a 18:00</p></div>
+<div><p class="et">Correo</p><span class="red no" data-red="correo">Próximamente</span></div>
+<div class="pie-s"><p class="et">Síguenos</p><ul><li><span class="red no" data-red="facebook">Facebook</span></li><li><span class="red no" data-red="instagram">Instagram</span></li></ul></div>
+</div>
+<div class="pie-f"><span class="logo"><svg aria-hidden="true"><use href="#R"/></svg><svg class="wmk" role="img" aria-label="Solutions"><use href="#S"/></svg></span><span>Mantenimiento industrial y residencial</span></div>
+<a class="sube" href="#inicio" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M6 10l6-6 6 6"/></svg></a>
 </div></footer>
 
 <script>
@@ -569,6 +619,10 @@ document.getElementById('steps').innerHTML=steps.map(([b,s])=>`<li><b>${b}</b><s
 const z=['Tlajomulco de Zúñiga','El Salto','Guadalajara','Zapopan','Tlaquepaque','Tonalá','Parque industrial El Salto','Corredor López Mateos Sur'];
 document.getElementById('zones').innerHTML=z.map((x,i)=>`<span class="${i==0?'on':''}">${x}</span>`).join('');
 const WA='523351249759';
+/* REDES Y CORREO: cuando existan, escribe aquí la dirección entre comillas. Vacío = "Próximamente" en el pie de página.
+   Ejemplo: facebook:'https://www.facebook.com/tu-pagina' */
+const REDES={correo:'',facebook:'',instagram:''};
+document.querySelectorAll('[data-red]').forEach(e=>{const k=e.dataset.red,v=REDES[k].trim();if(!v)return;const a=document.createElement('a');a.className='red';a.textContent=k=='correo'?v:e.textContent;a.href=k=='correo'?'mailto:'+v:v;if(k!='correo'){a.target='_blank';a.rel='noopener'}e.replaceWith(a)});
 const wl=m=>'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
 
 document.querySelectorAll('.wa').forEach(a=>a.href=wl(a.dataset.m));
@@ -660,6 +714,13 @@ $('unof').innerHTML=sv.slice(0,6).map(x=>`<div><img src="img/servicios/${x.img}.
 [...$('unof').children].forEach((d,i)=>{const m=d.firstChild,c=sv[i].caja,f=()=>{const w=m.naturalWidth,h=m.naturalHeight;if(!w)return;const e=100/Math.max((c[2]-c[0])*w,(c[3]-c[1])*h);m.style.cssText=`width:${w*e}%;left:${50-(c[0]+c[2])/2*w*e}%;top:${100-c[3]*h*e}%`};m.addEventListener('load',f);f()});
 texto(0);medir();mide();new ResizeObserver(mide).observe(S);addEventListener('resize',mide);addEventListener('load',mide)}
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(e=>io.observe(e));}
+
+/* menú lateral: aparece al pasar la cinta y marca la última sección que ya entró */
+{const la=document.getElementById('lat'),gn=document.getElementById('gn'),as=[...la.querySelectorAll('a')],ss=as.map(a=>document.querySelector(a.getAttribute('href'))),pa=document.getElementById('para');let f=0;
+const ve=()=>{f=0;const on=pa.getBoundingClientRect().top<=85&&!gn.querySelector('#gnl [aria-expanded=true]');la.classList.toggle('on',on);gn.classList.toggle('lateral',on);
+ let k=0;ss.forEach((s,i)=>{if(s.getBoundingClientRect().top<=innerHeight*.4)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=as.length-1;
+ as.forEach((a,i)=>i==k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+const pide=()=>{f=f||requestAnimationFrame(ve)};addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);addEventListener('load',pide);ve()}
 
 let tipo='';
 const qo=document.getElementById('qo'),qq=document.getElementById('qq'),qn=document.getElementById('qn'),qb=document.getElementById('qb');
