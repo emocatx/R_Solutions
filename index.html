@@ -6,7 +6,7 @@
 <title>R Solution</title>
 <meta name="claude:search" content="Sitio web de una empresa de mantenimiento preventivo para naves industriales, bodegas, comercios y casas. Muestra servicios de clima, andenes, montacargas eléctricos, instalaciones eléctricas, cámaras de seguridad, la app Factory para control de mantenimiento con código QR, páginas web, el proceso de trabajo y un botón fijo de WhatsApp, servicios que abren el chat con mensaje listo y un formulario de contacto. Diseño blanco con negro y rojo con una gran letra R.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;600&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#111111,#f2f2f2);--soft:light-dark(#f2f2f2,#171717);--mute:light-dark(#555,#a8a8a8);--line:light-dark(#dcdcdc,#2a2a2a);--red:#E10600}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -298,26 +298,334 @@ summary{align-items:baseline}
 .rcpt p{font-size:11px;color:#777;margin-top:14px;text-align:center}
 @media(max-width:800px){.pers{grid-template-columns:1fr}}
 
-/* nube de servicios estilo bracket */
-.cloud{position:relative;min-height:clamp(620px,92vh,860px);overflow:hidden;display:grid;place-items:center;padding:80px 16px}
-.cl-f{position:absolute;inset:0;pointer-events:none}
-.cl-i{position:absolute;display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:700;font-size:calc(14px + var(--z)*8px);color:#111;opacity:calc(.25 + var(--z)*.75);filter:blur(calc((1 - var(--z))*5px));transform:translate(-50%,-50%);will-change:transform}
-.cl-i svg{width:calc(22px + var(--z)*14px);height:calc(22px + var(--z)*14px);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.cl-i b{font-weight:700}.cl-i:nth-child(3n){color:#2563eb}.cl-i:nth-child(4n){color:#1FAF55}
-.cl-c{position:relative;z-index:2;text-align:center;max-width:720px}
-.cl-e{font:500 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#2563eb;margin-bottom:18px}
-.cl-c h2{font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.03em;font-size:clamp(36px,6vw,72px);line-height:1.04}
-.cl-s{color:#555;margin:22px auto 0;max-width:420px;font-size:15px}
-@media(max-width:700px){.cl-i b{display:none}.cl-i{font-size:calc(11px + var(--z)*5px)}.cl-i svg{width:calc(18px + var(--z)*8px);height:calc(18px + var(--z)*8px)}.cl-i svg{width:calc(24px + var(--z)*14px)!important;height:calc(24px + var(--z)*14px)!important}}
-@media(prefers-reduced-motion:reduce){.cl-i{will-change:auto}}
+/* versión con parallax */
+.xhero{position:relative;min-height:175vh}
+.xhs{position:sticky;top:52px;height:calc(100vh - 52px);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:clamp(28px,5vh,64px);text-align:center}
+.xbg{position:absolute;inset:0;background-image:radial-gradient(#d9d9de 1px,transparent 1px);background-size:26px 26px;opacity:.6;pointer-events:none}
+.xht{position:relative;z-index:1;padding:0 16px;will-change:transform,opacity}
+.xht h1{font-size:clamp(38px,6.4vw,80px)}
+.xht .lead{max-width:640px;margin:18px auto 22px}
+.xht .acts,.xht .tags{justify-content:center}
+.xstage{perspective:1400px;position:relative;flex:none;margin-top:clamp(30px,5vh,56px);width:min(980px,94vw);height:540px;z-index:2}
+.xly{position:absolute;will-change:transform}
+.xwin{left:5%;right:12%;top:0;height:470px;background:#fff;border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;text-align:left}
+.xwh{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid #eee;font-size:13px}.xwh span{width:11px;height:11px;border-radius:50%;background:#ddd}.xwh b{margin-left:10px}
+.xwb{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:20px 22px}
+.xk{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:6px}
+.xv{font-weight:700;margin-bottom:14px}
+.xchk{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px;font-size:14px}.xchk li{display:flex;gap:9px;align-items:center}.xchk li::before{content:"✓";width:20px;height:20px;border-radius:50%;background:#111;color:#fff;font-size:11px;display:grid;place-items:center;flex:none}
+.xnext{display:flex;justify-content:space-between;background:#f3f3f3;border-radius:12px;padding:12px 14px;font-size:14px}
+.xph{display:grid;grid-template-columns:1fr 1fr;gap:8px}.xph div{aspect-ratio:4/3;border-radius:10px;background:repeating-linear-gradient(135deg,#d6d6d6 0 8px,#cfcfcf 8px 16px);display:flex;align-items:flex-end;padding:6px}
+.xph div.xa{background:linear-gradient(135deg,#ececec,#f8f8f8)}.xph i{font:500 10px "IBM Plex Mono",monospace;font-style:normal;background:#111;color:#fff;padding:2px 6px;border-radius:4px}
+.xphn{right:-1%;top:120px;width:220px;height:400px;background:#111;border-radius:36px;padding:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.xs{background:#efeae2;border-radius:28px;height:100%;padding:0 0 12px;display:flex;flex-direction:column;gap:8px;text-align:left;font-size:12.5px;overflow:hidden}
+.xwa{display:flex;align-items:center;gap:8px;background:#1FAF55;color:#fff;padding:20px 14px 10px}.xwa svg{width:18px;height:18px}
+.xm{max-width:80%;padding:8px 10px;border-radius:12px;margin:0 10px;box-shadow:0 1px 1px rgba(0,0,0,.08)}.xin{background:#fff;align-self:flex-start}.xout{background:#d9fdd3;align-self:flex-end}
+.xfl{background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 18px 40px -16px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.05);font-size:13px;display:flex;align-items:center;gap:10px;white-space:nowrap;text-align:left}
+.xfl b{display:block;font-size:15px}.xfl small{color:#666}.xd{width:12px;height:12px;border-radius:50%;flex:none}
+.xf1{left:-2%;top:150px}.xf2{left:1%;top:400px}.xf3{right:20%;top:-30px}
+.xchaos{position:relative;height:260vh;background:#111;color:#fff}
+.xcs{position:sticky;top:52px;height:calc(100vh - 52px);overflow:hidden}
+.xcap{position:absolute;top:8vh;left:0;right:0;text-align:center;z-index:5;padding:0 16px}
+.xcap h2{font-size:clamp(30px,5vw,60px);margin-top:14px}.xcap h2 span{display:block;transition:opacity .35s}
+.xit{position:absolute;left:50%;top:57%;will-change:transform,opacity;font-size:14px}
+.xbub{background:#fff;color:#111;border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:240px;box-shadow:0 10px 30px rgba(0,0,0,.4)}.xbub small{display:block;color:#777;font-size:11px}.xbub.xw{background:#1FAF55;color:#fff}.xbub.xw small{color:#e6ffe9}
+.xnote{background:#ffe066;color:#333;width:170px;padding:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.xrc{background:#fff;color:#111;width:220px;padding:14px;font:500 12px/1.6 "IBM Plex Mono",monospace;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.4)}.xrc hr{border:0;border-top:1px dashed #999;width:100%}
+.xok{background:#fff;color:#111;border-radius:22px;padding:24px 26px;width:min(380px,86vw);box-shadow:0 40px 80px -20px rgba(0,0,0,.6);text-align:left;opacity:0}
+.xrow svg{width:30px;height:19px;fill:currentColor}.xrow{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-family:"Archivo Black",sans-serif;font-size:14px}.xrow svg{width:26px;height:26px;fill:#111}
+.xbig{font:700 46px Inter,sans-serif;letter-spacing:-.03em}.xok small{color:#666}
+.xln{display:flex;justify-content:space-between;border-top:1px solid #eee;padding-top:10px;margin-top:10px;font-size:14px}
+.xtour{background:#f3f3f3}
+.xtg{display:grid;grid-template-columns:1fr 1fr;gap:5vw;max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.xsteps{padding:26vh 0}
+.xstp{min-height:78vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.25;transition:opacity .4s}
+.xstp.on{opacity:1}.xstp h3{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(28px,3.6vw,44px);line-height:1.05}
+.xstp p{color:#555;font-size:18px;max-width:460px}.xstp .btn{align-self:flex-start;border-radius:999px}
+.xdev{position:sticky;top:calc(52px + 8vh);height:82vh;display:grid;place-items:center}
+.xcardw{position:relative;width:min(400px,100%);height:480px}
+.xsv{position:absolute;inset:0;background:#fff;border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.3);opacity:0;transform:translateY(40px) rotate(2deg) scale(.96);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.xsv.on{opacity:1;transform:none}
+.xsv svg{width:96px;height:96px;fill:none;stroke:#111;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.xsv h4{margin:0;font:400 26px "Archivo Black",sans-serif;line-height:1.1}.xsv p{color:#555}
+.xsv ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}.xsv li{display:flex;gap:8px}.xsv li::before{content:"✓";font-weight:700;color:#1FAF55}
+.xsv .xn{margin-top:auto;font:500 12px "IBM Plex Mono",monospace;color:#999;letter-spacing:.08em}
+@media(max-width:760px){.xwin{left:0;right:0;height:430px}.xwb{grid-template-columns:1fr}.xwr{display:none}.xphn{width:160px;height:300px;right:-2%;top:170px;border-radius:28px}.xs{font-size:10.5px;border-radius:20px}.xf1{left:-3%;top:280px}.xf2,.xf3{display:none}}
+@media(max-width:860px){.xtg{grid-template-columns:1fr}.xdev{order:-1;top:52px;height:auto;padding:14px 0;z-index:2;background:#f3f3f3}.xcardw{height:200px;max-width:300px;margin:0 auto}.xsv{padding:18px;gap:8px}.xsv svg{width:56px;height:56px}.xsv h4{font-size:19px}.xsv ul{display:none}.xsteps{padding:6vh 0 20vh}.xstp{min-height:60vh}}
+@media(prefers-reduced-motion:reduce){.xhero{min-height:auto}.xhs{position:relative;height:auto;padding-bottom:600px}.xchaos{height:auto}.xcs{position:relative;height:100vh}.xstp{opacity:1}.xok{opacity:1}}
+
+/* notificaciones tipo iPhone */
+.nts{position:relative;overflow:hidden;background:linear-gradient(180deg,#eaf1fb 0%,#f6f9fd 55%,#fff 100%);padding:clamp(90px,12vw,160px) max(5vw,16px)}
+.nts-o{position:absolute;inset:0;pointer-events:none}.nts-o svg{width:100%;height:100%}
+.nts-in{position:relative;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.nts-e{font:500 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#2563eb;margin-bottom:16px}
+.nts-t h2{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.03em;font-size:clamp(34px,4.8vw,58px);line-height:1.05}
+.nts-t p:last-child{color:#555;margin-top:18px;max-width:420px;font-size:17px}
+.nts-st{display:flex;flex-direction:column;gap:8px;width:100%;max-width:390px;margin-inline:auto;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.nt{position:relative;display:flex;gap:10px;align-items:center;padding:11px 14px 11px 11px;border-radius:24px;background:rgba(246,246,248,.62);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 1px 1px rgba(0,0,0,.03),0 14px 34px -14px rgba(30,55,100,.32);color:#000;text-align:left;letter-spacing:-.012em;opacity:0;transform:translateY(-18px) scale(.97);transition:opacity .45s calc(var(--i)*.22s),transform .8s cubic-bezier(.18,1.25,.4,1) calc(var(--i)*.22s)}
+.nts.on .nt{opacity:1;transform:none}
+.nt-ic,.nt-av{position:relative;flex:none;width:38px;height:38px}
+.nt-ic>svg,.nt-ic>span{width:38px;height:38px;border-radius:9.5px;display:block;overflow:hidden;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
+.nt-av>.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:15px;letter-spacing:0;overflow:hidden}
+.nt-av>.bd{position:absolute;right:-3px;bottom:-3px;width:17px;height:17px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1.5px rgba(246,246,248,1)}
+.nt-b{flex:1;min-width:0;line-height:1.27}
+.nt-h{display:flex;align-items:baseline;gap:8px}
+.nt-h b{flex:1;min-width:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt-h time{flex:none;font-size:13px;color:rgba(60,60,67,.6)}
+.nt-s{font-size:15px;font-weight:600}
+.nt p{margin:0;font-size:15px;color:#000;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nt-th{flex:none;width:38px;height:38px;border-radius:8px;overflow:hidden;align-self:center}
+.nt.grp{margin-bottom:16px}
+.nt.grp::before,.nt.grp::after{content:"";position:absolute;left:50%;border-radius:0 0 20px 20px;background:rgba(240,241,245,.55);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 .5px rgba(0,0,0,.04),0 8px 18px -10px rgba(30,55,100,.25);z-index:-1}
+.nt.grp::before{width:calc(100% - 20px);height:12px;bottom:-9px;transform:translateX(-50%)}
+.nt.grp::after{width:calc(100% - 40px);height:12px;bottom:-17px;transform:translateX(-50%);opacity:.7}
+@media(max-width:800px){.nts-in{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.nt{opacity:1;transform:none;transition:none}.nts-o circle{display:none}}
+
+.xfl{background:rgba(255,255,255,.75)!important;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border-radius:18px!important;border:1px solid rgba(255,255,255,.9);box-shadow:0 20px 40px -18px rgba(30,60,110,.4)!important}
+
+/* escena del caos con detalle real (pedido de R) */
+.rl{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color:#1d1d1f;text-align:left;letter-spacing:-.005em}
+.rl-nap{width:236px;height:236px;padding:30px 26px;background:#f1eadb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 18px 40px -12px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.25);font:500 25px/1.18 Caveat,"Segoe Print",cursive;color:#1f3a8f;clip-path:polygon(0 1%,3% 0,30% .6%,62% 0,97% .8%,100% 3%,99.4% 40%,100% 78%,99% 99%,70% 100%,35% 99.3%,2% 100%,0 96%,.7% 60%)}
+.rl-nap::before{content:"";position:absolute;inset:9px;border:1.5px dotted rgba(120,100,70,.22);pointer-events:none}
+.rl-nap::after{content:"";position:absolute;width:118px;height:118px;right:-22px;top:-26px;border-radius:50%;background:radial-gradient(circle,rgba(120,72,30,.06) 0 52%,rgba(120,72,30,.42) 55%,rgba(120,72,30,.18) 58%,rgba(120,72,30,.05) 62%,transparent 64%);transform:rotate(18deg) scaleX(.96);pointer-events:none}
+.rl-nap u{text-decoration:none;background:linear-gradient(transparent 88%,#1f3a8f 88% 94%,transparent 94%)}
+.rl-nap .ci{position:relative;display:inline-block;color:#1f3a8f}.rl-nap .ci::after{content:"";position:absolute;inset:-4px -9px -3px -8px;border:2px solid #d0251b;border-radius:50% 46% 52% 44%;transform:rotate(-4deg)}
+.rl-nap i{font-style:normal;color:#d0251b}
+.rl-win{background:#fff;border-radius:11px;overflow:hidden;box-shadow:0 0 0 .5px rgba(0,0,0,.25),0 30px 60px -18px rgba(0,0,0,.6),0 8px 18px rgba(0,0,0,.25)}
+.rl-tl{display:flex;gap:7px}.rl-tl i{width:11px;height:11px;border-radius:50%;background:#ff5f57;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.15)}.rl-tl i:nth-child(2){background:#febc2e}.rl-tl i:nth-child(3){background:#28c840}
+.rl-xls{width:470px;font-size:12px}
+.rl-xls .tb{display:flex;align-items:center;gap:14px;padding:8px 12px;background:#1f7a45;color:#fff;font-size:12px}.rl-xls .tb b{flex:1;text-align:center;font-weight:600;margin-right:60px}.rl-xls .tb em{font-style:normal;opacity:.85}
+.rl-xls .tabs{display:flex;gap:15px;padding:7px 12px 0;background:#f3f3f3;font-size:11.5px;color:#333}.rl-xls .tabs span{padding-bottom:5px}.rl-xls .tabs span:first-child{color:#1f7a45;font-weight:600;border-bottom:2px solid #1f7a45}
+.rl-xls .rib{display:flex;gap:10px;align-items:center;padding:8px 12px;background:#f3f3f3;border-bottom:1px solid #d9d9d9}
+.rl-xls .grp{display:flex;gap:4px;align-items:center;padding-right:10px;border-right:1px solid #ddd}.rl-xls .grp:last-child{border:0}
+.rl-xls .ib{width:18px;height:18px;border-radius:4px;background:#e0e0e0;display:grid;place-items:center;font-size:10px;font-weight:700;color:#444}
+.rl-xls .fd{border:1px solid #c8c8c8;background:#fff;border-radius:3px;padding:1px 6px;font-size:10.5px;color:#333}
+.rl-xls .fx{display:flex;align-items:center;gap:8px;padding:4px 8px;border-bottom:1px solid #d9d9d9;font:12px Menlo,Consolas,monospace;color:#333}.rl-xls .fx span:first-child{width:40px;border-right:1px solid #ddd;font-family:inherit}.rl-xls .fx em{font-style:italic;color:#888;font-family:Georgia,serif}
+.rl-xls table{border-collapse:collapse;width:100%;font-size:12.5px}.rl-xls td,.rl-xls th{border:1px solid #e1e1e1;padding:3px 7px;height:22px;white-space:nowrap}
+.rl-xls th{background:#f3f3f3;color:#666;font-weight:400;font-size:11px;text-align:center}.rl-xls td:first-child{background:#f3f3f3;color:#666;font-size:11px;text-align:center;width:22px}
+.rl-xls td.h{font-weight:700}.rl-xls td.n{text-align:right}.rl-xls td.e{text-align:center;position:relative}.rl-xls td.e::before{content:"";position:absolute;left:0;top:0;border:4px solid transparent;border-top-color:#1f7a45;border-left-color:#1f7a45}
+.rl-xls td.sel{outline:2px solid #1f7a45;outline-offset:-2px}.rl-xls .wn{display:inline-grid;place-items:center;width:13px;height:13px;margin-right:5px;background:#f5c518;color:#000;font-size:9px;font-weight:800;clip-path:polygon(50% 0,100% 100%,0 100%);vertical-align:-1px}
+.rl-mail{width:450px;font-size:13px;display:grid;grid-template-columns:52px 1fr}
+.rl-mail .sd{background:#f6f8fc;padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.rl-mail .sd .pl{width:34px;height:34px;border-radius:11px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);display:grid;place-items:center;font-size:22px;color:#444;line-height:1}
+.rl-mail .sd i{width:16px;height:13px;border:2px solid #777;border-radius:3px}.rl-mail .sd i:first-of-type{border-color:#0b57d0;background:#d3e3fd}
+.rl-mail .mn{padding:0 18px 16px}
+.rl-mail .tb{display:flex;align-items:center;gap:14px;padding:12px 0;color:#555;font-size:12px}.rl-mail .tb svg{flex:none}.rl-mail .tb em{margin-left:auto;font-style:normal;color:#666}
+.rl-mail h4{font-size:19px;font-weight:400;margin:4px 0 12px;display:flex;align-items:center;gap:8px}.rl-mail h4 small{font-size:11px;background:#e8e8e8;border-radius:4px;padding:1px 6px;color:#444}
+.rl-mail .fr{display:flex;gap:10px;align-items:flex-start}.rl-mail .av{flex:none;width:34px;height:34px;border-radius:50%;background:#1a73e8;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+.rl-mail .fr b{font-weight:600}.rl-mail .fr .ad{color:#666;font-size:11.5px}.rl-mail .fr .tm{margin-left:auto;color:#666;font-size:11.5px;white-space:nowrap}
+.rl-mail .bd{margin:10px 0 0 44px;line-height:1.5;font-size:13px}.rl-mail .bd p{margin:0 0 9px}
+.rl-mail .att{display:inline-flex;align-items:center;gap:8px;border:1px solid #dadce0;border-radius:8px;padding:6px 10px;font-size:12px;margin-bottom:10px}.rl-mail .att b{background:#ea4335;color:#fff;font-size:9px;padding:2px 4px;border-radius:2px}
+.rl-mail .mac{display:flex;gap:8px;margin-left:44px}.rl-mail .mac span{border:1px solid #747775;border-radius:18px;padding:6px 16px;font-size:12.5px;color:#333}
+.rl-ph{width:226px;height:452px;border-radius:40px;background:#0d0d0f;padding:9px;box-shadow:0 0 0 1.5px #3a3a3c,0 30px 60px -16px rgba(0,0,0,.7)}
+.rl-ph .sc{position:relative;height:100%;border-radius:32px;background:#fff;overflow:hidden;display:flex;flex-direction:column;font-size:12.5px}
+.rl-ph .sb{display:flex;justify-content:space-between;align-items:center;padding:11px 20px 4px;font-size:12.5px;font-weight:600}.rl-ph .sb svg{height:10px}
+.rl-ph .di{position:absolute;top:9px;left:50%;width:70px;height:20px;margin-left:-35px;border-radius:12px;background:#000}
+.rl-ph .hd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 8px;background:#f7f7f7;border-bottom:.5px solid #d1d1d6;position:relative}.rl-ph .hd .bk{position:absolute;left:12px;top:14px;color:#0a84ff;font-size:22px;line-height:1}
+.rl-ph .hd .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(#a6abb7,#858a96);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600}.rl-ph .hd small{font-size:10px;color:#111}
+.rl-ph .ms{flex:1;padding:10px 10px;display:flex;flex-direction:column;gap:5px}.rl-ph .ts{text-align:center;font-size:9.5px;color:#8a8a8e;margin:2px 0 4px}
+.rl-ph .g,.rl-ph .b{max-width:78%;padding:7px 11px;border-radius:17px;line-height:1.3}.rl-ph .g{background:#e9e9eb;align-self:flex-start}.rl-ph .b{background:#0a84ff;color:#fff;align-self:flex-end}
+.rl-ph .rd{align-self:flex-end;font-size:9.5px;color:#8a8a8e;margin-top:-2px}
+.rl-ph .in{display:flex;align-items:center;gap:8px;padding:8px 10px 16px}.rl-ph .in span{flex:1;border:1px solid #d1d1d6;border-radius:16px;padding:5px 10px;color:#b0b0b5;font-size:11.5px}.rl-ph .in i{width:20px;height:15px;border-radius:4px;background:#8e8e93}
+@media(max-width:760px){.rl-mail{grid-template-columns:1fr}.rl-mail .sd{display:none}}
+.rl-nt{width:340px;padding:10px 14px 12px;border-radius:16px;background:rgba(242,242,247,.86);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 24px 50px -14px rgba(0,0,0,.6)}
+.rl-nt .h{display:flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.04em;color:rgba(60,60,67,.65);margin-bottom:5px}.rl-nt .h svg{width:19px;height:19px}.rl-nt .h time{margin-left:auto;letter-spacing:0}
+.rl-nt b{display:block;font-size:15px;font-weight:600}.rl-nt p{margin:0;font-size:15px;line-height:1.3}
+.rl-mail h4 small{white-space:nowrap}
+
+/* monitor con Factory (estilo bracket, pedido de R) */
+.mn{position:relative;overflow:hidden;background:#fff;padding:clamp(80px,10vw,140px) 0 0}
+.mn-h{text-align:center;max-width:760px;margin:0 auto 48px;padding:0 20px}.mn-h .mono{color:#2563eb}
+.mn-h h2{font-family:Inter,sans-serif;font-weight:600;letter-spacing:-.03em;font-size:clamp(32px,4.6vw,56px);line-height:1.05;margin-top:14px}.mn-h p:last-child{color:#5f5f66;font-size:17px;margin-top:16px}
+.mn-sc{position:relative;perspective:1600px}
+.mn-rb{position:absolute;left:0;right:0;top:38%;display:flex;align-items:center;gap:20px;overflow:hidden;color:#9a9aa2;white-space:nowrap;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mn-tr{display:flex;flex:none;gap:64px;animation:mnr 38s linear infinite;padding-left:64px}
+.mn-tr span{flex:none;display:inline-flex;align-items:center;gap:10px;font:600 22px Inter,sans-serif;letter-spacing:-.02em}.mn-tr svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@keyframes mnr{to{transform:translateX(-50%)}}
+.mn-lb{position:absolute;left:max(4vw,16px);top:calc(38% - 46px);font:500 12px "IBM Plex Mono",monospace;letter-spacing:.12em;color:#6b6b73;z-index:1}
+.mn-m{position:relative;z-index:2;width:min(1000px,92vw);margin:0 auto;transform-origin:50% 100%;will-change:transform}
+.mn-bz{background:linear-gradient(#2a2a2d,#111 6%);border-radius:18px;padding:14px;box-shadow:0 0 0 1px #3a3a3e inset,0 50px 90px -40px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.4)}
+.mn-scr{position:relative;width:100%;aspect-ratio:1000/590;overflow:hidden;border-radius:4px;background:#fff}
+.mn-ui{position:absolute;left:0;top:0;width:1000px;height:590px;transform-origin:0 0;transform:scale(var(--k,1));display:grid;grid-template-columns:52px 1fr;font:12px/1.35 Inter,-apple-system,sans-serif;color:#1d1d21;letter-spacing:-.005em}
+.mn-nk{width:24%;height:150px;margin:0 auto;background:linear-gradient(90deg,#8d8d92,#c9c9cd 30%,#a9a9ae 70%,#7d7d82);position:relative}
+.mn-nk::before{content:"";position:absolute;left:50%;top:-6px;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:#eee;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+.mn-bs{width:44%;height:18px;margin:0 auto;background:linear-gradient(#d4d4d8,#a4a4a9);border-radius:4px 4px 10px 10px;box-shadow:0 30px 40px -18px rgba(0,0,0,.5)}
+.u-sd{border-right:1px solid #ececf0;display:flex;flex-direction:column;align-items:center;gap:15px;padding:14px 0;background:#fbfbfc}
+.u-sd svg{width:17px;height:17px;fill:none;stroke:#8a8a93;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.u-sd .lg{width:24px;height:24px;stroke:none;margin-bottom:6px}.u-sd .on{background:#eef3ff;border-radius:7px;padding:5px;width:27px;height:27px;stroke:#2563eb}
+.u-mn{display:flex;flex-direction:column;min-width:0;background:#fff}
+.u-tp{display:flex;align-items:center;gap:8px;padding:10px 18px;border-bottom:1px solid #ececf0;color:#77777f;font-size:11px}.u-tp i{font-style:normal;color:#b5b5bc}.u-tp b{color:#1d1d21;font-weight:500}
+.u-tp .sr{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid #e4e4ea;border-radius:7px;padding:4px 10px;width:190px;color:#9a9aa2}
+.u-tp .ic{width:22px;height:22px;border-radius:6px;border:1px solid #e4e4ea;display:grid;place-items:center}.u-tp .av{width:24px;height:24px;border-radius:50%;background:#1d1d21;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:600}
+.u-fl{display:flex;align-items:center;gap:8px;padding:10px 18px}.u-pl{display:inline-flex;align-items:center;gap:6px;border:1px solid #e4e4ea;border-radius:8px;padding:5px 10px;font-size:11px;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.03)}.u-pl em{font-style:normal;color:#8a8a93}.u-fl .sp{flex:1}
+.u-tb{display:flex;align-items:center;gap:20px;padding:0 18px;border-bottom:1px solid #ececf0;font-size:11.5px;color:#77777f}.u-tb span{padding:8px 0}.u-tb .on{color:#1d1d21;font-weight:500;box-shadow:inset 0 -2px #2563eb}
+.u-tb .tg{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:10.5px}.u-tb .tg i{width:26px;height:15px;border-radius:9px;background:#2563eb;position:relative}.u-tb .tg i::after{content:"";position:absolute;right:2px;top:2px;width:11px;height:11px;border-radius:50%;background:#fff}
+.u-gr{display:grid;grid-template-columns:1.75fr 1fr;flex:1;min-height:0}
+.u-cd{padding:14px 18px;border-right:1px solid #ececf0;border-bottom:1px solid #ececf0;min-width:0}.u-cd:last-child{border-right:0}
+.u-ct{display:flex;align-items:center;gap:7px;font-size:11px;color:#55555d}.u-ct i{width:18px;height:18px;border-radius:5px;border:1px solid #e4e4ea;display:grid;place-items:center;font-style:normal;font-size:9px;color:#77777f}
+.u-big{font-size:21px;font-weight:600;letter-spacing:-.02em;margin:6px 0 0}.u-big small{font-size:11px;font-weight:500;color:#1FAF55;margin-left:8px;letter-spacing:0}
+.u-cd svg.ch{width:100%;height:auto;display:block;margin-top:4px}
+.u-rt{display:grid;grid-template-rows:auto 1fr}
+.u-lg{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin:10px 0 9px;font-size:10.5px}.u-lg span{display:flex;align-items:center;gap:6px}.u-lg i{width:8px;height:8px;border-radius:2px}.u-lg b{font-weight:500;color:#77777f;margin-left:auto}
+.u-st{display:flex;height:30px;gap:2px}.u-st i{border-radius:3px}
+.u-dn{display:flex;align-items:center;gap:16px;margin-top:10px}.u-dn svg{width:92px;height:92px;flex:none}.u-dn ul{list-style:none;margin:0;padding:0;font-size:10.5px;display:grid;gap:5px}.u-dn li{display:flex;align-items:center;gap:6px}.u-dn li i{width:8px;height:8px;border-radius:2px}.u-dn li b{font-weight:500;color:#77777f;margin-left:6px}
+.u-tbl{grid-column:1/-1;padding:10px 18px 0}.u-tbl table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}.u-tbl th{text-align:left;font-weight:500;color:#8a8a93;font-size:10px;padding:6px 8px;background:#fafafb;border-bottom:1px solid #ececf0}.u-tbl td{padding:8px;border-bottom:1px solid #f1f1f4;white-space:nowrap}
+.u-pg{display:inline-block;width:90px;height:5px;border-radius:3px;background:#eceef3;vertical-align:middle;margin-right:8px;position:relative;overflow:hidden}.u-pg i{position:absolute;inset:0 auto 0 0;background:#2563eb;border-radius:3px}
+.u-ch{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:500;border-radius:20px;padding:2px 8px}.u-ch::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.c-r{color:#c81e1e;background:#fdecec}.c-a{color:#b45309;background:#fdf3e3}.c-g{color:#15803d;background:#e9f7ee}.c-b{color:#1d4ed8;background:#eaf0fe}
+@media(max-width:760px){.mn-tr span{font-size:16px}.mn-tr svg{width:20px;height:20px}.mn-tr{gap:36px}.mn-rb{top:30%}.mn-lb{top:calc(30% - 40px)}.mn-nk{height:60px}.mn-nk::before{width:30px;height:30px;margin-left:-15px;top:-4px}.mn-bz{padding:7px;border-radius:12px}}
+@media(prefers-reduced-motion:reduce){.mn-tr{animation:none}.mn-m{transform:none!important}}
+
+/* ¿Quién eres? acordeón horizontal estilo bracket */
+.ac{display:flex;gap:12px;height:520px;margin-top:clamp(36px,5vw,56px);text-align:left;font-family:Inter,sans-serif}
+.ac-v{flex:0 0 44%;position:relative;border-radius:18px;overflow:hidden;background:#0f0f11;color:#fff}
+.ac-v>div{position:absolute;inset:0;opacity:0;transition:opacity .5s;display:grid;place-items:center}.ac-v>div.on{opacity:1}
+.ac-v svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.ac-v .tag{position:absolute;left:22px;bottom:22px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 14px;font-size:13px}.ac-v .tag b{display:block;font-size:14px}.ac-v .tag i{width:9px;height:9px;border-radius:50%;background:#1FAF55;box-shadow:0 0 0 4px rgba(31,175,85,.25)}
+.ac-p{flex:0 0 96px;position:relative;border:1px solid #e6e6ea;border-radius:18px;background:#faf9f7;padding:24px 26px;cursor:pointer;overflow:hidden;transition:flex-basis .6s cubic-bezier(.2,.8,.2,1),background .3s;color:#111;text-decoration:none}
+.ac-p.on{flex:1 1 auto;cursor:default}.ac-p:not(.on):hover{background:#f3f2ef}
+.ac-n{position:absolute;top:22px;right:24px;font-size:34px;font-weight:400;letter-spacing:-.04em;color:#77777f}.ac-p:not(.on) .ac-n{left:0;right:0;text-align:center}
+.ac-vt{position:absolute;bottom:26px;left:50%;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-size:18px;color:#55555d;white-space:nowrap;transition:opacity .3s}.ac-p.on .ac-vt{opacity:0}
+.ac-c{position:absolute;inset:24px 26px;display:flex;flex-direction:column;opacity:0;transition:opacity .25s;min-width:300px}.ac-p.on .ac-c{opacity:1;transition:opacity .4s .25s}
+.ac-c small{font-size:13px;color:#77777f}.ac-c h3{font-family:Inter,sans-serif;font-size:30px;font-weight:500;letter-spacing:-.03em;margin:6px 70px 0 0;line-height:1.1}
+.ac-c p{margin-top:auto;font-size:clamp(20px,2vw,27px);line-height:1.25;letter-spacing:-.02em;color:#2a2a2e;max-width:430px}.ac-c a{margin-top:20px;font-size:14px;font-weight:500;color:#111;text-decoration:none}.ac-c a:hover{text-decoration:underline}
+@media(max-width:860px){.ac{flex-direction:column;height:auto}.ac-v{flex:none;height:240px}.ac-p{flex:none;height:72px;transition:height .5s cubic-bezier(.2,.8,.2,1)}.ac-p.on{height:300px}.ac-vt{writing-mode:horizontal-tb;transform:none;left:26px;bottom:auto;top:24px;font-size:17px}.ac-p:not(.on) .ac-n{left:auto;right:24px;text-align:right;top:18px;font-size:26px}.ac-c{min-width:0}.ac-c h3{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.ac-p,.ac-c,.ac-v>div{transition:none}}
+
+/* pasos estilo bracket */
+.p4w{background:#fff;color:#111;padding:clamp(90px,11vw,150px) max(5vw,16px)}
+.p4w h2{font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.035em;font-size:clamp(34px,5vw,62px);line-height:1.04;text-align:center;margin:0}
+.p4w .sub{color:#6b6b73;text-align:center;font-size:17px;margin:16px auto 0;max-width:560px}
+.p4{list-style:none;padding:0;margin:clamp(56px,8vw,110px) auto 0;max-width:1180px;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;font-family:Inter,sans-serif;counter-reset:p}
+.p4 li{counter-increment:p}.p4 li::before{content:counter(p,decimal-leading-zero);display:block;font-size:clamp(64px,7vw,92px);font-weight:400;letter-spacing:-.05em;line-height:1;color:#111}
+.p4 li::after{content:"+";display:block;order:-1}
+.p4 .p4l{display:block;height:1px;margin:22px 0 18px;background:repeating-linear-gradient(90deg,#d8d8de 0 4px,transparent 4px 8px);position:relative}.p4 .p4l::before{content:"+";position:absolute;left:-2px;top:-9px;font-size:11px;color:#b9b9c0}
+.p4 h3{font-family:Inter,sans-serif;font-size:19px;font-weight:500;letter-spacing:-.015em;margin:0}.p4 p{color:#6b6b73;font-size:14.5px;line-height:1.45;margin:6px 0 0;max-width:250px}
+.p4 li::after{content:none}
+@media(max-width:900px){.p4{grid-template-columns:repeat(2,1fr);gap:48px 24px}}
+
+/* impresora térmica con el recibo (estilo bracket) */
+.pr{background:linear-gradient(180deg,#121218 0%,#16161d 32%,#8d8d96 62%,#f4f4f6 82%,#fff 100%);padding:clamp(90px,11vw,150px) max(5vw,16px) clamp(80px,9vw,120px);overflow:hidden}
+.pr-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:stretch}
+.pr-t{display:flex;flex-direction:column;justify-content:space-between;gap:40px;text-align:left}
+.pr-t .mono{color:#7aa2ff}.pr-t h2{font-family:Inter,sans-serif;font-weight:500;letter-spacing:-.035em;color:#fff;font-size:clamp(34px,4.6vw,58px);line-height:1.05;margin-top:14px}
+.pr-t p{color:#3a3a40;font-size:16.5px;max-width:440px;margin:0 0 22px}
+.pr-d{position:relative;width:min(440px,100%);margin:0 auto;aspect-ratio:440/500}
+.pr-lid{position:absolute;left:4%;right:4%;top:0;height:16%;border-radius:14px 14px 4px 4px;background:linear-gradient(#55555c,#2b2b30 70%,#1d1d21);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.pr-lid::after{content:"";position:absolute;left:8%;right:8%;top:58%;height:2px;border-radius:2px;background:rgba(0,0,0,.45);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.pr-bd{position:absolute;left:0;right:0;top:13%;bottom:0;border-radius:10px 10px 14px 14px;background:linear-gradient(90deg,#141417,#222227 12%,#1c1c20 50%,#242429 88%,#141417);box-shadow:0 40px 60px -25px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+.pr-bd::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:10px;border-radius:0 0 12px 12px;background:#0b0b0d}
+.pr-sl{position:absolute;left:12%;right:12%;top:16.5%;height:7%;border-radius:6px;background:linear-gradient(#0a0a0c,#26262b);box-shadow:inset 0 2px 6px rgba(0,0,0,.8)}
+.pr-gl{position:absolute;left:16%;right:16%;top:18.2%;height:2.4%;border-radius:4px;background:#3d7bff;filter:blur(3px);box-shadow:0 0 18px 6px rgba(61,123,255,.65),0 0 40px 12px rgba(61,123,255,.3);animation:prg 2.4s ease-in-out infinite;z-index:2}
+@keyframes prg{50%{opacity:.65}}
+.pr-sd{position:absolute;left:-1.5%;top:22%;width:9%;height:14%;border-radius:6px;background:linear-gradient(90deg,#8e8e95,#c5c5cb 50%,#9a9aa0);box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.pr-bt{position:absolute;left:5%;width:9%;aspect-ratio:1;border-radius:7px;border:1.5px solid #4a4a52;background:#18181b;display:grid;place-items:center;color:#8a8a93;font-size:12px}.pr-bt.b1{top:78%}.pr-bt.b2{top:88%}
+.pr-pw{position:absolute;left:15%;right:15%;top:20.5%;height:66%;overflow:hidden;z-index:3}
+.pr-pp{background:#fbfbfd;color:#2347c9;font:500 clamp(10px,1.15vw,12.5px)/1.75 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em;padding:14px 16px 26px;box-shadow:inset 0 10px 14px -8px rgba(61,123,255,.35),0 10px 22px -8px rgba(0,0,0,.4);transform:translateY(-100%);transition:transform 2.6s steps(26,end) .3s;position:relative}
+.pr-pp::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:radial-gradient(circle at 5px -2px,transparent 6px,#fbfbfd 6.5px) 0 0/10px 8px repeat-x}
+.pr.on .pr-pp{transform:none}
+.pr-pp h4{font:inherit;text-align:center;letter-spacing:.14em;margin:0 0 8px}.pr-pp div{display:flex;justify-content:space-between;gap:10px}
+.pr-pp hr{border:0;border-top:1.5px solid #2347c9;margin:8px 0}.pr-pp .t{font-size:1.5em;font-weight:500;align-items:baseline}.pr-pp .t span:first-child{font-size:.62em}
+.pr-pp .g{color:#178f45}.pr-pp small{display:block;text-align:center;font-size:.85em;color:#6a7bd0;margin-top:8px}
+@media(max-width:860px){.pr{background:linear-gradient(180deg,#121218 0%,#16161d 40%,#8d8d96 66%,#f4f4f6 84%,#fff 100%)}.pr-in{grid-template-columns:1fr}.pr-t{gap:24px}.pr-t p{color:#cfcfd6}.pr-t .bot{order:3}.pr-d{order:2;width:min(340px,92%)}.pr-t .bot p{color:#3a3a40}}
+@media(prefers-reduced-motion:reduce){.pr-pp{transition:none;transform:none}.pr-gl{animation:none}}
+.p4w .eye,.p4w>.mono{display:block;text-align:center}
+.pr-lid{background:linear-gradient(#8a8a91,#5a5a61 45%,#2b2b30)}
+
+/* estilo general bracket: tipografía y superficies parejas (pedido de R) */
+h1,h2,.xcap h2,.cap h2,.sth{font-family:Inter,-apple-system,sans-serif!important;font-weight:500!important;letter-spacing:-.04em!important;line-height:1.04!important}
+h3{font-family:Inter,-apple-system,sans-serif;font-weight:500;letter-spacing:-.02em}
+h1 mark,h2 mark,.sth mark{background:none!important;color:#8a8a93!important;padding:0!important;box-shadow:none!important}
+.dark h2 mark,.xchaos h2 mark,.chaos h2 mark{color:#8f8f98!important}
+.btn{border-radius:999px}
+.mono,.eye{letter-spacing:.12em}
+p{text-wrap:pretty}h1,h2{text-wrap:balance}
+.xstp h3,.xsv h4,.grid .box,.vs,.stp h3{font-family:Inter,-apple-system,sans-serif!important;font-weight:500!important;letter-spacing:-.035em}
+.grid .box{border-radius:999px}
 .ln-t{display:inline-flex;align-items:center;gap:7px;letter-spacing:.02em}.ln-t svg{width:30px;height:30px;fill:currentColor;flex:none}.ln-t span{font-size:15px}
+
+/* fondo con profundidad y desenfoque en la escena del problema */
+.xcs::before{content:"";position:absolute;inset:-15%;background:radial-gradient(38% 34% at 18% 30%,rgba(37,99,235,.32),transparent 70%),radial-gradient(34% 30% at 82% 72%,rgba(225,6,0,.2),transparent 70%),radial-gradient(30% 28% at 62% 18%,rgba(255,255,255,.09),transparent 70%),radial-gradient(40% 40% at 40% 90%,rgba(31,175,85,.12),transparent 70%);filter:blur(30px);animation:bgd 16s ease-in-out infinite alternate;pointer-events:none}
+@keyframes bgd{to{transform:translate3d(3%,-2%,0) scale(1.06)}}
+.gh{position:absolute;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);filter:blur(9px);pointer-events:none;animation:ghd 14s ease-in-out infinite alternate}
+.gh.g1{width:300px;height:180px;left:6%;top:62%;transform:rotate(-8deg)}.gh.g2{width:220px;height:300px;right:5%;top:12%;transform:rotate(7deg);animation-duration:18s}.gh.g3{width:260px;height:120px;left:38%;top:80%;transform:rotate(3deg);filter:blur(14px);animation-duration:11s}.gh.g4{width:160px;height:160px;left:20%;top:14%;border-radius:50%;filter:blur(18px)}
+@keyframes ghd{to{translate:0 -24px}}
+@media(prefers-reduced-motion:reduce){.xcs::before,.gh{animation:none}}
+.sol{position:absolute;left:50%;top:57%;opacity:0;will-change:transform,opacity;z-index:3}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px!important}.acts .btn{min-height:52px;height:52px;box-sizing:border-box;margin:0}
+.ac-c{inset:24px 34px 26px 26px}.ac-c p{max-width:min(400px,100%)}
+.pr{background:linear-gradient(180deg,#121218 0%,#16161d 26%,#5d5d66 44%,#dcdce1 58%,#f6f6f8 72%,#fff 100%)}.pr-t p{color:#1d1d21}
+@media(max-width:860px){.pr{background:linear-gradient(180deg,#121218 0%,#16161d 40%,#8d8d96 62%,#f4f4f6 80%,#fff 100%)}}
 :root{--red:#2563eb}
+/* revisión con las reglas de apple-design */
+:root{--fail:#E10600;--soft-ink:#6b6b73}
+html{scroll-padding-top:64px}
+a,button,summary,[role=button]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* una sola barra, siempre con menú */
+.gn{position:sticky;top:0;z-index:45;background:rgba(255,255,255,.94)}
+.gn-in{height:56px;gap:12px}
+.gn-l a{line-height:56px}
+.gn-fly{top:56px}
+.gn-m{top:56px;bottom:0}
+.gn-logo{gap:8px;font-size:16px;min-height:44px}
+.gn-logo svg{width:27px;height:26px}
+.gn-bg{width:44px;height:44px;margin-right:-12px}
+.gn-bg span{left:13px;width:18px}.gn-bg span:first-child{top:18px}.gn-bg span:last-child{top:25px}
+.ln-b{min-height:44px;padding:0 20px;font-size:15px;flex:none}
+.logo svg{width:36px;height:35px}
+.xrow svg{width:24px;height:23px;color:#111}
+.nt-av>.avr{background:#fff;color:#111;box-shadow:inset 0 0 0 1px #dcdce1}.avr svg{width:21px;height:20px}
+/* legibilidad */
+.xk,.xsv .xn{color:var(--soft-ink)}.mn-rb{color:#85858e}
+.mn-h h2+p{color:#5f5f66;font-size:17px;margin:16px 0 22px}
+.lbl mark{background:none;color:var(--soft-ink);padding:0}
+@media(max-width:860px){.pr{background:linear-gradient(180deg,#121218 0%,#16161d 46%,#8d8d96 68%,#f4f4f6 84%,#fff 100%)}.pr-t .bot p{color:#d3d3da}}
+/* rojo = falla, azul = apoyo */
+.tw span:nth-child(2){background:var(--fail)}
+/* esquinas: píldora para botones y etiquetas, 20px para superficies */
+.opt,.chips span{border-radius:999px}.opt{padding-inline:20px}
+.qz,.phone,.one{border-radius:20px}.tw span{border-radius:12px}
+/* respuesta al tocar */
+.btn:active,.ln-b:active,.opt:active,.fab:active,.ac-p:not(.on):active,.grid:active .box{transform:scale(.97);transition-duration:.1s}
+.row:active,.gn-m li a:active,summary:active{opacity:.55}
+/* nada se mueve sin motivo */
+.fab{animation:none;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s}
+.fab.on{opacity:1;visibility:visible;transform:none}.fab.on:active{transform:scale(.95)}
+.grid,.phone svg,.xcs::before,.gh{animation:none}
+.pr-gl{animation:none}.pr.on .pr-gl{animation:glo 1s ease-out 3s forwards}
+@keyframes glo{to{opacity:0}}
+.xchaos{height:230vh}
+/* servicios */
+.xh{text-align:center;font-size:clamp(34px,5vw,62px);padding:clamp(72px,9vw,120px) 16px 0}
+.xic{display:none}
+.xsteps{padding:8vh 0 16vh}.xstp{min-height:54vh}
+@media(min-width:1240px){.xf1{left:-10%}}
+@media(max-width:1239px){.xf1{display:none}}
+@media(max-width:1060px){.xok,.sol{top:43%}.sol.x2{display:none}}
+@media(max-width:860px){
+.xtour{padding-bottom:72px}.xh{text-align:left;padding:72px 20px 24px}
+.xtg{display:block;padding:0}.xdev{display:none}
+.xsteps{display:flex;gap:12px;padding:4px 20px 28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.xsteps::-webkit-scrollbar{display:none}
+.xstp{flex:0 0 min(300px,80%);min-height:330px;justify-content:flex-start;opacity:1;background:#fff;border-radius:20px;padding:26px 24px;scroll-snap-align:start;box-shadow:0 14px 30px -20px rgba(0,0,0,.25)}
+.xstp h3{font-size:25px}.xstp p{font-size:16px}.xstp .btn{margin-top:auto}
+.xic{display:block;width:46px;height:46px;fill:none;stroke:#111;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px;flex:none}
+}
+@media(max-width:760px){
+.xhero{min-height:0}.xhs{position:relative;top:0;height:auto;overflow:hidden;padding-bottom:56px}
+.xstage{height:auto}.xwin{position:relative;left:auto;right:auto;height:auto}.xphn,.xf1{display:none}
+.btn{white-space:nowrap}.btn.pillb{font-size:16px;padding:0 22px}.xstp .btn{padding:0 18px}
+.xht h1{font-size:min(38px,10vw)}.grid .box{font-size:min(22px,5.6vw);white-space:nowrap}
+}
+@media(min-width:601px){footer .in{padding-right:150px}}
+@media(max-width:600px){footer.band{padding-bottom:96px!important}}
+@media(prefers-reduced-motion:reduce){.xchaos{height:auto}.pr .pr-gl{opacity:0}.fab{transform:none}.xhs{padding-bottom:56px}}
+@media(prefers-reduced-transparency:reduce){.gn,.gn-fly{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="R" viewBox="-50 -48 510 510"><rect x="-50" y="-48" width="510" height="510" rx="84" fill="#111"/><path fill="#fff" d="M16 148 C105 100 203 9 324 9 A74 74 0 0 1 376.33 135.33 L280.48 231.18 A13 13 0 0 0 286.67 253.03 L364.85 271.53 A34 34 0 0 1 390.52 298.83 L408 400 L279 400 L259.81 288.91 A24 24 0 0 0 216.22 279.64 L153.42 373.39 A60 60 0 0 1 103.57 400.00 L2 400 C66 320 130 275 165 229 C190 197 196 148 112 148 Z"/></symbol>
-</defs></svg>
+<symbol id="R" viewBox="0 7 410 395"><path fill="currentColor" d="M16 148 C105 100 203 9 324 9 A74 74 0 0 1 376.33 135.33 L280.48 231.18 A13 13 0 0 0 286.67 253.03 L364.85 271.53 A34 34 0 0 1 390.52 298.83 L408 400 L279 400 L259.81 288.91 A24 24 0 0 0 216.22 279.64 L153.42 373.39 A60 60 0 0 1 103.57 400.00 L2 400 C66 320 130 275 165 229 C190 197 196 148 112 148 Z"/></symbol>
+<symbol id="W" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></symbol></defs></svg>
 
 <a class="ann" href="factory-recorrido.html"><b>Nuevo:</b> Factory, nuestra app de mantenimiento con código QR<span>Conócela &rarr;</span></a>
 <nav class="gn" id="gn" aria-label="Principal">
@@ -329,13 +637,13 @@ summary{align-items:baseline}
 <li><a href="#hogar" data-p="hog" aria-haspopup="true" aria-expanded="false">Hogar</a></li>
 <li><a href="#qr" data-p="fac" aria-haspopup="true" aria-expanded="false">Factory</a></li>
 <li><a href="#servicios">Servicios</a></li>
-<li><a href="#ahorro">Precios</a></li>
+
 <li><a href="#proceso">Cómo trabajamos</a></li>
 <li><a href="#zona">Zona</a></li>
 <li><a href="#preguntas">Preguntas</a></li>
 <li><a href="#contacto">Contacto</a></li>
 </ul>
-<a class="gn-ic wa" data-m="Hola R Solution, quiero una cotización." href="#contacto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg></a>
+<a class="ln-b wa" data-m="Hola R Solution, quiero una cotización." href="#contacto" target="_blank" rel="noopener">Cotizar</a>
 <button type="button" class="gn-bg" id="gnb" aria-expanded="false" aria-controls="gnm" aria-label="Abrir menú"><span></span><span></span></button>
 </div>
 <div class="gn-fly" id="gnfly" hidden><div class="gn-fi">
@@ -345,48 +653,48 @@ summary{align-items:baseline}
 </div></div>
 </nav>
 <div class="gn-m" id="gnm" hidden><ul>
-<li><a href="#porque">Por qué</a></li><li><a href="#empresas">Empresas</a></li><li><a href="#hogar">Hogar</a></li><li><a href="#qr">Factory</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#ahorro">Precios</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#zona">Zona</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li>
+<li><a href="#porque">Por qué</a></li><li><a href="#empresas">Empresas</a></li><li><a href="#hogar">Hogar</a></li><li><a href="#qr">Factory</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#zona">Zona</a></li><li><a href="#preguntas">Preguntas</a></li><li><a href="#contacto">Contacto</a></li>
 </ul><a class="btn wa gn-mw" data-m="Hola R Solution, quiero una cotización." href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>Cotizar por WhatsApp</a></div>
 <div class="gn-scrim" id="gns" aria-hidden="true"></div>
-<div class="ln" id="ln"><div class="ln-in"><a class="ln-t" href="#inicio" aria-label="R Solution, inicio"><svg aria-hidden="true"><use href="#R"/></svg><span>SOLUTION</span></a><a class="ln-b wa" data-m="Hola R Solution, quiero una cotización." href="#contacto" target="_blank" rel="noopener">Cotizar</a></div></div>
 
-<header class="hero" id="inicio"><div class="in hc">
-<h1 class="up">Tu operación,<br><mark>siempre en marcha.</mark></h1>
-<p class="lead up d1">Mantenimiento preventivo para naves, bodegas, comercios y casas en Tlajomulco y Guadalajara. Clima, andenes, montacargas, electricidad y cámaras. Además, desarrollamos software a la medida como Factory, nuestra app con código QR.</p>
-<div class="acts up d2"><a class="btn red wa" data-m="Hola R Solution, quiero una cotización." href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>Cotizar por WhatsApp</a><a class="btn" href="#empresas">Ver servicios</a></div>
-<ul class="tags up d3"><li>Garantía por escrito</li><li>Reporte con fotos</li><li>Pago 50/50 en proyectos</li></ul>
+<header class="xhero" id="inicio"><div class="xhs">
+<div class="xbg"></div>
+<div class="xht" id="xht">
+<h1>Tu operación,<br><mark>siempre en marcha.</mark></h1>
+<p class="lead">Mantenimiento preventivo para naves, bodegas, comercios y casas en Tlajomulco y Guadalajara. Clima, andenes, montacargas, electricidad y cámaras. Además, desarrollamos software a la medida como Factory, nuestra app con código QR.</p>
+<div class="acts"><a class="btn red wa" data-m="Hola R Solution, quiero una cotización." href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>Cotizar por WhatsApp</a><a class="btn" href="#empresas">Ver servicios</a></div>
+<ul class="tags"><li>Garantía por escrito</li><li>Reporte con fotos</li><li>Pago 50/50 en proyectos</li></ul>
+</div>
+<div class="xstage">
+<div class="xly xwin" data-p="-0.18">
+<div class="xwh"><span></span><span></span><span></span><b>Reporte de servicio · Ejemplo</b></div>
+<div class="xwb">
+<div class="xwl"><p class="xk">Cliente</p><p class="xv">Nave industrial · Tlajomulco</p>
+<p class="xk">Equipos revisados</p>
+<ul class="xchk"><li>Minisplit 2 TR · Oficina</li><li>Rampa niveladora andén 4</li><li>Montacargas eléctrico 12</li><li>Tablero general</li></ul>
+<div class="xnext"><span>Próxima visita</span><b>15 de enero</b></div></div>
+<div class="xwr"><p class="xk">Fotos</p><div class="xph"><div><i>ANTES</i></div><div class="xa"><i>DESPUÉS</i></div><div><i>ANTES</i></div><div class="xa"><i>DESPUÉS</i></div></div>
+<p class="xk" style="margin-top:12px">Hallazgos</p><p class="xv" style="font-weight:500">Filtro saturado en minisplit. Sello de andén con desgaste, cambio sugerido.</p></div>
+</div></div>
+<div class="xly xphn" data-p="-0.42"><div class="xs"><div class="xwa"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#W"/></svg><b>R Solution</b></div>
+<p class="xm xin">Hola, se apagó el clima de la oficina</p><p class="xm xout">Vamos hoy a las 4:00 pm ✅</p><p class="xm xin">¡Gracias!</p><p class="xm xout">Listo. Te mandamos el reporte con fotos 📸</p></div></div>
+<div class="xly xfl xf1" data-p="-0.6"><span class="xd" style="background:#1FAF55"></span><span><b>Visita agendada</b><small>Hoy · 4:00 pm</small></span></div>
+<div class="xly xfl xf2" data-p="-0.3"><span class="xd" style="background:#111"></span><span><b>Garantía por escrito</b><small>En cada trabajo</small></span></div>
+<div class="xly xfl xf3" data-p="-0.75"><span class="xd" style="background:#E10600"></span><span><b>Falla detectada a tiempo</b><small>Antes del paro</small></span></div>
+</div>
 </div></header>
-<div class="mq" aria-hidden="true"><div class="tr" id="mq"></div></div>
 
 <section class="band st" id="para"><div class="in">
 <h2 class="sth rv">¿Quién eres?</h2>
 <p class="stp rv">Elige tu caso y ve directo a lo que te sirve.</p>
-<div class="pers">
-<a class="per rv" href="#empresas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 42V20l12-8v8l12-8v8l12-8v30z"/><path d="M12 34h6M22 34h6M32 34h6"/></svg><small>Gerente de planta</small><h3>Que la operación no se detenga</h3><p>Pólizas con visitas programadas y precio fijo para clima, andenes, montacargas y electricidad.</p><em>Ver servicios para empresas &rarr;</em></a>
-<a class="per rv" href="factory-recorrido.html"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="13" height="13"/><rect x="27" y="8" width="13" height="13"/><rect x="8" y="27" width="13" height="13"/><path d="M27 27h5v5h-5zM35 35h5v5h-5z"/></svg><small>Jefe de mantenimiento</small><h3>Control de equipos y refacciones</h3><p>Factory: órdenes de trabajo, planes, almacén e indicadores con código QR.</p><em>Conocer Factory &rarr;</em></a>
-<a class="per rv" href="#hogar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 23L24 8l18 15"/><path d="M11 20v20h26V20"/><path d="M20 40V29h8v11"/></svg><small>Dueño de casa</small><h3>Tu casa en orden, con garantía</h3><p>Minisplits, electricidad, cámaras y tinacos, con reporte de fotos y precio desde el principio.</p><em>Ver servicios para tu casa &rarr;</em></a>
-</div></div></section>
+<div class="ac" id="acc"><div class="ac-v" aria-hidden="true"><div><svg class="bg" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gPól" cx=".7" cy=".2" r=".9"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0f0f11"/></radialGradient></defs><rect width="600" height="520" fill="url(#gPól)"/><g fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 380V230l90-60v60l90-60v60l90-60v60l90-60v210z"/><path d="M60 380h420"/><path d="M110 380v-60h60v60M210 380v-60h60v60M310 380v-60h60v60"/><path d="M480 380h60"/><rect x="420" y="300" width="40" height="30" rx="4"/><path d="M300 150v-40M330 160l20-30M270 160l-20-30" stroke="#E10600"/></g></svg><div class="tag"><i></i><span><b>Póliza activa</b>Próxima visita: 15 de enero</span></div></div><div><svg class="bg" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gEsc" cx=".7" cy=".2" r=".9"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0f0f11"/></radialGradient></defs><rect width="600" height="520" fill="url(#gEsc)"/><g fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="200" y="110" width="200" height="300" rx="28"/><rect x="215" y="140" width="170" height="240" rx="10" stroke-opacity=".4"/><path d="M250 190h40v40h-40zM310 190h40v40h-40zM250 250h40v40h-40zM325 265h10v10h-10z"/><path d="M240 320h120M240 345h80" stroke-opacity=".5"/><path d="M190 240h220" stroke="#E10600" stroke-width="2.5"/></g></svg><div class="tag"><i></i><span><b>Escaneado</b>Montacargas 12 · Opera</span></div></div><div class="on"><svg class="bg" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="gSer" cx=".7" cy=".2" r=".9"><stop offset="0" stop-color="#2a2a30"/><stop offset="1" stop-color="#0f0f11"/></radialGradient></defs><rect width="600" height="520" fill="url(#gSer)"/><g fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M140 260L300 130l160 130"/><path d="M175 235v165h250V235"/><path d="M265 400v-90h70v90"/><rect x="195" y="270" width="50" height="40" rx="3"/><rect x="355" y="270" width="50" height="40" rx="3"/><rect x="360" y="170" width="70" height="26" rx="6"/><path d="M372 204v10M395 204v14M418 204v10" stroke="#E10600"/></g></svg><div class="tag"><i></i><span><b>Servicio terminado</b>Reporte con fotos enviado</span></div></div></div><div class="ac-p" data-k="0" tabindex="0" role="button" aria-expanded="false"><span class="ac-n">01</span><span class="ac-vt">Gerente de planta</span><div class="ac-c"><small>Gerente de planta</small><h3>Que la operación no se detenga.</h3><p>Pólizas con visitas programadas y precio fijo para clima, andenes, montacargas y electricidad.</p><a href="#empresas">Servicios para empresas &raquo;</a></div></div><div class="ac-p" data-k="1" tabindex="0" role="button" aria-expanded="false"><span class="ac-n">02</span><span class="ac-vt">Jefe de mantenimiento</span><div class="ac-c"><small>Jefe de mantenimiento</small><h3>Control de equipos y refacciones.</h3><p>Factory: órdenes de trabajo, planes, almacén e indicadores con código QR.</p><a href="factory-recorrido.html">Conocer Factory &raquo;</a></div></div><div class="ac-p on" data-k="2" tabindex="0" role="button" aria-expanded="true"><span class="ac-n">03</span><span class="ac-vt">Dueño de casa</span><div class="ac-c"><small>Dueño de casa</small><h3>Tu casa en orden, con garantía.</h3><p>Minisplits, electricidad, cámaras y tinacos, con reporte de fotos y precio desde el principio.</p><a href="#hogar">Servicios para tu casa &raquo;</a></div></div></div></div></section>
 
-<section class="band st" id="porque"><div class="in">
-<h2 class="sth rv">Enfócate en tu negocio,<br>no en lo que se descompone.</h2>
-<div class="pair">
-<div class="scn rv"><div class="art"><svg viewBox="0 0 320 210" role="img" aria-label="Minisplit descompuesto con humo y alerta a las 2:30 de la tarde"><g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect x="40" y="40" width="200" height="62" rx="12"/><path d="M58 84h164"/><path d="M70 102l-6 22M110 102l-4 18M170 102l4 18M210 102l6 22" stroke-dasharray="4 8"/>
-<path d="M200 34c-8-10 6-14-2-26M222 34c-8-10 6-14-2-26" opacity=".55"/>
-<path d="M262 62l20 36h-40z" stroke="var(--red)"/><path d="M262 74v12M262 92v1" stroke="var(--red)"/>
-<circle cx="80" cy="160" r="28"/><path d="M80 142v18l12 8"/>
-<path d="M150 150h110M150 170h80" opacity=".35"/><path d="M140 194h150" opacity=".2"/>
-<path d="M132 70c3-6 9-6 12 0" /><circle cx="122" cy="62" r="2.5" fill="currentColor"/><circle cx="154" cy="62" r="2.5" fill="currentColor"/>
-</g></svg></div><span class="pill">2:30 pm · Sin mantenimiento</span><p>El clima falla en plena tarde, el andén se traba con un tráiler esperando y nadie sabe cuándo fue la última revisión.</p></div>
-<div class="scn rv"><div class="art"><svg viewBox="0 0 320 210" role="img" aria-label="Minisplit funcionando con aire frío y servicio agendado"><g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect x="40" y="40" width="200" height="62" rx="12"/><path d="M58 84h164"/>
-<path d="M70 116c14 8 28-8 42 0s28 8 42 0 28-8 42 0" opacity=".6"/><path d="M80 136c14 8 28-8 42 0s28 8 42 0 28-8 42 0" opacity=".35"/>
-<path d="M126 62c3 6 9 6 12 0"/><circle cx="118" cy="58" r="2.5" fill="currentColor"/><circle cx="146" cy="58" r="2.5" fill="currentColor"/>
-
-<rect x="60" y="158" width="70" height="40" rx="6"/><path d="M60 170h70M78 152v10M112 152v10"/><path d="M84 184l8 7 14-14" stroke="var(--red)"/>
-<circle cx="230" cy="176" r="22"/><path d="M220 176l7 7 14-14"/>
-</g></svg></div><span class="pill">2:30 pm · Con R Solution</span><p>Visitas programadas, checklist y un reporte con fotos. La falla se detecta antes del paro.</p></div>
-</div></div></section>
+<section class="xchaos" id="porque"><div class="xcs"><span class="gh g1"></span><span class="gh g2"></span><span class="gh g3"></span><span class="gh g4"></span>
+<div class="xcap"><p class="mono" style="color:#9a9a9a">El problema</p><h2><span id="xcapt">Técnicos que no llegan.</span></h2></div>
+<div class="xit rl rl-ph" data-x="-230" data-y="140" data-r="-5" data-d="1.2"><div class="sc"><div class="sb"><span>9:41</span><svg viewBox="0 0 58 12"><g fill="#000"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M29 3.2a9 9 0 016.4 2.6l1.2-1.2a10.8 10.8 0 00-15.2 0l1.2 1.2A9 9 0 0129 3.2zm0 3.4a5.4 5.4 0 013.9 1.6l1.2-1.2a7.2 7.2 0 00-10.2 0l1.2 1.2A5.4 5.4 0 0129 6.6zm0 3.4l2-2a2.8 2.8 0 00-4 0z"/><rect x="40" y="1" width="16" height="10" rx="3" fill="none" stroke="#000" stroke-opacity=".4"/><rect x="41.5" y="2.5" width="11" height="7" rx="1.6"/><rect x="56.6" y="4" width="1.4" height="4" rx=".7" fill-opacity=".4"/></g></svg></div><div class="di"></div><div class="hd"><span class="bk">‹</span><span class="av">T</span><small>Técnico clima ›</small></div><div class="ms"><div class="ts">Mensaje de texto<br>Hoy 9:12 a.m.</div><div class="b">Ya van 3 días, el clima de la oficina no enfría</div><div class="rd">Leído</div><div class="g">Hoy no llego jefe, mañana temprano sin falta 🙏</div><div class="b">Eso dijo el lunes</div><div class="rd">Entregado</div></div><div class="in"><i></i><span>Mensaje de texto</span></div></div></div><div class="xit rl rl-nap" data-x="-480" data-y="-110" data-r="-7" data-d="0.6">clima oficina no enfría<br>técnico no contesta <i>(3 veces)</i><br>andén 4 trabado →<br><span class="ci">tráiler esperando</span></div><div class="xit rl rl-win rl-xls" data-x="430" data-y="-105" data-r="4" data-d="0.45"><div class="tb"><span class="rl-tl"><i></i><i></i><i></i></span><em>⌂ ↶ ↷</em><b>Mantenimiento_equipos.xlsx</b></div><div class="tabs"><span>Inicio</span><span>Insertar</span><span>Dibujar</span><span>Disposición</span><span>Fórmulas</span><span>Datos</span><span>Revisar</span></div><div class="rib"><div class="grp"><span class="ib">⎘</span><span class="ib">✂</span></div><div class="grp"><span class="fd">Calibri (Cuerpo)</span><span class="fd">11</span></div><div class="grp"><span class="ib">N</span><span class="ib" style="font-style:italic">K</span><span class="ib" style="text-decoration:underline">S</span></div><div class="grp"><span class="ib">≡</span><span class="ib">≣</span></div><div class="grp"><span class="fd">General</span><span class="ib">$</span><span class="ib">%</span></div></div><div class="fx"><span>C3</span><em>fx</em><span>=FECHA.MES(B3;6)</span></div><table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td>1</td><td class="h">Equipo</td><td class="h">Última revisión</td><td class="h">Próxima</td><td class="h">Quién</td></tr><tr><td>2</td><td class="">Minisplit oficina</td><td class="">¿?</td><td class="e">#¡VALOR!</td><td class=""></td></tr><tr><td>3</td><td class="">Andén 4</td><td class="n">03/2025</td><td class="e sel"><span class="wn">!</span>#¡REF!</td><td class="">¿Juan?</td></tr><tr><td>4</td><td class="">Montacargas 2</td><td class="e">#¡REF!</td><td class="">—</td><td class=""></td></tr><tr><td>5</td><td class="">Tinaco nave</td><td class="">nunca</td><td class=""></td><td class=""></td></tr><tr><td>6</td><td></td><td></td><td></td><td></td></tr></table></div><div class="xit rl rl-win rl-mail" data-x="130" data-y="195" data-r="3" data-d="0.9"><div class="sd"><span class="pl">+</span><i></i><i></i><i></i></div><div class="mn"><div class="tb"><span class="rl-tl"><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5f6368" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5f6368" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v13H3zM3 7l2-3h14l2 3M9 12h6"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5f6368" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 8v5M12 16h.01"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5f6368" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5f6368" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12V5h7l9 9-7 7-9-9z"/></svg><em>1 de 214</em></div><h4>Cotización reparación urgente<small>Recibidos ×</small></h4><div class="fr"><span class="av">TS</span><div><b>Taller de servicio</b> <span class="ad">&lt;ventas@taller.example&gt;</span><div class="ad">para mí ▾</div></div><span class="tm">15:12 (hace 5 min)</span></div><div class="bd"><p>Buen día,</p><p>Le compartimos la cotización: visita urgente, mano de obra y refacción. <b>Total $7,300 + IVA</b>, anticipo del 100%.</p><div class="att"><b>PDF</b>Cotización_urgente.pdf</div></div><div class="mac"><span>↩ Responder</span><span>↪ Reenviar</span></div></div></div>
+<div class="xit rl rl-nt" data-x="40" data-y="-185" data-r="-2" data-d="1.6"><div class="h"><svg viewBox="0 0 38 38"><defs><linearGradient id="gwn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FFC7B"/><stop offset="1" stop-color="#28B53F"/></linearGradient></defs><rect width="38" height="38" rx="9" fill="url(#gwn)"/><svg x="7" y="7" width="24" height="24" viewBox="0 0 32 32" fill="#fff"><use href="#W"/></svg></svg><span>WHATSAPP</span><time>14:31</time></div><b>Gerente de planta</b><p>¿Ya vino alguien a ver el clima? Hace un calor horrible.</p></div>
+<div class="rl rl-nt sol" data-x="-400" data-y="-120"><div class="h"><svg viewBox="0 0 38 38"><rect width="38" height="38" rx="9" fill="#28B53F"/><svg x="7" y="7" width="24" height="24" viewBox="0 0 32 32" fill="#fff"><use href="#W"/></svg></svg><span>WHATSAPP</span><time>ahora</time></div><b>R Solution</b><p>Ya revisamos el clima: quedó enfriando. Va el reporte.</p></div><div class="rl rl-nt sol" data-x="400" data-y="-120"><div class="h"><svg viewBox="0 0 38 38"><rect width="38" height="38" rx="9" fill="#fff" stroke="#ddd"/><text x="19" y="12" text-anchor="middle" font-size="6.6" font-weight="600" fill="#FF3B30" font-family="-apple-system,Helvetica,Arial,sans-serif">jueves</text><text x="19" y="31" text-anchor="middle" font-size="19" font-weight="300" fill="#000" font-family="-apple-system,Helvetica,Arial,sans-serif">15</text></svg><span>CALENDARIO</span><time>mañana</time></div><b>Próxima visita preventiva</b><p>Jueves 15 de enero · 9:00 a.m.</p></div><div class="rl rl-nt sol x2" data-x="-390" data-y="150"><div class="h"><svg viewBox="0 0 38 38"><rect width="38" height="38" rx="9" fill="#1C86F9"/><rect x="7.5" y="11" width="23" height="16" rx="2.4" fill="#fff"/><path d="M8.6 12.4l10.4 8 10.4-8" fill="none" stroke="#1C86F9" stroke-width="1.5"/></svg><span>CORREO</span><time>hace 1 h</time></div><b>Reporte de servicio.pdf</b><p>4 equipos revisados · fotos de antes y después</p></div><div class="rl rl-nt sol x2" data-x="390" data-y="150"><div class="h"><svg viewBox="0 0 38 38"><rect width="38" height="38" rx="19" fill="#1FAF55"/><path d="M11 19.5l5.5 5.5L27 14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CHECKLIST</span><time>hoy</time></div><b>Andén 4 revisado</b><p>Nivelador ajustado · sin paro</p></div><div class="xit xok" id="xokc"><div class="xrow"><svg aria-hidden="true"><use href="#R"/></svg>SOLUTION · Póliza</div><small>Mantenimiento programado</small><div class="xbig">12 visitas</div><div class="xln"><span>Equipos cubiertos</span><b>18</b></div><div class="xln"><span>Próxima visita</span><b>15 de enero</b></div><div class="xln"><span>Precio</span><b>Fijo al mes</b></div></div>
+</div></section>
 
 <section class="band st" id="todo"><div class="in">
 <h2 class="sth rv">No necesitas un técnico<br>para cada cosa.</h2>
@@ -398,48 +706,18 @@ summary{align-items:baseline}
 <h2 class="sth rv">Prevenir cuesta<br>mucho menos que reparar.</h2>
 <p class="lbl rv"><mark>Una póliza fija en lugar de sorpresas</mark></p>
 <div class="cost rv"><div class="tw" aria-label="Costos de no dar mantenimiento"><span style="--r:-2deg">Reparación urgente</span><span style="--r:1.5deg">Paro de operación</span><span style="--r:-1deg">Refacción de emergencia</span><span style="--r:2deg">Horas extra</span><span style="--r:-1.5deg">Técnico sin garantía</span></div><div class="vs">vs</div><div class="one"><span>Póliza preventiva</span><small>precio fijo al mes</small></div></div>
-<div class="ctr"><a class="btn pillb" href="#hogar">Ver precios <b aria-hidden="true">&rarr;</b></a></div>
+<div class="ctr"><a class="btn pillb" href="#empresas">Ver servicios para empresas <b aria-hidden="true">&rarr;</b></a></div>
 </div></section>
 
-<section class="band st" id="paro"><div class="in">
-<h2 class="sth rv">Lo que cuesta<br><mark>un solo paro.</mark></h2>
-<p class="stp rv">Un ejemplo de lo que pasa cuando un equipo falla sin mantenimiento.</p>
-<div class="tl rv">
-<div><b>2:30 PM</b><span>Se apaga el clima de la oficina o se traba el andén.</span><i>0 h</i></div>
-<div><b>2:45 PM</b><span>Empiezas a buscar técnico por teléfono.</span><i>+0.25 h</i></div>
-<div><b>5:00 PM</b><span>Llega, revisa y no trae la refacción.</span><i>+2.5 h</i></div>
-<div><b>DÍA 2</b><span>Consigue la pieza y la cambia.</span><i>+1 día</i></div>
-<div><b>DÍA 3</b><span>Vuelve a fallar porque nadie revisó la causa.</span><i>+?</i></div>
-<div class="tot"><b>TOTAL</b><span>Más de un día de operación detenida, más la reparación urgente.</span><i>&gt;24 h</i></div>
-<div class="tot ok"><b>CON PÓLIZA</b><span>La falla se detecta en la visita programada, antes del paro.</span><i>0 h</i></div>
-</div>
-<div class="rcpt rv" role="img" aria-label="Recibo ilustrativo: una falla sin mantenimiento puede costar alrededor de 20 mil pesos contra 900 de una visita preventiva">
-<span class="tag">ILUSTRATIVO</span>
-<h3>RECIBO DE UNA FALLA</h3>
-<div><span>Reparación urgente</span><span>$4,500</span></div>
-<div><span>Refacción con sobreprecio</span><span>$2,800</span></div>
-<div><span>Horas extra del personal</span><span>$1,600</span></div>
-<div><span>Operación detenida (8 h)</span><span>$12,000</span></div>
-<hr><div class="t"><span>TOTAL</span><span>$20,900</span></div>
-<hr><div class="g"><span>Visita preventiva</span><span>desde $900</span></div>
-<p>Ejemplo con cifras ilustrativas. El costo real depende de tu operación.</p>
-</div>
+
+<section class="pr" id="recibo"><div class="pr-in"><div class="pr-t"><div><p class="mono">Ejemplo ilustrativo</p><h2>Lo que de verdad<br>cuesta una falla.</h2></div><div class="bot"><p>Una reparación urgente no es solo el técnico: es la refacción con sobreprecio, las horas extra y, sobre todo, la operación detenida. Una visita preventiva cuesta una fracción. El costo real depende de tu operación.</p><a class="btn wa" style="background:#1FAF55;border-color:#1FAF55;color:#fff;border-radius:999px" data-m="Hola R Solution, quiero cotizar una póliza de mantenimiento preventivo." href="#contacto" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 32 32" width="18" height="18"><use href="#W"/></svg>Cotizar mi póliza</a></div></div><div class="pr-d" aria-hidden="false"><div class="pr-bd"></div><div class="pr-lid"></div><div class="pr-sd"></div><div class="pr-sl"></div><div class="pr-pw"><div class="pr-pp" role="img" aria-label="Recibo ilustrativo: una falla sin mantenimiento puede costar alrededor de 20 mil pesos contra 900 de una visita preventiva"><h4>RECIBO DE UNA FALLA</h4><div><span>REPARACIÓN URGENTE</span><span>$4,500</span></div><div><span>REFACCIÓN C/SOBREPRECIO</span><span>$2,800</span></div><div><span>HORAS EXTRA</span><span>$1,600</span></div><div><span>OPERACIÓN DETENIDA 8 H</span><span>$12,000</span></div><hr><div class="t"><span>TOTAL</span><span>$20,900</span></div><hr><div class="g"><span>VISITA PREVENTIVA</span><span>DESDE $900</span></div><small>* CIFRAS ILUSTRATIVAS *</small></div></div><div class="pr-gl"></div><span class="pr-bt b1"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span class="pr-bt b2"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8M6.6 6.6a8 8 0 1010.8 0"/></svg></span></div></div></section>
+<section class="nts" id="avisos">
+<div class="nts-in"><div class="nts-t"><p class="nts-e">Comunicación</p><h2>Siempre sabes<br><mark>qué está pasando.</mark></h2><p>Te avisamos cuando vamos, cuando terminamos y cuándo toca la siguiente visita. Todo por WhatsApp.</p></div><div class="nts-st" id="ntst"><div class="nt" style="--i:0"><span class="nt-av"><span class="av avr"><svg aria-hidden="true"><use href="#R"/></svg></span><span class="bd"><svg viewBox="0 0 38 38"><defs><linearGradient id="gwa2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FFC7B"/><stop offset="1" stop-color="#28B53F"/></linearGradient></defs><rect width="38" height="38" fill="url(#gwa2)"/><svg x="7" y="7" width="24" height="24" viewBox="0 0 32 32" fill="#fff"><use href="#W"/></svg></svg></span></span><div class="nt-b"><div class="nt-h"><b>R Solution</b><time>8:52</time></div><p>Llegamos en 20 minutos a tu nave 🚐</p></div></div><div class="nt" style="--i:1"><span class="nt-av"><span class="av avr"><svg aria-hidden="true"><use href="#R"/></svg></span><span class="bd"><svg viewBox="0 0 38 38"><defs><linearGradient id="gwa2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FFC7B"/><stop offset="1" stop-color="#28B53F"/></linearGradient></defs><rect width="38" height="38" fill="url(#gwa2)"/><svg x="7" y="7" width="24" height="24" viewBox="0 0 32 32" fill="#fff"><use href="#W"/></svg></svg></span></span><div class="nt-b"><div class="nt-h"><b>R Solution</b><time>11:40</time></div><p>Listo. Te mandamos el reporte con fotos 📸</p></div><svg class="nt-th" viewBox="0 0 38 38"><defs><linearGradient id="gth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dde3"/><stop offset="1" stop-color="#b9bfc8"/></linearGradient></defs><rect width="38" height="38" fill="url(#gth)"/><rect x="5" y="11" width="28" height="11" rx="3" fill="#f7f8fa"/><rect x="8" y="18" width="22" height="1.4" rx=".7" fill="#c9ced6"/><circle cx="29" cy="14" r=".9" fill="#28B53F"/><path d="M9 27h20" stroke="#9aa1ab" stroke-width="1"/></svg></div><div class="nt" style="--i:2"><span class="nt-ic"><svg viewBox="0 0 38 38"><defs><linearGradient id="gml" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1FB5FF"/><stop offset="1" stop-color="#1468F5"/></linearGradient></defs><rect width="38" height="38" fill="url(#gml)"/><rect x="7.5" y="11" width="23" height="16" rx="2.4" fill="#fff"/><path d="M8.6 12.4l10.4 8 10.4-8" fill="none" stroke="#1C86F9" stroke-width="1.5" stroke-linejoin="round"/></svg></span><div class="nt-b"><div class="nt-h"><b>R Solution</b><time>hace 2 min</time></div><div class="nt-s">Reporte de servicio.pdf</div><p>4 equipos revisados · 2 hallazgos. Va el PDF con fotos de antes y después.</p></div></div><div class="nt grp" style="--i:3"><span class="nt-ic"><svg viewBox="0 0 38 38"><rect width="38" height="38" fill="#fff"/><text x="19" y="12" text-anchor="middle" font-size="6.6" font-weight="600" fill="#FF3B30" font-family="-apple-system,Helvetica,Arial,sans-serif">jueves</text><text x="19" y="31" text-anchor="middle" font-size="19" font-weight="300" fill="#000" font-family="-apple-system,Helvetica Neue,Arial,sans-serif" letter-spacing="-.5">15</text></svg></span><div class="nt-b"><div class="nt-h"><b>Próxima visita preventiva</b><time>ahora</time></div><p>Jueves 15 de enero · 9:00 a.m.</p></div></div></div></div></section>
+<section class="xtour" id="servicios"><h2 class="xh">Lo que hacemos.</h2><div class="xtg">
+<div class="xsteps" id="xsteps"></div>
+<div class="xdev"><div class="xcardw" id="xscr"></div></div>
 </div></section>
 
-<section class="band st" id="servicios"><div class="in">
-<div class="car rv">
-<button type="button" class="nav-b" id="cp" aria-label="Servicio anterior">&#9664;</button>
-<h2 id="ct" aria-live="polite">Clima y minisplits</h2>
-<button type="button" class="nav-b" id="cn" aria-label="Servicio siguiente">&#9654;</button>
-</div>
-<div class="cv rv"><svg id="ci" viewBox="0 0 40 40" aria-hidden="true"></svg><p id="cd"></p></div>
-<div class="dots" id="cdots"></div>
-<div class="ctr"><a class="btn pillb" id="cw" target="_blank" rel="noopener" href="#contacto">Pedir este servicio <b aria-hidden="true">&rarr;</b></a></div>
-</div></section>
-
-<section class="cloud" aria-label="Servicios de R Solution"><div class="cl-f" id="cloud"></div>
-<div class="cl-c"><p class="cl-e">10 servicios · un solo número</p><h2>Todo el mantenimiento,<br>un solo proveedor.</h2><p class="cl-s">Clima, andenes, montacargas, electricidad, cámaras, tu casa y hasta tu software. Una sola llamada y un solo reporte.</p></div>
-</section>
 
 <section class="band" id="empresas"><div class="in">
 <div class="head"><h2>Para empresas</h2><p>Toca cualquier servicio para escribirnos por WhatsApp. Un solo proveedor para todo el mantenimiento de tu nave, bodega o sucursal, con visitas programadas y precio fijo por póliza.</p></div>
@@ -451,6 +729,7 @@ summary{align-items:baseline}
 <div class="list two" id="home"></div>
 </div></section>
 
+<section class="mn" id="pantalla"><div class="mn-h"><p class="mono">Factory</p><h2>Así se ve tu planta en Factory.</h2><p>Nuestra app de mantenimiento: disponibilidad, órdenes y almacén al día, desde la computadora o el celular.</p><a class="btn" href="factory-recorrido.html" style="margin-top:22px;background:#111;border-color:#111;color:#fff">Conocer Factory &rarr;</a></div><div class="mn-sc"><div class="mn-rb" aria-hidden="true"><div class="mn-tr"><span><svg viewBox="0 0 24 24"><path d="M4 18h11V8H9l-3 5H4zM15 4v14M15 6h5M7 20a2 2 0 100-4 2 2 0 000 4zM13 20a2 2 0 100-4 2 2 0 000 4z"/></svg>Montacargas eléctricos</span><span><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9h14v11M5 13h14"/></svg>Andenes y rampas</span><span><svg viewBox="0 0 24 24"><path d="M5 9h14v9H5zM8 9V6h8v3M9 13h6"/></svg>Compresores</span><span><svg viewBox="0 0 24 24"><path d="M3 7h18v7H3zM6 11h12M8 18v2M12 17v3M16 18v2"/></svg>Minisplits</span><span><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 8h16M4 12h16M4 16h16"/></svg>Cortinas y puertas</span><span><svg viewBox="0 0 24 24"><path d="M7 4h10v16H7zM12 8l-2 4h4l-2 4"/></svg>Cargadores de baterías</span><span><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Refacciones</span><span><svg viewBox="0 0 24 24"><path d="M6 4h12v4H6zM7 8v12h10V8M10 14h4"/></svg>Bombas y tinacos</span><span><svg viewBox="0 0 24 24"><path d="M4 18h11V8H9l-3 5H4zM15 4v14M15 6h5M7 20a2 2 0 100-4 2 2 0 000 4zM13 20a2 2 0 100-4 2 2 0 000 4z"/></svg>Montacargas eléctricos</span><span><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9h14v11M5 13h14"/></svg>Andenes y rampas</span><span><svg viewBox="0 0 24 24"><path d="M5 9h14v9H5zM8 9V6h8v3M9 13h6"/></svg>Compresores</span><span><svg viewBox="0 0 24 24"><path d="M3 7h18v7H3zM6 11h12M8 18v2M12 17v3M16 18v2"/></svg>Minisplits</span><span><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 8h16M4 12h16M4 16h16"/></svg>Cortinas y puertas</span><span><svg viewBox="0 0 24 24"><path d="M7 4h10v16H7zM12 8l-2 4h4l-2 4"/></svg>Cargadores de baterías</span><span><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Refacciones</span><span><svg viewBox="0 0 24 24"><path d="M6 4h12v4H6zM7 8v12h10V8M10 14h4"/></svg>Bombas y tinacos</span></div></div><a class="mn-m" id="mnm" href="factory-recorrido.html" aria-label="Conocer Factory" style="display:block;color:inherit;text-decoration:none"><div class="mn-bz"><div class="mn-scr" role="img" aria-label="Panel de Factory con disponibilidad, órdenes y equipos por almacén (datos de ejemplo)"><div class="mn-ui" aria-hidden="true"><div class="u-sd"><svg class="lg" viewBox="0 0 512 512"><use href="#F"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16"/></svg><svg viewBox="0 0 24 24"><path d="M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg><svg viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4 8 4 8-4zM4 7v10l8 4 8-4V7"/></svg><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div><div class="u-mn"><div class="u-tp">Planta Norte <i>›</i> Móviles <i>›</i> <b>Resumen</b><span class="sr">⌕ Buscar equipo o QR</span><span class="ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#77777f" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg></span><span class="ic"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#77777f" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span><span class="av">JR</span></div><div class="u-fl"><span class="u-pl">▦ 1 dic – 21 dic 2026 ▾</span><span class="sp"></span><span class="u-pl"><em>Almacén ·</em> Todos ▾</span><span class="u-pl"><em>Pilar ·</em> Móviles ▾</span><span class="u-pl"><em>Turno ·</em> Todos ▾</span></div><div class="u-tb"><span class="on">Resumen</span><span>Órdenes</span><span>Equipos</span><span>Almacén</span><span>Indicadores</span><span class="tg">Incluir equipos en renta <i></i></span></div><div class="u-gr"><div class="u-cd"><div class="u-ct"><i>%</i>Disponibilidad de Móviles</div><div class="u-big">97.4%<small>▲ 1.4 pts sobre la meta</small></div><svg class="ch" viewBox="0 0 600 190"><defs><linearGradient id="mga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb" stop-opacity=".16"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs><line x1="36" x2="590" y1="179.4" y2="179.4" stroke="#eeeef2"/><text x="0" y="182.4" fill="#9a9aa2" font-size="9">95%</text><line x1="36" x2="590" y1="132.4" y2="132.4" stroke="#eeeef2"/><text x="0" y="135.4" fill="#9a9aa2" font-size="9">96%</text><line x1="36" x2="590" y1="85.3" y2="85.3" stroke="#eeeef2"/><text x="0" y="88.3" fill="#9a9aa2" font-size="9">97%</text><line x1="36" x2="590" y1="38.2" y2="38.2" stroke="#eeeef2"/><text x="0" y="41.2" fill="#9a9aa2" font-size="9">98%</text><line x1="36" x2="590" y1="132.4" y2="132.4" stroke="#1FAF55" stroke-dasharray="4 4"/><text x="588" y="128.4" text-anchor="end" fill="#1FAF55" font-size="9">Meta 96%</text><path d="M36.0,170 L36.0,127.6 L63.7,113.5 L91.4,141.8 L119.1,90.0 L146.8,75.9 L174.5,104.1 L202.2,61.8 L229.9,42.9 L257.6,80.6 L285.3,94.7 L313.0,57.1 L340.7,33.5 L368.4,52.4 L396.1,71.2 L423.8,42.9 L451.5,28.8 L479.2,47.6 L506.9,66.5 L534.6,42.9 L562.3,57.1 L590.0,66.5 L590.0,170 Z" fill="url(#mga)"/><polyline points="36.0,127.6 63.7,113.5 91.4,141.8 119.1,90.0 146.8,75.9 174.5,104.1 202.2,61.8 229.9,42.9 257.6,80.6 285.3,94.7 313.0,57.1 340.7,33.5 368.4,52.4 396.1,71.2 423.8,42.9 451.5,28.8 479.2,47.6 506.9,66.5 534.6,42.9 562.3,57.1 590.0,66.5" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/><line x1="590.0" x2="590.0" y1="66.5" y2="170" stroke="#c7d2fe"/><circle cx="590.0" cy="66.5" r="4.5" fill="#fff" stroke="#2563eb" stroke-width="1.8"/><text x="36.0" y="186" text-anchor="middle" fill="#9a9aa2" font-size="9">1 dic</text><text x="146.8" y="186" text-anchor="middle" fill="#9a9aa2" font-size="9">5 dic</text><text x="257.6" y="186" text-anchor="middle" fill="#9a9aa2" font-size="9">9 dic</text><text x="368.4" y="186" text-anchor="middle" fill="#9a9aa2" font-size="9">13 dic</text><text x="479.2" y="186" text-anchor="middle" fill="#9a9aa2" font-size="9">17 dic</text><text x="590.0" y="186" text-anchor="middle" fill="#9a9aa2" font-size="9">21 dic</text></svg></div><div class="u-rt"><div class="u-cd"><div class="u-ct"><i>≡</i>Órdenes al 21 dic</div><div class="u-lg"><span><i style="background:#ef4444"></i>Abiertas<b>12</b></span><span><i style="background:#f59e0b"></i>Asignadas<b>5</b></span><span><i style="background:#2563eb"></i>En proceso<b>7</b></span><span><i style="background:#1FAF55"></i>Cerradas<b>41</b></span></div><div class="u-st"><i style="flex:12;background:#ef4444"></i><i style="flex:5;background:#f59e0b"></i><i style="flex:7;background:#2563eb"></i><i style="flex:41;background:#1FAF55"></i></div></div><div class="u-cd"><div class="u-ct"><i>◔</i>Equipos por almacén</div><div class="u-dn"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="36" fill="none" stroke="#1e3a8a" stroke-width="16" stroke-dasharray="91.16 226.19" stroke-dashoffset="0.00" transform="rotate(-90 46 46)"/><circle cx="46" cy="46" r="36" fill="none" stroke="#2563eb" stroke-width="16" stroke-dasharray="58.46 226.19" stroke-dashoffset="-92.66" transform="rotate(-90 46 46)"/><circle cx="46" cy="46" r="36" fill="none" stroke="#60a5fa" stroke-width="16" stroke-dasharray="47.55 226.19" stroke-dashoffset="-152.61" transform="rotate(-90 46 46)"/><circle cx="46" cy="46" r="36" fill="none" stroke="#bfdbfe" stroke-width="16" stroke-dasharray="23.03 226.19" stroke-dashoffset="-201.67" transform="rotate(-90 46 46)"/></svg><ul><li><i style="background:#1e3a8a"></i>Almacén Norte<b>34</b></li><li><i style="background:#2563eb"></i>Almacén Sur<b>22</b></li><li><i style="background:#60a5fa"></i>Almacén Centro<b>18</b></li><li><i style="background:#bfdbfe"></i>Almacén Oriente<b>9</b></li></ul></div></div></div><div class="u-tbl"><div class="u-ct"><i>☰</i>Órdenes recientes</div><table><tr><th>Orden</th><th>Equipo</th><th>Falla</th><th>Avance</th><th>Paro</th><th>Estatus</th></tr><tr><td><b>#0142</b></td><td>Montacargas eléctrico 12</td><td>Ruedas</td><td><span class="u-pg"><i style="width:80%"></i></span>80%</td><td>1.4 h</td><td><span class="u-ch c-r">Urgente</span></td></tr><tr><td><b>#0141</b></td><td>Rampa andén 4</td><td>Hidráulico</td><td><span class="u-pg"><i style="width:45%"></i></span>45%</td><td>0.6 h</td><td><span class="u-ch c-a">Asignada</span></td></tr><tr><td><b>#0139</b></td><td>Cargador B-3</td><td>Revisión</td><td><span class="u-pg"><i style="width:60%"></i></span>60%</td><td>—</td><td><span class="u-ch c-b">En proceso</span></td></tr><tr><td><b>#0138</b></td><td>Compresor 3</td><td>Banda</td><td><span class="u-pg"><i style="width:100%"></i></span>100%</td><td>2.1 h</td><td><span class="u-ch c-g">Cerrada</span></td></tr></table></div></div></div></div></div></div><div class="mn-nk"></div><div class="mn-bs"></div></a></div></section>
 <section class="band qr" id="qr"><div class="in">
 <div>
 <h2>Factory: tu planta controlada con código QR.</h2>
@@ -468,7 +747,7 @@ summary{align-items:baseline}
 <text x="68" y="64" font-family="Archivo Black,sans-serif" font-size="13" fill="#111">FACTORY</text>
 <text x="68" y="98" font-family="Inter,sans-serif" font-weight="700" font-size="14" fill="#111">Minisplit 2 TR · Oficina</text>
 <text x="68" y="116" font-family="Inter,sans-serif" font-size="11" fill="#666">Equipo AC-014 · Ejemplo</text>
-<rect x="68" y="130" width="164" height="54" rx="6" fill="#f2f2f2"/><circle cx="82" cy="157" r="5" fill="#E10600"/>
+<rect x="68" y="130" width="164" height="54" rx="6" fill="#f2f2f2"/><circle cx="82" cy="157" r="5" fill="#1FAF55"/>
 <text x="94" y="152" font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="#111">Próximo servicio</text><text x="94" y="168" font-family="Inter,sans-serif" font-size="11" fill="#444">en 23 días</text>
 <g font-family="Inter,sans-serif" font-size="11" fill="#333">
 <line x1="68" y1="206" x2="232" y2="206" stroke="#e2e2e2"/><text x="68" y="226" font-weight="700">Preventivo</text><text x="232" y="226" text-anchor="end" fill="#777">hace 2 meses</text><text x="68" y="242" fill="#777">Limpieza y presiones OK</text>
@@ -479,10 +758,7 @@ summary{align-items:baseline}
 </div>
 </div></section>
 
-<section class="band dark" id="proceso"><div class="in">
-<div class="head"><h2>Cómo trabajamos</h2><p>Los mismos pasos en cada servicio, para que siempre sepas qué se hizo y cuánto cuesta.</p></div>
-<ol class="steps" id="steps"></ol>
-</div></section>
+<section class="p4w" id="proceso"><h2>Cómo trabajamos.</h2><p class="sub">Los mismos pasos en cada servicio, para que siempre sepas qué se hizo y cuánto cuesta.</p><ol class="p4"><li><span class="p4l"></span><h3>Solicitud</h3><p>Nos mandas un WhatsApp y agendamos la visita.</p></li><li><span class="p4l"></span><h3>Visita y cotización</h3><p>Revisamos tus equipos y te cotizamos por escrito.</p></li><li><span class="p4l"></span><h3>Trabajo</h3><p>Con checklist y fotos de antes y después.</p></li><li><span class="p4l"></span><h3>Reporte y seguimiento</h3><p>Te mandamos el reporte y te recordamos el siguiente servicio.</p></li></ol></section>
 
 <section class="band zone" id="zona"><div class="in">
 <div><h2>Dónde damos servicio</h2><p style="color:var(--mute);margin-top:16px">Nuestra base está en Tlajomulco de Zúñiga. Atendemos parques industriales, comercios y casas en toda la zona metropolitana de Guadalajara.</p></div>
@@ -506,7 +782,7 @@ summary{align-items:baseline}
 </div>
 </div></section>
 
-<a class="fab wa" data-m="Hola R Solution, quiero información." href="#contacto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg><span>Escríbenos</span></a>
+<a class="fab wa" id="fab" data-m="Hola R Solution, quiero información." href="#contacto" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 00-11.2 19.6L3 29l6.6-1.7A13 13 0 1016 3zm0 23.6a10.6 10.6 0 01-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1116 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 01-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 00-.9.4 3.6 3.6 0 00-1.1 2.7 6.3 6.3 0 001.3 3.3 14.4 14.4 0 005.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 002.1-1.5 2.7 2.7 0 00.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg><span>Escríbenos</span></a>
 <footer class="band" style="padding-block:28px"><div class="in">
 <span class="logo"><svg aria-hidden="true"><use href="#R"/></svg>SOLUTION</span>
 <span>Mantenimiento industrial y residencial · Tlajomulco, Jalisco</span>
@@ -540,28 +816,46 @@ const home=[
 ['drop','Lavado de tinacos','Limpieza y desinfección de tinacos y cisternas. Desde $900.',[]],
 ['cam','Cámaras','Kits de cámaras instalados con vista desde tu celular. Kit de 4 desde $13,000.',[]],
 ['home','Reparaciones','Mantenimiento general de casa habitación.',[]]];
-const card=([i,t,d,l],k)=>`<a class="row wa" data-m="Hola R Solution, me interesa: ${t}." href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg><h3><span class="n">${String(k+1).padStart(3,'0')}</span>${t}</h3><p>${d}${l.length?' '+l.join('. ')+'.':''}</p><span class="ar" aria-hidden="true">&rarr;</span></a>`;
-document.getElementById('mq').innerHTML=Array(2).fill([...biz,...home].map(x=>`<svg viewBox="0 0 40 40">${ic[x[0]]}</svg><span>${x[1]}</span>`).join('')).join('');
+const card=([i,t,d,l],k)=>`<a class="row wa" data-m="Hola R Solution, me interesa: ${t}." href="#contacto" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}${l.length?' '+l.join('. ')+'.':''}</p><span class="ar" aria-hidden="true">&rarr;</span></a>`;
 document.getElementById('biz').innerHTML=biz.map(card).join('');
 document.getElementById('home').innerHTML=home.map(card).join('');
-{const f=document.getElementById('cloud'),items=[...biz,...home.filter(h=>!biz.some(b=>b[0]==h[0]))];
-const P=[[8,18,.3],[32,12,.55],[60,7,.2],[80,16,.6],[94,46,.25],[30,86,.95],[68,88,.9],[5,50,.2],[8,78,.5],[92,74,.5],[48,30,.05],[50,70,.05]];
-f.innerHTML=items.map((x,i)=>{const [l,t,z]=P[i%P.length];return `<span class="cl-i" data-z="${z}" data-ax="${l<20?0:l>80?-100:-50}" style="left:${l}%;top:${t}%;--z:${z}"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[x[0]]}</svg><b>${x[1]}</b></span>`}).join('');
-const its=[...f.children],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let mx=0,my=0;
-addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
-const sec=f.parentNode;const tk=()=>{const r=sec.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const c=(r.top+r.height/2-innerHeight/2);
-its.forEach(e=>{const z=+e.dataset.z;e.style.transform=`translate(${e.dataset.ax}%,-50%) translate3d(${mx*z*-50}px,${c*(z-.5)*-.35+my*z*-30}px,0)`})}requestAnimationFrame(tk)};
-if(!RM)requestAnimationFrame(tk);}
 const steps=[['Solicitud','Nos escribes por WhatsApp.'],['Visita','Revisamos tus equipos.'],['Cotización','Por escrito.'],['Aprobación','Confirmas y agendamos.'],['Trabajo','Con checklist y fotos antes y después.'],['Reporte','Con fotos de antes y después.'],['Seguimiento','Te recordamos el siguiente servicio.']];
-document.getElementById('steps').innerHTML=steps.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join('');
+document.getElementById('steps')&&(document.getElementById('steps').innerHTML=steps.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join(''));
 const z=['Tlajomulco de Zúñiga','El Salto','Guadalajara','Zapopan','Tlaquepaque','Tonalá','Parque industrial El Salto','Corredor López Mateos Sur'];
 document.getElementById('zones').innerHTML=z.map((x,i)=>`<span class="${i==0?'on':''}">${x}</span>`).join('');
 const WA='523351249759';
 const wl=m=>'https://wa.me/'+WA+'?text='+encodeURIComponent(m);
 
-{const L={para:'Para quién',porque:'El problema',todo:'Un solo proveedor',ahorro:'Costos',paro:'Un paro',servicios:'Servicios',empresas:'Empresas',hogar:'Hogar',qr:'App Factory',proceso:'Proceso',zona:'Zona',preguntas:'Preguntas',contacto:'Contacto'};
-Object.keys(L).forEach((id,k)=>{const h=document.querySelector('#'+id+' .car')||document.querySelector('#'+id+' h2');if(!h)return;const e=document.createElement('span');e.className='eye';e.textContent=String(k+1).padStart(3,'0')+' · '+L[id];h.before(e);});}
 document.querySelectorAll('.wa').forEach(a=>a.href=wl(a.dataset.m));
+{const all=[...biz,...home.filter(h=>!biz.some(b=>b[0]==h[0]))];
+const st=document.getElementById('xsteps'),sc=document.getElementById('xscr');
+st.innerHTML=all.map((x,i)=>`<div class="xstp" data-s="${i}"><svg class="xic" viewBox="0 0 40 40" aria-hidden="true">${ic[x[0]]}</svg><h3>${x[1]}</h3><p>${x[2]}</p><a class="btn" target="_blank" rel="noopener" href="${wl('Hola R Solution, me interesa: '+x[1]+'.')}">Pedir por WhatsApp &rarr;</a></div>`).join('');
+sc.innerHTML=all.map((x,i)=>`<div class="xsv${i==0?' on':''}"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[x[0]]}</svg><h4>${x[1]}</h4><ul>${(x[3].length?x[3]:['Reporte con fotos','Garantía por escrito']).map(l=>`<li>${l}</li>`).join('')}</ul></div>`).join('');
+const stps=[...st.children],svs=[...sc.children];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=+e.target.dataset.s;stps.forEach(x=>x.classList.toggle('on',x==e.target));svs.forEach((v,i)=>v.classList.toggle('on',i==k))}}),{rootMargin:'-50% 0px -40% 0px'});
+stps.forEach(x=>io.observe(x));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile=()=>innerWidth<=760,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>1-Math.pow(1-t,3);
+const hero=document.querySelector('.xhero'),ht=document.getElementById('xht'),lys=[...hero.querySelectorAll('[data-p]')];
+const ch=document.getElementById('porque'),its=[...ch.querySelectorAll('.xit:not(#xokc)')],okc=document.getElementById('xokc'),capt=document.getElementById('xcapt');
+const caps=['Técnicos que no llegan.','Reparaciones urgentes y caras.','Nadie sabe cuándo se revisó.','Todo con una póliza.'];
+let mx=0,my=0,ci=-1;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const tick=()=>{const y=scrollY,vh=innerHeight,hr=hero.getBoundingClientRect();
+ const hp=cl(-hr.top/(hero.offsetHeight-vh));
+ if(mobile()){ht.style.transform='';ht.style.opacity='';lys.forEach(l=>l.style.transform='')}else{
+ ht.style.transform=`translateY(${-hp*120}px) scale(${1-hp*.08})`;ht.style.opacity=1-hp*1.1;
+ lys.forEach(l=>{const k=+l.dataset.p,yy=Math.max(0,-hr.top);l.style.transform=`translate3d(${mx*k*-40}px,${yy*k+my*k*-30}px,0)`+(l.classList.contains('xwin')?` rotateX(${(1-hp)*10}deg)`:'')})}
+ const r=ch.getBoundingClientRect(),cp=cl(-r.top/(ch.offsetHeight-vh)),m=ease(cl((cp-.35)/.3)),mob=mobile(),sx=mob?.38:Math.min(1.25,innerWidth/1280),bs=(mob?.5:1)*Math.min(1,innerHeight/880);
+ its.forEach((it,i)=>{const x=+it.dataset.x,yy=+it.dataset.y,rt=+it.dataset.r,w=Math.sin(performance.now()/900+i*1.7)*10,fy=Math.cos(performance.now()/1100+i*2.3)*9,fr=Math.sin(performance.now()/1300+i)*1.2;
+  it.style.transform=`translate(-50%,-50%) translate(${x*sx*(1-m)+w*(1-m)}px,${yy*(mob?.8:1)*(1-m)+(1-cl(cp*3))*80+fy*(1-m)+(.2-cp)*300*(+it.dataset.d||1)*(1-m)}px) rotate(${(rt+fr)*(1-m)}deg) scale(${bs*(1-m*.6)})`;it.style.opacity=1-m});
+ okc.style.transform=`translate(-50%,-50%) scale(${(.85+.15*ease(cl((cp-.48)/.2)))*(innerWidth<=1060?Math.min(1,vh/800):1)})`;okc.style.opacity=cl((cp-.48)/.14);
+ const k=cp<.13?0:cp<.26?1:cp<.5?2:3;if(k!=ci){ci=k;capt.style.opacity=0;setTimeout(()=>{capt.textContent=caps[k];capt.style.opacity=1},180)}
+ if(seen.size)requestAnimationFrame(tick);else live=0};
+const seen=new Set;let live=0;
+if(!RM){const w=new IntersectionObserver(es=>{es.forEach(e=>seen[e.isIntersecting?'add':'delete'](e.target));if(seen.size&&!live){live=1;requestAnimationFrame(tick)}});w.observe(hero);w.observe(ch)}else{okc.style.transform='translate(-50%,-50%)';its.forEach(i=>i.style.display='none');capt.textContent=caps[3]}
+}
+
 {const gn=document.getElementById('gn'),fly=document.getElementById('gnfly'),sc=document.getElementById('gns'),tr=[...gn.querySelectorAll('[data-p]')].filter(a=>a.tagName=='A'),ps=[...fly.querySelectorAll('.gn-p')];
 const it=(arr,id)=>{document.getElementById(id).innerHTML=arr.map(x=>`<li><a class="wa" target="_blank" rel="noopener" href="${wl('Hola R Solution, me interesa: '+x[1]+'.')}">${x[1]}</a></li>`).join('')};
 it(biz,'gn-emp');it(home,'gn-hog');
@@ -575,11 +869,12 @@ gn.addEventListener('mouseleave',()=>{t=setTimeout(close,120)});gn.addEventListe
 fly.addEventListener('click',e=>{if(e.target.closest('a'))close()});sc.addEventListener('click',close);
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){close();mc()}});
 const b=document.getElementById('gnb'),m=document.getElementById('gnm');
+const place=()=>{m.style.top=Math.max(0,gn.getBoundingClientRect().bottom)+'px'};
 const mc=()=>{b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Abrir menú');m.classList.remove('on');m.hidden=true;document.body.style.overflow=''};
-b.onclick=()=>{if(b.getAttribute('aria-expanded')=='true'){mc();return}b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Cerrar menú');m.hidden=false;m.classList.add('on');document.body.style.overflow='hidden'};
+b.onclick=()=>{if(b.getAttribute('aria-expanded')=='true'){mc();return}b.setAttribute('aria-expanded','true');b.setAttribute('aria-label','Cerrar menú');place();m.hidden=false;m.classList.add('on');document.body.style.overflow='hidden'};
 m.addEventListener('click',e=>{if(e.target.closest('a'))mc()});}
 
-{const all=[...biz,...home.filter(h=>!biz.some(b=>b[0]==h[0]))];let k=0,tm;
+if(document.getElementById('ci')){const all=[...biz,...home.filter(h=>!biz.some(b=>b[0]==h[0]))];let k=0,tm;
 const ct=document.getElementById('ct'),ci=document.getElementById('ci'),cd=document.getElementById('cd'),cw=document.getElementById('cw'),dt=document.getElementById('cdots'),cv=ci.parentNode;
 dt.innerHTML=all.map((x,i)=>`<button type="button" aria-label="${x[1]}"></button>`).join('');
 const show=i=>{k=(i+all.length)%all.length;const x=all[k];ct.textContent=x[1];ci.innerHTML=ic[x[0]];cd.textContent=x[2];cw.href=wl('Hola R Solution, me interesa: '+x[1]+'.');
@@ -606,10 +901,27 @@ const faq=[['¿Qué zona cubren?','Tlajomulco, El Salto, Guadalajara, Zapopan, T
 ['¿Qué es Factory?','Es nuestra aplicación de software a la medida que funciona con códigos QR. Sirve para controlar el mantenimiento, el almacén de refacciones y el inventario de tu empresa, y la adaptamos a tu operación.'],
 ['¿Hacen contratos de mantenimiento para empresas?','Sí. Con una póliza mensual o trimestral programamos las visitas a todos tus equipos con un precio fijo.'],
 ['¿También hacen páginas web?','Sí, hacemos páginas web para negocios como esta, con botón de WhatsApp, y apps a la medida para control de mantenimiento e inventario.']];
-document.getElementById('faq').innerHTML=faq.map(([q,a],k)=>`<details><summary><span class="qn">P.${String(k+1).padStart(3,'0')}</span><span style="flex:1">${q}</span></summary><p>${a}</p></details>`).join('');
+document.getElementById('faq').innerHTML=faq.map(([q,a],k)=>`<details><summary><span style="flex:1">${q}</span></summary><p>${a}</p></details>`).join('');
 
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+<script>{const f=document.getElementById('fab');new IntersectionObserver(([e])=>f.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.querySelector('.xht .btn.wa'))}</script>
+<script>{const n=document.getElementById('avisos');new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){n.classList.add('on');o.disconnect()}}),{threshold:.3}).observe(n)}</script>
+<script>{const m=document.getElementById('mnm'),sc=m.querySelector('.mn-scr'),ui=m.querySelector('.mn-ui');
+const fit=()=>ui.style.setProperty('--k',sc.clientWidth/1000);fit();addEventListener('resize',fit);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const t=()=>{const r=m.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.85)));m.style.transform=`rotateX(${(1-p)*22}deg) scale(${.88+.12*p}) translateY(${(1-p)*60}px)`;if(on)requestAnimationFrame(t)};let on=0;const rb=document.querySelector('.mn-tr');new IntersectionObserver(([e])=>{const w=on;on=e.isIntersecting;rb.style.animationPlayState=on?'running':'paused';if(on&&!w)t()}).observe(document.getElementById('pantalla'))}}</script>
+<script>{const a=document.getElementById('acc'),ps=[...a.querySelectorAll('.ac-p')],vs=[...a.querySelectorAll('.ac-v>div')];
+const op=k=>{ps.forEach((p,i)=>{p.classList.toggle('on',i==k);p.setAttribute('aria-expanded',i==k)});vs.forEach((v,i)=>v.classList.toggle('on',i==k))};
+ps.forEach((p,k)=>{p.addEventListener('click',()=>op(k));p.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();op(k)}});if(matchMedia('(hover:hover)').matches)p.addEventListener('mouseenter',()=>op(k))})}</script>
+<script>{const p=document.getElementById('recibo');new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){p.classList.add('on');o.disconnect()}}),{threshold:.35}).observe(p)}</script>
+<script>{const S=document.getElementById('porque'),so=[...S.querySelectorAll('.sol')],eb=S.querySelector('.xcap .mono'),e0=eb.textContent;let ew=0;
+const cl=v=>Math.max(0,Math.min(1,v));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let on=0;
+const t=()=>{const r=S.getBoundingClientRect(),vh=innerHeight,cp=RM?1:cl(-r.top/(S.offsetHeight-vh)),a=cl((cp-.58)/.16),mob=innerWidth<=1060,f=Math.min(1,vh/800),sx=Math.min(1.25,innerWidth/1280),T=RM?0:performance.now();
+so.forEach((o,i)=>{const dr=Math.cos(T/1100+i*2)*(mob?3:7),x=mob?0:+o.dataset.x*sx*(.75+.25*a),y=(mob?(210+i*96)*f+(1-a)*24:+o.dataset.y*(.8+.2*a))+dr,bs=mob?.9*f:Math.min(1,vh/880)*(.9+.1*a);o.style.opacity=a;o.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) rotate(${mob?0:Math.sin(T/1300+i)*1.2}deg) scale(${bs})`});
+const w=cp>=.5;if(w!=ew){ew=w;eb.textContent=w?'La solución':e0}if(on&&!RM)requestAnimationFrame(t)};
+if(RM){t();addEventListener('resize',t)}else new IntersectionObserver(([e])=>{const w=on;on=e.isIntersecting;if(on&&!w)t()}).observe(S)}</script>
 </body>
 </html>
