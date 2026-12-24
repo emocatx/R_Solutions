@@ -304,7 +304,7 @@ summary{align-items:baseline}
 .sv-b{margin:clamp(12px,2vh,28px) 0 0;padding-inline:22px 32px;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:1fr auto;gap:4px 32px;align-items:end}.sv-d,.sv-a{grid-row:1/3}.sv-c{grid-column:2}.sv-a{grid-column:3}.sv-i{grid-column:2;grid-row:2}
 .sv-d h3{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:22px;letter-spacing:-.015em}
 .sv-d p{color:var(--mute);font-size:15px;line-height:1.5;margin-top:8px;max-width:25em;min-height:4.5em}.sv-d .sv-p{color:#111;font-weight:600;min-height:1.5em;margin-top:6px}
-.sv-c{display:flex;align-items:center;gap:4px}.sv-k{font-size:14px;color:#666;font-variant-numeric:tabular-nums;min-width:58px;text-align:center}.sv-k b{color:#111;font-weight:600}
+.sv-c{display:flex;align-items:center;gap:4px}
 .sv-f{position:relative;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#555;display:grid;place-items:center;cursor:pointer;transition:color .2s,transform .15s}.sv-f::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#e6e6e6;transition:background .2s}.sv-f:hover{color:#111}.sv-f:hover::before{background:#d9d9d9}.sv-f:active{transform:scale(.94)}
 .sv-f svg{position:relative;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sv-a{display:flex;justify-content:flex-end;gap:10px}.sv-a .btn{font-size:16px;padding:0 22px;white-space:nowrap}.sv .sv-a .wa{font-size:19px;letter-spacing:-.015em;background:#1dab53;border-color:transparent;color:#fff}.sv .sv-a .wa:hover{background:#189a49}.sv .sv-a .wa svg{color:#fff}.sv-m{border:1.5px solid #8a8a8a}.sv-m:hover{border-color:#111}
@@ -374,7 +374,7 @@ footer .logo{gap:5px}footer .logo svg{width:20px;height:20px}footer .logo .wmk{w
 <div class="sv-e" id="sve"></div>
 <div class="sv-b">
 <div class="sv-d" aria-live="polite"><h3 id="svn"></h3><p id="svd"></p><p class="sv-p" id="svp"></p></div>
-<div class="sv-c"><button type="button" class="sv-f" id="sva" aria-label="Servicio anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><span class="sv-k" id="svk"></span><button type="button" class="sv-f" id="svs" aria-label="Servicio siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
+<div class="sv-c"><button type="button" class="sv-f" id="sva" aria-label="Servicio anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><span class="sr" id="svk"></span><button type="button" class="sv-f" id="svs" aria-label="Servicio siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
 <div class="sv-a"><a class="btn sv-m" id="svm" href="#empresas">Ver detalles</a><a class="btn wa" id="svw" target="_blank" rel="noopener" href="#contacto"></a></div>
 <p class="sv-i">Imágenes ilustrativas.</p>
 </div>
@@ -617,7 +617,7 @@ const pinta=()=>sl.forEach(({el,w,im},i)=>{const d=mod(i-p+N/2,N)-N/2,a=Math.abs
  im.style.transform=`translate3d(${d*W*.92}px,0,0) scale(${1-a*.12})`;im.style.opacity=Math.max(0,1-a*1.15);
  w.style.transform=`translate(-50%,-50%) translate3d(${d*W*.45}px,0,0)`;w.style.opacity=Math.max(0,1-a*1.9);});
 const texto=i=>{if(i==sel)return;sel=i;const x=sv[i];
- $('svn').textContent=x.n;$('svd').textContent=x.d;$('svp').textContent=x.p||'';$('svk').innerHTML=`<b>${String(i+1).padStart(2,'0')}</b> / ${String(N).padStart(2,'0')}`;
+ $('svn').textContent=x.n;$('svd').textContent=x.d;$('svp').textContent=x.p||'';$('svk').textContent=`Servicio ${i+1} de ${N}`;
  $('svm').textContent=x.t||'Ver detalles';$('svm').href=x.a;$('svw').innerHTML=ico+'Cotizar por WhatsApp';$('svw').setAttribute('aria-label','Cotizar '+x.m+' por WhatsApp');$('svw').href=wl('Hola R Solutions, me interesa: '+x.m+'.');
  tb.forEach((b,j)=>b.setAttribute('aria-current',j==i));const b=tb[i];T.scrollTo({left:b.offsetLeft-(T.clientWidth-b.offsetWidth)/2,behavior:RM.matches?'auto':'smooth'});
  [1,N-1].forEach(k=>{sl[(i+k)%N].im.loading='eager'})};
