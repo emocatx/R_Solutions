@@ -6,6 +6,6 @@ Sitio web de R Solution: mantenimiento preventivo para empresas y hogares en Tla
 - `factory.html`: landing de Factory, el sistema de mantenimiento con código QR.
 - `recorrido.html`: versión de la página de R Solution con parallax y recorrido animado.
 - `factory-recorrido.html`: versión de la landing de Factory con parallax y recorrido animado de la app.
-- `marca/`: logotipo R en SVG (negro, blanco y rojo; redibujo aproximado).
+- `marca/`: `logo-r-cuadro.svg` es el logotipo que usa la web (R blanca sobre cuadro negro); los demás SVG son la R anterior.
 
 Para verla, abre `index.html` en el navegador. Para publicarla, activa GitHub Pages (Settings → Pages → rama `main`, carpeta raíz) o impórtala en Vercel.
